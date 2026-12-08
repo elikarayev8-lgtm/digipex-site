@@ -26,13 +26,14 @@ function setupWarning(where) {
 // Azərbaycanca xəta mesajları
 function azError(err) {
   const m = (err && (err.message || err.error_description || String(err))) || '';
+  console.error('Digipex xəta:', err);
   if (/Invalid login credentials/i.test(m)) return 'E-mail və ya şifrə yanlışdır.';
   if (/Email not confirmed/i.test(m)) return 'E-mail hələ təsdiqlənməyib. Poçtunuzdakı linkə klikləyin.';
   if (/already registered|already exists/i.test(m)) return 'Bu e-mail ilə artıq qeydiyyat var. Giriş edin və ya şifrəni bərpa edin.';
   if (/Password should be at least/i.test(m)) return 'Şifrə ən azı 8 simvol olmalıdır.';
   if (/rate limit|too many/i.test(m)) return 'Çox sayda cəhd edildi. Bir neçə dəqiqə sonra yenidən yoxlayın.';
   if (/valid email|invalid email/i.test(m)) return 'E-mail ünvanı düzgün deyil.';
-  if (/network|fetch/i.test(m)) return 'İnternet bağlantısını yoxlayın.';
+  if (/^(Failed to fetch|NetworkError|Load failed)/i.test(m)) return 'Serverə qoşulmaq alınmadı (' + esc(m) + '). İnternet və ya reklam bloklayıcını yoxlayın.';
   return 'Xəta baş verdi: ' + esc(m);
 }
 async function currentProfile() {
