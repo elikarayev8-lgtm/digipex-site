@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supa-config.js"></script>
 <script src="supa.js"></script>
 </head>
 <body>
@@ -52,7 +53,9 @@ f.onsubmit = async e => {
   const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
   $('#go').disabled = false;
   if (error) return showMsg(msg, 'err', azError(error));
-  location.href = 'hesab.html';
+  const r = await currentProfile();
+  const back = new URLSearchParams(location.search).get('next');
+  location.href = back && /^[\w.-]+\.html(\?[\w=&-]*)?$/.test(back) ? back : (r && r.profile && r.profile.role === 'xray_center' ? 'merkez.html' : 'hesab.html');
 };
 $('#forgot').onclick = async e => {
   e.preventDefault();

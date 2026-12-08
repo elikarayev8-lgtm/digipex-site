@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gələn görüntülər — Digipex</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supa-config.js"></script>
+<script src="supa.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
+  <nav><a href="./">Ana səhifə</a><a href="cbct.html">CBCT Baxış</a><a id="navAccount" href="giris.html">Giriş</a></nav>
+</header>
+<main>
+<style>
+.ktabs{display:flex;gap:6px;margin:4px 0 22px;flex-wrap:wrap}
+.ktabs button{font:600 14px Inter;padding:10px 16px;border-radius:11px;border:1px solid #2A3650;background:#0F1625;color:#C7D2E3;cursor:pointer}
+.ktabs button.on{background:#2DD4EC;color:#0A1018;border-color:#2DD4EC}
+.ktabs .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:9px;background:rgba(0,0,0,.25);font-size:12px;margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 22px}
+.stat{background:#0F1625;border:1px solid #232E45;border-radius:12px;padding:14px}
+.stat b{display:block;font-size:22px;font-family:'Space Grotesk'}
+.stat span{font-size:12px;color:#93A1B8}
+.drop{border:2px dashed #2A3650;border-radius:14px;padding:26px;text-align:center;color:#93A1B8;transition:border-color .15s,background .15s}
+.drop.over{border-color:#2DD4EC;background:rgba(45,212,236,.06)}
+.drop b{color:#E8EDF5}
+.drop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.drop label.btn{cursor:pointer}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.picked{margin-top:10px;font-size:13px;color:#C7D2E3}
+.docpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.docchip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(45,212,236,.1);border:1px solid #1d4a5c;font-size:13.5px}
+.docchip button{background:none;border:0;color:#93A1B8;cursor:pointer;font-size:15px}
+.results{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:280px;overflow:auto}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #232E45;border-radius:10px;background:#0F1625;font-size:13.5px}
+.res .muted{color:#93A1B8;font-size:12.5px}
+.prog{height:8px;background:#0F1625;border-radius:99px;overflow:hidden;border:1px solid #232E45}
+.prog div{height:100%;width:0;background:#2DD4EC;transition:width .15s}
+.progtxt{font-size:13px;color:#93A1B8;margin-top:6px}
+.st{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st.uploading{background:rgba(245,185,74,.14);color:#f5b94a}.st.sent{background:rgba(45,212,236,.12);color:#2DD4EC}.st.viewed{background:rgba(63,224,160,.14);color:#3fe0a0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.empty{padding:30px;text-align:center;color:#5C6B83}
+</style>
+<div class="card wide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <div><h1>Gələn görüntülər</h1><p class="sub" style="margin:0">Rentgen mərkəzlərinin sizə göndərdiyi CBCT və rentgenlər.</p></div>
+    <a class="btn sm" href="hesab.html">Profil</a>
+  </div>
+  <div class="msg" id="gate" style="margin-top:16px"></div>
+  <div id="app" class="hidden" style="margin-top:18px">
+    <div class="search"><input id="q" placeholder="Pasiyent və ya mərkəz üzrə axtar…"></div>
+    <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<script>
+let list = [];
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const l = list.filter(s => !q || (s.patient_name + ' ' + (s.center_label || '')).toLowerCase().includes(q));
+  $('#rows').innerHTML = l.length ? l.map(s => `<tr>
+    <td>${fmtD(s.sent_at || s.created_at)}${s.status === 'sent' ? ' <span class="st sent">Yeni</span>' : ''}</td>
+    <td><b>${esc(s.patient_name)}</b><div class="muted">${esc(s.patient_birth || '')}</div></td>
+    <td>${esc(s.modality.replace(' (OPG)', ''))}<div class="muted">${esc(s.region || '')}${s.study_date ? ' · ' + fmtD(s.study_date) : ''}</div></td>
+    <td>${esc(s.center_label || '')}</td>
+    <td class="muted" style="max-width:260px">${esc(s.note || '')}</td>
+    <td><div class="acts"><a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a><span class="muted">${fmtSize(s.file_size)}</span></div></td>
+  </tr>`).join('') : `<tr><td colspan="6" class="empty">${list.length ? 'Axtarışa uyğun nəticə yoxdur.' : 'Hələ sizə göndərilmiş görüntü yoxdur.'}</td></tr>`;
+}
+$('#q').oninput = render;
+(async () => {
+  if (setupWarning()) { $('#app').classList.remove('hidden'); render(); return; }
+  const r = await currentProfile();
+  if (!r) { location.href = 'giris.html'; return; }
+  if (!r.profile || r.profile.role !== 'doctor') { showMsg($('#gate'), 'err', 'Bu səhifə həkimlər üçündür.'); return; }
+  if (r.profile.status !== 'approved') { showMsg($('#gate'), 'info', 'Hesabınız yoxlanılır. Təsdiqdən sonra mərkəzlərin göndərdiyi görüntüləri burada görəcəksiniz.'); return; }
+  $('#app').classList.remove('hidden');
+  const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(500);
+  if (error) return showMsg($('#gate'), 'err', azError(error));
+  list = data; render();
+})();
+</script>
+
+</main>
+<footer class="bot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></footer>
+</body>
+</html>

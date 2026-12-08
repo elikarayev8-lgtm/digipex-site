@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mərkəz kabineti — Digipex</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supa-config.js"></script>
+<script src="supa.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
+  <nav><a href="./">Ana səhifə</a><a href="cbct.html">CBCT Baxış</a><a id="navAccount" href="giris.html">Giriş</a></nav>
+</header>
+<main>
+<style>
+.ktabs{display:flex;gap:6px;margin:4px 0 22px;flex-wrap:wrap}
+.ktabs button{font:600 14px Inter;padding:10px 16px;border-radius:11px;border:1px solid #2A3650;background:#0F1625;color:#C7D2E3;cursor:pointer}
+.ktabs button.on{background:#2DD4EC;color:#0A1018;border-color:#2DD4EC}
+.ktabs .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:9px;background:rgba(0,0,0,.25);font-size:12px;margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 22px}
+.stat{background:#0F1625;border:1px solid #232E45;border-radius:12px;padding:14px}
+.stat b{display:block;font-size:22px;font-family:'Space Grotesk'}
+.stat span{font-size:12px;color:#93A1B8}
+.drop{border:2px dashed #2A3650;border-radius:14px;padding:26px;text-align:center;color:#93A1B8;transition:border-color .15s,background .15s}
+.drop.over{border-color:#2DD4EC;background:rgba(45,212,236,.06)}
+.drop b{color:#E8EDF5}
+.drop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.drop label.btn{cursor:pointer}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.picked{margin-top:10px;font-size:13px;color:#C7D2E3}
+.docpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.docchip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(45,212,236,.1);border:1px solid #1d4a5c;font-size:13.5px}
+.docchip button{background:none;border:0;color:#93A1B8;cursor:pointer;font-size:15px}
+.results{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:280px;overflow:auto}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #232E45;border-radius:10px;background:#0F1625;font-size:13.5px}
+.res .muted{color:#93A1B8;font-size:12.5px}
+.prog{height:8px;background:#0F1625;border-radius:99px;overflow:hidden;border:1px solid #232E45}
+.prog div{height:100%;width:0;background:#2DD4EC;transition:width .15s}
+.progtxt{font-size:13px;color:#93A1B8;margin-top:6px}
+.st{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st.uploading{background:rgba(245,185,74,.14);color:#f5b94a}.st.sent{background:rgba(45,212,236,.12);color:#2DD4EC}.st.viewed{background:rgba(63,224,160,.14);color:#3fe0a0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.empty{padding:30px;text-align:center;color:#5C6B83}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<div class="card wide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <div><h1 id="cName">Mərkəz kabineti</h1><p class="sub" id="cSub" style="margin:0">Yüklənir…</p></div>
+    <div style="display:flex;gap:8px"><a class="btn sm" href="hesab.html">Profil</a><button class="btn sm" id="logout">Çıxış</button></div>
+  </div>
+  <div class="msg" id="gate" style="margin-top:16px"></div>
+  <div id="app" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="ktabs">
+      <button data-t="yeni" class="on">＋ Yeni göndəriş</button>
+      <button data-t="gonderisler">Göndərişlər <span class="n" id="nSent">0</span></button>
+      <button data-t="hekimler">Həkimlər</button>
+    </div>
+
+    <!-- YENİ GÖNDƏRİŞ -->
+    <section data-p="yeni">
+      <form id="nf" novalidate>
+        <h3 style="margin:0 0 4px;font-size:15px">1. Pasiyent və müayinə</h3>
+        <div class="row2">
+          <label class="f">Pasiyentin adı, soyadı<input name="patient_name" required maxlength="120"></label>
+          <label class="f">Doğum tarixi / ili <small>istəyə görə</small><input name="patient_birth" maxlength="20" placeholder="1985 və ya 12.03.1985"></label>
+        </div>
+        <div class="row2">
+          <label class="f">Müayinə növü<select name="modality"><option>CBCT</option><option>Panoramik (OPG)</option><option>Sefalometrik</option><option>Periapikal</option><option>Digər</option></select></label>
+          <label class="f">Sahə / region<select name="region"><option value="">Seçin</option><option>Tam çənələr</option><option>Yuxarı çənə</option><option>Aşağı çənə</option><option>Lokal sahə (dişlər)</option><option>TMO / gicgah-çənə oynağı</option><option>Haymor boşluqları</option></select></label>
+        </div>
+        <div class="row2">
+          <label class="f">Çəkiliş tarixi<input name="study_date" type="date"></label>
+          <label class="f">Daxili № <small>istəyə görə</small><input name="patient_ref" maxlength="40"></label>
+        </div>
+        <label class="f">Qeyd həkimə <small>istəyə görə</small><textarea name="note" rows="2" maxlength="600" placeholder="məs. 36 nahiyəsi, implant planlaması üçün"></textarea></label>
+
+        <h3 style="margin:14px 0 4px;font-size:15px">2. Həkim</h3>
+        <div class="docpick" id="docPicked"></div>
+        <div id="docFind">
+          <div class="search"><input id="docQ" placeholder="Həkimin adı, klinika və ya şəhər…"><button class="btn sm" type="button" id="docSearch">Axtar</button></div>
+          <div class="results" id="docRes"></div>
+          <label class="f" style="margin-top:10px">və ya həkimin e-maili <small>qeydiyyatda deyilsə — qoşulan kimi görəcək</small><input id="docEmail" type="email" placeholder="hekim@email.com"></label>
+        </div>
+
+        <h3 style="margin:14px 0 4px;font-size:15px">3. Fayllar</h3>
+        <div class="drop" id="drop">
+          <b>CBCT qovluğunu, DICOM fayllarını və ya ZIP-i bura sürükləyin</b>
+          <div class="row">
+            <label class="btn sm primary">📁 Qovluq seç<input id="inDir" type="file" webkitdirectory directory multiple></label>
+            <label class="btn sm">📄 Fayl / ZIP seç<input id="inFiles" type="file" multiple></label>
+          </div>
+          <div class="picked" id="picked">Fayl seçilməyib</div>
+        </div>
+        <div id="upBox" class="hidden"><div class="prog"><div id="upBar"></div></div><div class="progtxt" id="upTxt"></div></div>
+        <div class="msg" id="nMsg"></div>
+        <button class="btn primary" id="send" type="submit">📤 Həkimə göndər</button>
+      </form>
+    </section>
+
+    <!-- GÖNDƏRİŞLƏR -->
+    <section data-p="gonderisler" class="hidden">
+      <div class="search"><input id="sQ" placeholder="Pasiyent və ya həkim üzrə axtar…"></div>
+      <div class="msg" id="sMsg"></div>
+      <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Həkim</th><th>Ölçü</th><th>Status</th><th></th></tr></thead><tbody id="sRows"></tbody></table>
+    </section>
+
+    <!-- HƏKİMLƏR -->
+    <section data-p="hekimler" class="hidden">
+      <p class="sub" style="margin-bottom:12px">Platformada qeydiyyatdan keçmiş və təsdiqlənmiş həkimlər. Göndəriş üçün həkimi seçin.</p>
+      <div class="search"><input id="hQ" placeholder="Ad, klinika və ya şəhər…"><button class="btn sm" id="hSearch" type="button">Axtar</button></div>
+      <div class="results" id="hRes" style="max-height:none"></div>
+      <h3 style="margin:22px 0 8px;font-size:15px">Son göndərdiyiniz həkimlər</h3>
+      <div class="results" id="hRecent" style="max-height:none"></div>
+    </section>
+  </div>
+</div>
+<script>
+const CHUNK = 45 * 1024 * 1024;         // Supabase pulsuz planı: fayl başına ≤ 50 MB
+let me = null, studies = [], picked = [], doctor = null;
+const MOD_SHORT = m => m.replace(' (OPG)', '');
+
+function tab(t) {
+  document.querySelectorAll('.ktabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('section[data-p]').forEach(s => s.classList.toggle('hidden', s.dataset.p !== t));
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+}
+document.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
+
+function renderStats() {
+  const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
+  const m = studies.filter(s => new Date(s.created_at) >= month && s.status !== 'uploading');
+  const viewed = studies.filter(s => s.status === 'viewed').length, sent = studies.filter(s => s.status !== 'uploading').length;
+  const size = studies.reduce((a, s) => a + (s.file_size || 0), 0);
+  $('#stats').innerHTML = [
+    [m.length, 'Bu ay göndərilən'], [sent, 'Cəmi göndəriş'],
+    [sent ? Math.round(viewed / sent * 100) + '%' : '—', 'Həkimin baxdığı'], [fmtSize(size), 'Saxlanan həcm']
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#nSent').textContent = sent;
+}
+const STATUS_TXT = { uploading: 'Yüklənir / yarımçıq', sent: 'Göndərildi', viewed: 'Baxıldı' };
+function waLink(s) {
+  const t = `Salam! ${me.org_name || 'Rentgen mərkəzi'} — ${s.patient_name} (${MOD_SHORT(s.modality)}) görüntüləri Digipex-də sizin hesabınıza göndərildi: ${SITE_URL}/gelenler.html`;
+  return 'https://wa.me/?text=' + encodeURIComponent(t);
+}
+function renderStudies() {
+  const q = $('#sQ').value.trim().toLowerCase();
+  const list = studies.filter(s => !q || (s.patient_name + ' ' + (s.doctor_label || '') + ' ' + (s.doctor_email || '')).toLowerCase().includes(q));
+  $('#sRows').innerHTML = list.length ? list.map(s => `<tr>
+    <td>${fmtD(s.created_at)}<div class="muted">${s.patient_ref ? '№ ' + esc(s.patient_ref) : ''}</div></td>
+    <td><b>${esc(s.patient_name)}</b><div class="muted">${esc(s.patient_birth || '')}</div></td>
+    <td>${esc(MOD_SHORT(s.modality))}<div class="muted">${esc(s.region || '')}</div></td>
+    <td>${esc(s.doctor_label || s.doctor_email || '—')}${s.doctor_id ? '' : '<div class="muted">qeydiyyat gözlənilir</div>'}</td>
+    <td class="muted">${fmtSize(s.file_size)}</td>
+    <td><span class="st ${s.status}">${STATUS_TXT[s.status]}</span><div class="muted">${s.status === 'viewed' ? fmtDT(s.viewed_at) : ''}</div></td>
+    <td><div class="acts">
+      ${s.status !== 'uploading' ? `<a class="btn sm" href="cbct.html?study=${s.id}" target="_blank">🩻 Bax</a><a class="btn sm" href="${waLink(s)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+      <button class="btn sm danger" data-del="${s.id}">Sil</button></div></td>
+  </tr>`).join('') : `<tr><td colspan="7" class="empty">${studies.length ? 'Axtarışa uyğun göndəriş yoxdur.' : 'Hələ göndəriş yoxdur. “＋ Yeni göndəriş” bölməsindən başlayın.'}</td></tr>`;
+}
+async function loadStudies() {
+  const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(500);
+  if (error) return showMsg($('#sMsg'), 'err', azError(error));
+  studies = data; renderStats(); renderStudies(); renderRecent();
+}
+$('#sQ').oninput = renderStudies;
+$('#sRows').onclick = async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  const s = studies.find(x => x.id === b.dataset.del);
+  if (!confirm(`“${s.patient_name}” göndərişi və faylları silinsin? Həkim də artıq görməyəcək. Bu geri qaytarılmır.`)) return;
+  const paths = Array.from({ length: Math.max(1, s.parts) }, (_, i) => `${s.id}/part-${String(i).padStart(3, '0')}`);
+  await sb.storage.from('studies').remove(paths);
+  const { error } = await sb.from('studies').delete().eq('id', s.id);
+  if (error) return showMsg($('#sMsg'), 'err', azError(error));
+  studies = studies.filter(x => x.id !== s.id); renderStats(); renderStudies();
+};
+
+// ---- həkim seçimi
+function docRow(d, btn) {
+  return `<div class="res"><div><b>${esc(d.full_name || '—')}</b><div class="muted">${esc([d.specialty, d.org_name, d.city].filter(Boolean).join(' · '))}</div></div>${btn}</div>`;
+}
+async function searchDoctors(q, box, pickable) {
+  box.innerHTML = '<div class="muted" style="padding:8px">Axtarılır…</div>';
+  const { data, error } = await sb.rpc('search_doctors', { q });
+  if (error) { box.innerHTML = `<div class="msg err">${azError(error)}</div>`; return; }
+  box._data = data;
+  box.innerHTML = data.length ? data.map((d, i) => docRow(d, `<button class="btn sm ${pickable ? 'primary' : ''}" type="button" data-pick="${i}">Seç</button>`)).join('')
+    : '<div class="muted" style="padding:8px">Həkim tapılmadı. Həkimin e-mailini yazaraq göndərə bilərsiniz — qeydiyyatdan keçən kimi görəcək.</div>';
+}
+function setDoctor(d) {
+  doctor = d;
+  $('#docPicked').innerHTML = d ? `<span class="docchip">👨‍⚕️ <b>${esc(d.full_name)}</b>${d.org_name ? ' · ' + esc(d.org_name) : ''}<button type="button" id="docClear" title="Dəyiş">✕</button></span>` : '';
+  $('#docFind').classList.toggle('hidden', !!d);
+  if (d) $('#docClear').onclick = () => setDoctor(null);
+}
+$('#docSearch').onclick = () => searchDoctors($('#docQ').value.trim(), $('#docRes'), true);
+$('#docQ').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#docSearch').click(); } };
+$('#docRes').onclick = e => { const b = e.target.closest('[data-pick]'); if (b) setDoctor($('#docRes')._data[+b.dataset.pick]); };
+$('#hSearch').onclick = () => searchDoctors($('#hQ').value.trim(), $('#hRes'), true);
+$('#hQ').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#hSearch').click(); } };
+$('#hRes').onclick = e => { const b = e.target.closest('[data-pick]'); if (b) { setDoctor($('#hRes')._data[+b.dataset.pick]); tab('yeni'); } };
+function renderRecent() {
+  const seen = new Map();
+  studies.forEach(s => { const k = s.doctor_id || s.doctor_email; if (k && !seen.has(k)) seen.set(k, s); });
+  const arr = [...seen.values()].slice(0, 12);
+  $('#hRecent')._data = arr;
+  $('#hRecent').innerHTML = arr.length ? arr.map((s, i) => docRow({ full_name: s.doctor_label || s.doctor_email, org_name: s.doctor_id ? '' : 'qeydiyyat gözlənilir' },
+    `<button class="btn sm" type="button" data-r="${i}">Yenə göndər</button>`)).join('') : '<div class="muted" style="padding:8px">Hələ yoxdur.</div>';
+}
+$('#hRecent').onclick = e => {
+  const b = e.target.closest('[data-r]'); if (!b) return;
+  const s = $('#hRecent')._data[+b.dataset.r];
+  if (s.doctor_id) setDoctor({ id: s.doctor_id, full_name: s.doctor_label }); else { setDoctor(null); $('#docEmail').value = s.doctor_email; }
+  tab('yeni');
+};
+
+// ---- fayl seçimi
+async function walkEntry(entry, out, path = '') {
+  if (entry.isFile) { const f = await new Promise((res, rej) => entry.file(res, rej)); out.push({ f, path: path + f.name }); }
+  else if (entry.isDirectory) {
+    const r = entry.createReader(); let batch;
+    do { batch = await new Promise((res, rej) => r.readEntries(res, rej)); for (const e of batch) await walkEntry(e, out, path + entry.name + '/'); } while (batch.length);
+  }
+}
+function setPicked(list) {
+  picked = list.filter(x => !/(^|\/)(\.|__MACOSX)/.test(x.path) && x.f.size > 0);
+  const size = picked.reduce((a, x) => a + x.f.size, 0);
+  $('#picked').innerHTML = picked.length ? `<b>${picked.length}</b> fayl · ${fmtSize(size)}${picked.length === 1 ? ' · ' + esc(picked[0].f.name) : ''}` : 'Fayl seçilməyib';
+}
+['inDir', 'inFiles'].forEach(id => $('#' + id).addEventListener('change', e => { setPicked([...e.target.files].map(f => ({ f, path: f.webkitRelativePath || f.name }))); e.target.value = ''; }));
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', async e => {
+  const items = [...(e.dataTransfer.items || [])], out = [];
+  if (items.length && items[0].webkitGetAsEntry) { for (const en of items.map(i => i.webkitGetAsEntry()).filter(Boolean)) await walkEntry(en, out); }
+  else [...e.dataTransfer.files].forEach(f => out.push({ f, path: f.name }));
+  setPicked(out);
+});
+
+// ---- göndərmə
+function prog(p, t) { $('#upBox').classList.remove('hidden'); $('#upBar').style.width = (p * 100).toFixed(1) + '%'; $('#upTxt').textContent = t; }
+async function uploadWithRetry(path, blob) {
+  for (let a = 0; a < 4; a++) {
+    const { error } = await sb.storage.from('studies').upload(path, blob, { upsert: true, contentType: 'application/octet-stream' });
+    if (!error) return;
+    if (a === 3) throw error;
+    await new Promise(r => setTimeout(r, 1500 * (a + 1)));
+  }
+}
+$('#nf').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#nMsg'), d = Object.fromEntries(new FormData(f));
+  const email = $('#docEmail').value.trim().toLowerCase();
+  if (!d.patient_name.trim()) return showMsg(msg, 'err', 'Pasiyentin adını yazın.');
+  if (!doctor && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showMsg(msg, 'err', 'Həkimi seçin və ya həkimin e-mailini yazın.');
+  if (!picked.length) return showMsg(msg, 'err', 'Göndəriləcək faylları seçin.');
+  msg.className = 'msg'; $('#send').disabled = true;
+  try {
+    // 1) bir faylda birləşdir (tək ZIP olduqda olduğu kimi)
+    let blob, name;
+    if (picked.length === 1 && /\.zip$/i.test(picked[0].f.name)) { blob = picked[0].f; name = picked[0].f.name; }
+    else {
+      const zip = new JSZip();
+      picked.forEach(x => zip.file(x.path, x.f));
+      blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 3 } },
+        m => prog(m.percent / 100 * 0.25, `Fayllar paketlənir… ${Math.round(m.percent)}%`));
+      name = (d.patient_name.trim().replace(/[^\wəöüğışçƏÖÜĞIŞÇ ]+/g, '').replace(/\s+/g, '_') || 'cbct') + '.zip';
+    }
+    const parts = Math.max(1, Math.ceil(blob.size / CHUNK));
+    // 2) göndəriş qeydi
+    const row = {
+      center_id: me.id, center_label: me.org_name || me.full_name,
+      doctor_id: doctor ? doctor.id : null, doctor_email: doctor ? null : email,
+      doctor_label: doctor ? [doctor.full_name, doctor.org_name].filter(Boolean).join(' · ') : email,
+      patient_name: d.patient_name.trim(), patient_birth: d.patient_birth.trim(), patient_ref: d.patient_ref.trim(),
+      modality: d.modality, region: d.region, study_date: d.study_date || null, note: d.note.trim(),
+      file_name: name, file_size: blob.size, parts, status: 'uploading'
+    };
+    const { data: st, error: e1 } = await sb.from('studies').insert(row).select().single();
+    if (e1) throw e1;
+    // 3) hissələrlə yüklə
+    const t0 = performance.now();
+    for (let i = 0; i < parts; i++) {
+      const part = blob.slice(i * CHUNK, Math.min(blob.size, (i + 1) * CHUNK));
+      const done = i * CHUNK, el = (performance.now() - t0) / 1000, speed = done / Math.max(el, 0.1);
+      const left = speed > 0 && done > 0 ? Math.round((blob.size - done) / speed) : null;
+      prog(0.25 + 0.75 * done / blob.size, `Yüklənir: ${fmtSize(done)} / ${fmtSize(blob.size)}${left !== null ? ' · ~' + (left > 90 ? Math.round(left / 60) + ' dəq' : left + ' san') + ' qalıb' : ''}`);
+      await uploadWithRetry(`${st.id}/part-${String(i).padStart(3, '0')}`, part);
+    }
+    // 4) göndərildi
+    const { error: e2 } = await sb.from('studies').update({ status: 'sent', sent_at: new Date().toISOString() }).eq('id', st.id);
+    if (e2) throw e2;
+    prog(1, 'Hazırdır');
+    st.status = 'sent';
+    showMsg(msg, 'ok', `<b>Göndərildi!</b> ${esc(st.patient_name)} — ${esc(row.doctor_label)}. ${doctor ? 'Həkim öz hesabında görəcək.' : 'Həkim bu e-maillə qeydiyyatdan keçən kimi görəcək.'}
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="${waLink(st)}" target="_blank" rel="noopener">WhatsApp ilə həkimə bildir</a><a class="btn sm" href="cbct.html?study=${st.id}" target="_blank">🩻 Yoxla</a></div>`);
+    f.reset(); setPicked([]); setDoctor(null); $('#docEmail').value = ''; $('#docRes').innerHTML = '';
+    loadStudies();
+  } catch (err) {
+    showMsg(msg, 'err', azError(err) + ' Göndəriş “Göndərişlər” bölməsində yarımçıq kimi qala bilər — silib yenidən göndərin.');
+    loadStudies();
+  } finally { $('#send').disabled = false; setTimeout(() => $('#upBox').classList.add('hidden'), 2500); }
+};
+
+$('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); location.href = './'; };
+(async () => {
+  if (setupWarning()) { $('#cSub').textContent = ''; $('#app').classList.remove('hidden'); return; }
+  const r = await currentProfile();
+  if (!r) { location.href = 'giris.html'; return; }
+  me = r.profile;
+  if (!me || me.role !== 'xray_center') { $('#cSub').textContent = ''; showMsg($('#gate'), 'err', 'Bu kabinet rentgen mərkəzləri üçündür. <a href="hesab.html">Hesabınıza qayıdın</a>.'); return; }
+  $('#cName').textContent = me.org_name || 'Mərkəz kabineti';
+  $('#cSub').textContent = [me.full_name, me.city, r.user.email].filter(Boolean).join(' · ');
+  if (me.status !== 'approved') { showMsg($('#gate'), 'info', 'Hesabınız yoxlanılır. Təsdiqdən sonra həkimlərə göndəriş edə biləcəksiniz.'); return; }
+  $('#app').classList.remove('hidden');
+  const h = location.hash.slice(1); if (['yeni', 'gonderisler', 'hekimler'].includes(h)) tab(h);
+  loadStudies();
+})();
+</script>
+
+</main>
+<footer class="bot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></footer>
+</body>
+</html>

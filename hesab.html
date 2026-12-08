@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supa-config.js"></script>
 <script src="supa.js"></script>
 </head>
 <body>
@@ -70,11 +71,12 @@
   const tiles = isDoc ? [
     ['🩻', 'CBCT Baxış', 'CBCT / DICOM fayllarını açın, implant planlayın', 'cbct.html', true],
     ['⬇️', 'Digipex proqramı', 'Müalicə planlaması proqramını yükləyin', './#pricing', ok],
-    ['📥', 'Gələn CBCT-lər', 'Rentgen mərkəzlərindən göndərilən görüntülər — tezliklə', '#', false]
+    ['📥', 'Gələn görüntülər', 'Rentgen mərkəzlərinin sizə göndərdiyi CBCT və rentgenlər', 'gelenler.html', ok]
   ] : [
-    ['🩻', 'CBCT Baxış', 'Görüntüləri yoxlayın', 'cbct.html', true],
-    ['📤', 'Həkimə göndər', 'CBCT-ni birbaşa həkimin hesabına göndərin — tezliklə', '#', false],
-    ['👥', 'Həkimlər', 'Əməkdaşlıq etdiyiniz həkimlər — tezliklə', '#', false]
+    ['📤', 'Həkimə göndər', 'CBCT / rentgeni birbaşa həkimin hesabına göndərin', 'merkez.html#yeni', ok],
+    ['📋', 'Göndərişlər', 'Göndərdiyiniz görüntülər və həkimin baxıb-baxmadığı', 'merkez.html#gonderisler', ok],
+    ['👥', 'Həkimlər', 'Platformadakı həkimləri tapın', 'merkez.html#hekimler', ok],
+    ['🩻', 'CBCT Baxış', 'Görüntüləri yoxlayın', 'cbct.html', true]
   ];
   $('#tiles').innerHTML = tiles.map(([ic, t, s, h, on]) => `<a class="tile ${on ? '' : 'off'}" href="${h}"><span style="font-size:22px">${ic}</span><b>${t}</b><span>${s}</span></a>`).join('');
   const f = $('#pf');

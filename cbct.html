@@ -139,8 +139,10 @@
   .tool-wl .view canvas{cursor:ns-resize}
   .tool-rot .view canvas{cursor:alias}
   .tool-implant .view canvas{cursor:cell}
-  .mtabs,.sheet-handle,.slbtns,.fab{display:none}
+  .mtabs,.sheet-handle,.slbtns,.fab,.mbar,.sheet-head{display:none}
   .tgrid .more{display:none}
+  .sec{display:contents}
+  .sheet-bg{display:none}
   .fab{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;gap:8px;background:rgba(14,20,32,.95);border:1px solid #2A3650;border-radius:12px;padding:6px}
   .fab.show{display:flex}
   .btn-install{display:none}
@@ -155,7 +157,7 @@
     .mtabs{display:flex;gap:4px;padding:6px 6px 0;overflow-x:auto;scrollbar-width:none}
     .mtabs button{flex:1;padding:7px 6px;font-size:12px;border-radius:8px;justify-content:center;white-space:nowrap}
     .mtabs button.on{background:#2DD4EC;color:#0A1018;border-color:#2DD4EC}
-    .grid{grid-template-columns:1fr !important;grid-template-rows:1fr !important;padding:6px 6px 84px;overflow:hidden}
+    .grid{grid-template-columns:1fr !important;grid-template-rows:1fr !important;padding:6px;overflow:hidden}
     .grid > *{display:none !important}
     .grid > .mshow{display:flex !important}
     .grid > .view.mshow{display:block !important}
@@ -164,17 +166,29 @@
     .slbtns{display:flex;flex-direction:column;gap:8px;position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:2}
     .slbtns button{width:42px;height:42px;padding:0;justify-content:center;font-size:16px;border-radius:12px;background:rgba(26,34,51,.85)}
     .vhint{bottom:auto;top:34px;white-space:normal;text-align:center;max-width:88%}
-    .tools{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:78vh;z-index:6;border-left:0;border-top:1px solid #2A3650;border-radius:18px 18px 0 0;
-      transform:translateY(calc(100% - 72px));transition:transform .25s ease;box-shadow:0 -12px 40px rgba(0,0,0,.5);padding:0 12px calc(16px + env(safe-area-inset-bottom))}
-    .tools.open{transform:none;overflow:auto}
-    .sheet-handle{display:flex;justify-content:center;align-items:center;height:20px;cursor:pointer;position:sticky;top:0;background:#0E1420;z-index:1}
-    .sheet-handle span{width:44px;height:5px;border-radius:9px;background:#3a4a6a}
-    .tools h4:first-of-type{display:none}
-    .tgrid{grid-template-columns:repeat(4,1fr)}
-    .tools:not(.open) .tgrid{grid-template-columns:repeat(8,1fr)}
-    .tools:not(.open) .tgrid button span{display:none}
-    .tools:not(.open) .tgrid button{padding:10px 0;font-size:18px}
-    .tgrid .more{display:flex}
+    .tools{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;max-height:62vh;z-index:7;border-left:0;border:1px solid #2A3650;border-bottom:0;
+      border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -12px 40px rgba(0,0,0,.55);padding:0 14px 16px;overflow:auto;gap:9px}
+    .tools.open{transform:none}
+    .sheet-head{display:flex;gap:8px;align-items:center;position:sticky;top:0;background:#0E1420;padding:12px 0 8px;z-index:1}
+    .sheet-tabs{display:flex;gap:5px;flex:1;overflow-x:auto}
+    .sheet-tabs button{flex:1;justify-content:center;padding:9px 6px;font-size:12.5px;border-radius:10px}
+    .sheet-tabs button.on{background:#2DD4EC;color:#0A1018;border-color:#2DD4EC}
+    #sheetClose{padding:9px 12px}
+    .sec{display:none;flex-direction:column;gap:9px}
+    .sec.on{display:flex}
+    .sec-tools,.sec h4{display:none !important}
+    .tools button,.tools select{min-height:44px;font-size:14px}
+    .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:6;display:none}
+    .sheet-bg.show{display:block}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;background:#0E1420;border-top:1px solid #2A3650;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+    .mbar button{flex:1;flex-direction:column;gap:2px;justify-content:center;padding:6px 2px;border:0;background:transparent;border-radius:12px;min-height:52px}
+    .mbar button i{font-style:normal;font-size:21px;line-height:1}
+    .mbar button span{font-size:11px;font-weight:600;color:#93A1B8}
+    .mbar button.on{background:rgba(45,212,236,.14)}
+    .mbar button.on span{color:#2DD4EC}
+    .grid{padding-bottom:calc(70px + env(safe-area-inset-bottom)) !important}
+    .slbtns{opacity:.75}
+    .slbtns button{width:38px;height:38px}
     .xr{position:fixed;left:0 !important;right:0 !important;top:0 !important;bottom:0;width:auto;border-radius:0;z-index:8;padding-top:env(safe-area-inset-top)}
     .disclaimer{display:none}
     .xr-body{flex-direction:column;overflow:auto}
@@ -233,14 +247,15 @@
           <li><b>İmplant ətrafında fırlat</b> sürgüsü — kəsiklər implantın oxu ətrafında fırlanır</li>
           <li><b>☢ 2D rentgen</b> — kəsikdə sahəni seçin; şüa kəsiyə perpendikulyar keçir. Periapikal üçün kəsiyi diş sırasına paralel qoyun.</li>
           <li><b>İki dəfə klik</b> — zoom-u sıfırla · <b>Delete</b> — seçilmiş implantı sil</li>
-          <li><b>Telefonda:</b> iki barmaqla sıxıb-açın — zoom, iki barmaqla sürüşdürün — pan, iki barmaqla fırladın — kəsik bucağı, ▲▼ — kəsiklər</li>
+          <li><b>Telefonda:</b> toxunun — nöqtə seç · bir barmaqla yuxarı/aşağı — kəsiklər · iki barmaq — zoom və sürüşdürmə · iki dəfə toxunun — sıfırla · <b>Fırlat</b> rejimində iki barmaqla fırladın</li>
         </ul>
       </div>
     </div>
   </div>
 
   <aside class="tools" id="tools">
-    <div class="sheet-handle" id="sheetHandle"><span></span></div>
+    <div class="sheet-head"><div class="sheet-tabs" id="sheetTabs"><button data-sec="view" class="on">Görüntü</button><button data-sec="pano">Panoramik</button><button data-sec="implant">İmplant</button><button data-sec="xray">Rentgen</button></div><button id="sheetClose" title="Bağla">✕</button></div>
+    <div class="sec sec-tools" data-sec="tools">
     <h4>ALƏTLƏR</h4>
     <div class="tgrid">
       <button data-tool="cross" class="on" title="Kursor: kəsişmə nöqtəsini seç, implantı tut">✛<span>Kursor</span></button>
@@ -250,17 +265,14 @@
       <button data-tool="rot" title="Kəsiklərin bucağını fırlat">⟳<span>Fırlat</span></button>
       <button data-tool="measure" title="İki nöqtə arası məsafə (mm)">📏<span>Ölçü</span></button>
       <button data-tool="slice" title="Yuxarı/aşağı sürüşdürərək kəsiklər arasında keç">⇕<span>Kəsik</span></button>
-      <button class="more" id="btnMore" title="Bütün alətlər">☰<span>Daha çox</span></button>
     </div>
     <div class="trow">
       <button id="btnZoomIn" title="Aktiv görüntünü böyüt">＋</button>
       <button id="btnZoomOut" title="Aktiv görüntünü kiçilt">－</button>
       <button id="btnFit" title="Zoom və sürüşməni sıfırla">Sığdır</button>
     </div>
-    <button id="btnReset" class="wide">⟲ Bucaq və mövqeyi sıfırla</button>
-    <button id="btnLines" class="wide">👁 Kəsik xətlərini gizlət</button>
-    <button id="btnClear" class="wide">✕ Ölçüləri sil</button>
-
+    </div>
+    <div class="sec on" data-sec="view">
     <h4>GÖRÜNTÜ</h4>
     <select id="preset" class="wide" title="Pəncərə (W/L)">
       <option value="auto">Pəncərə: Avto</option>
@@ -271,6 +283,12 @@
     </select>
     <button id="btnInv" class="wide">🌓 Tərs rənglər</button>
 
+    <button id="btnReset" class="wide">⟲ Bucaq və mövqeyi sıfırla</button>
+    <button id="btnLines" class="wide">👁 Kəsik xətlərini gizlət</button>
+    <button id="btnClear" class="wide">✕ Ölçüləri sil</button>
+
+    </div>
+    <div class="sec" data-sec="pano">
     <h4>PANORAMİK</h4>
     <button id="btnPano" class="wide">〰 Panoramik çək</button>
     <div class="trow" id="panoDrawRow" style="display:none"><button id="panoUndo" title="Son nöqtəni sil (Backspace)">↶ Geri</button><button id="panoCancel" class="danger" title="Çəkməkdən imtina et (Esc)">✕ Ləğv et</button></div>
@@ -292,10 +310,8 @@
       <option value="3">Addım: 3 mm</option>
     </select>
 
-    <h4>2D RENTGEN SİMULYATORU</h4>
-    <button id="btnXray" class="wide">☢ Sensoru yerləşdir → 2D rentgen</button>
-    <p class="tip" style="margin:0">Sagittal (və ya istənilən) kəsikdə dişin üzərinə klikləyin və ya sahə çəkin — sensor ölçüsündə periapikal şəkil alınır, şüa kəsiyə perpendikulyar keçir.</p>
-
+    </div>
+    <div class="sec" data-sec="implant">
     <h4>İMPLANT</h4>
     <button id="btnAddImplant" class="wide primary">＋ İmplant əlavə et</button>
     <div class="irow">
@@ -312,7 +328,22 @@
       <div class="iminfo" id="imInfo"></div>
     </div>
     <p class="tip">İmplantı əlavə etmək üçün düyməni basıb kəsikdə implantın mərkəzinə klikləyin. Ən rahatı: panoramik qövsü çəkin, ◀ ▶ ilə dişin yerinə gəlin və implantı KƏSİK görüntüsündə qoyun.</p>
+  </div>
+    <div class="sec" data-sec="xray">
+    <h4>2D RENTGEN SİMULYATORU</h4>
+    <button id="btnXray" class="wide">☢ Sensoru yerləşdir → 2D rentgen</button>
+    <p class="tip" style="margin:0">Sagittal (və ya istənilən) kəsikdə dişin üzərinə klikləyin və ya sahə çəkin — sensor ölçüsündə periapikal şəkil alınır, şüa kəsiyə perpendikulyar keçir.</p>
+
+    </div>
   </aside>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <nav class="mbar" id="mbar">
+    <button data-mtool="cross" class="on"><i>👆</i><span>Gəz</span></button>
+    <button data-mtool="wl"><i>☀️</i><span>Kontrast</span></button>
+    <button data-mtool="measure"><i>📏</i><span>Ölçü</span></button>
+    <button data-mtool="rot"><i>⟳</i><span>Fırlat</span></button>
+    <button data-mtool="menu"><i>☰</i><span>Menyu</span></button>
+  </nav>
 
   <div class="xr" id="xr">
     <div class="xr-head" id="xrHead"><b>☢ 2D Rentgen simulyasiyası</b><span id="xrSrc"></span><button id="xrBig" title="Böyüt / kiçilt (iki dəfə klik)">⤢</button><button id="xrClose" title="Bağla">✕</button></div>
@@ -1069,14 +1100,16 @@ for (const n of NAMES) {
       setP(im.c.slice(), n);
     } else if (e.button === 0) {
       // implant rotation handle / implant body / pano control point / crosshair
-      if (v.handle && Math.hypot(v.handle.pt[0] - X, v.handle.pt[1] - Y) < 10 * dpr()) { drag = { t: 'imrot', im: v.handle.im }; return; }
+      const hitR = (e.pointerType === 'touch' ? 26 : 10) * dpr();
+      if (v.handle && Math.hypot(v.handle.pt[0] - X, v.handle.pt[1] - Y) < hitR) { drag = { t: 'imrot', im: v.handle.im }; return; }
       const hit = (v.hulls || []).slice().reverse().find(h => inPoly([X, Y], h.poly));
       if (hit) { selectImplant(hit.im); drag = { t: 'immove', im: hit.im, w0: w, c0: hit.im.c.slice() }; return; }
       if (n === 'axial' && S.pano.pts.length) {
         const B = basis(v);
-        const idx = S.pano.pts.findIndex(p => { const s = worldToScreen(v, p, B); return Math.hypot(s[0] - X, s[1] - Y) < 10 * dpr(); });
+        const idx = S.pano.pts.findIndex(p => { const s = worldToScreen(v, p, B); return Math.hypot(s[0] - X, s[1] - Y) < hitR; });
         if (idx >= 0) { drag = { t: 'pt', idx }; return; }
       }
+      if (e.pointerType === 'touch') { drag = { t: 'touchnav', x0: e.clientX, y0: e.clientY, y: e.clientY, w, moved: false }; return; }
       if (S.sel) selectImplant(null);
       drag = { t: 'cross' }; setP(w, n);
     }
@@ -1089,7 +1122,11 @@ for (const n of NAMES) {
     if (n === 'axial' && S.pano.drawing) { S.pano.hover = w; v.needDraw = true; schedule(); return; }
     if (S.tool === 'measure' && v.pending) { v.hover = w; v.needDraw = true; schedule(); }
     if (!drag) return;
-    if (drag.t === 'slice') { const st = 7; while (Math.abs(e.clientY - drag.y) >= st) { const d = e.clientY > drag.y ? 1 : -1; stepSlice(v, d); drag.y += d * st; } }
+    if (drag.t === 'touchnav') {
+      if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 10) { drag.moved = true; drag.y = e.clientY; }
+      if (drag.moved) { const st = 6; while (Math.abs(e.clientY - drag.y) >= st) { const d = e.clientY > drag.y ? 1 : -1; stepSlice(v, d); drag.y += d * st; } }
+    }
+    else if (drag.t === 'slice') { const st = 7; while (Math.abs(e.clientY - drag.y) >= st) { const d = e.clientY > drag.y ? 1 : -1; stepSlice(v, d); drag.y += d * st; } }
     else if (drag.t === 'xray') { XR.drag.b = w; v.needDraw = true; schedule(); }
     else if (drag.t === 'cross') setP(w, n);
     else if (drag.t === 'pt') { S.pano.pts[drag.idx] = w; panoDirty = true; v.needDraw = true; PV.needDraw = true; schedule(); }
@@ -1125,6 +1162,11 @@ for (const n of NAMES) {
   const end = () => {
     if (drag && (drag.t === 'imrot' || drag.t === 'immove')) renderImplantList();
     if (drag && drag.t === 'xray') xrFinishSelection();
+    if (drag && drag.t === 'touchnav' && !drag.moved) {
+      const now = Date.now();
+      if (v.lastTap && now - v.lastTap < 320) { v.zoom = 1; v.panx = v.pany = 0; v.needSample = true; schedule(); v.lastTap = 0; }
+      else { v.lastTap = now; if (S.sel) selectImplant(null); setP(drag.w, n); }
+    }
     drag = null; v.el.classList.remove('rotating');
   };
   c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
@@ -1528,20 +1570,26 @@ document.querySelectorAll('#mtabs button').forEach(b => b.onclick = () => setMob
 const _showTab = showTab;
 showTab = function (t) { _showTab(t); if (isMobile() && t === 'pano' && mView !== 'pano') setMobileView('pano'); };
 
-// bottom sheet
+// bottom bar + menu sheet
 const sheet = $('#tools');
-const openSheet = on => sheet.classList.toggle('open', on);
-$('#sheetHandle').onclick = () => openSheet(!sheet.classList.contains('open'));
-$('#btnMore').onclick = () => openSheet(true);
-function onToolChosen() { if (isMobile()) openSheet(false); }
-// actions inside the sheet that need the user to work in a view close it
-['btnPano', 'btnAddImplant', 'btnXray', 'imAlign', 'btnReset', 'btnFit'].forEach(id => $('#' + id).addEventListener('click', () => { if (isMobile()) openSheet(false); }));
-// a swipe down on the handle closes the sheet
-{
-  let y0 = null;
-  $('#sheetHandle').addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
-  $('#sheetHandle').addEventListener('touchmove', e => { if (y0 !== null && e.touches[0].clientY - y0 > 40) { openSheet(false); y0 = null; } }, { passive: true });
+let sheetSec = 'view';
+function openSheet(on, sec) {
+  if (sec) { sheetSec = sec; document.querySelectorAll('#sheetTabs button').forEach(b => b.classList.toggle('on', b.dataset.sec === sec)); document.querySelectorAll('.sec[data-sec]').forEach(s => s.classList.toggle('on', s.dataset.sec === sec)); }
+  sheet.classList.toggle('open', on); $('#sheetBg').classList.toggle('show', on && isMobile());
+  document.querySelector('[data-mtool="menu"]').classList.toggle('on', on);
 }
+document.querySelectorAll('#sheetTabs button').forEach(b => b.onclick = () => openSheet(true, b.dataset.sec));
+$('#sheetClose').onclick = () => openSheet(false);
+$('#sheetBg').onclick = () => openSheet(false);
+document.querySelectorAll('#mbar button').forEach(b => b.onclick = () => {
+  const t = b.dataset.mtool;
+  if (t === 'menu') { openSheet(!sheet.classList.contains('open'), sheetSec); return; }
+  openSheet(false); setTool(t);
+});
+function syncMbar(t) { document.querySelectorAll('#mbar button[data-mtool]').forEach(b => { if (b.dataset.mtool !== 'menu') b.classList.toggle('on', b.dataset.mtool === t); }); }
+function onToolChosen(t) { syncMbar(t); if (isMobile()) openSheet(false); }
+// actions inside the sheet that need the user to work in a view close it
+['btnPano', 'btnAddImplant', 'btnXray', 'imAlign', 'btnReset', 'btnFit', 'csPrev', 'csNext'].forEach(id => $('#' + id).addEventListener('click', () => { if (isMobile()) openSheet(false); }));
 
 // floating bar while drawing the panoramic curve
 const _setPanoDrawing = setPanoDrawing;
@@ -1592,7 +1640,7 @@ function attachGestures(v) {
     if (!v.isPano) {
       let da = g.ang - G.ang; da = Math.atan2(Math.sin(da), Math.cos(da));
       const dead = 0.17; // ~10° before twisting starts rotating, so pinching doesn't rotate by accident
-      if (!G.rotOn && Math.abs(da) > dead) G.rotOn = true;
+      if (!G.rotOn && Math.abs(da) > dead && S.tool === 'rot') G.rotOn = true;
       if (G.rotOn) {
         S.cs = false;
         const B = basis(v), sgn = Math.sign(dot(cross(B.n, B.U), B.V)) || 1, axis = S.n[v.name];
@@ -1870,6 +1918,47 @@ document.addEventListener('drop', async e => {
 });
 if (typeof dicomParser === 'undefined') showErr('DICOM kitabxanası yüklənmədi. İnternet bağlantısını yoxlayın.');
 markAll();
+
+/* ---------------- open a study sent through the platform: cbct.html?study=<id> ---------------- */
+(async () => {
+  const sid = new URLSearchParams(location.search).get('study');
+  if (!sid || !/^[0-9a-f-]{36}$/i.test(sid)) return;
+  const addScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('yüklənmədi: ' + src)); document.head.appendChild(s); });
+  const next = encodeURIComponent('cbct.html?study=' + sid);
+  try {
+    showProg(0, 'Bağlantı qurulur…');
+    await addScript('supa-config.js');
+    await addScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js');
+    const cfg = window.DIGIPEX_SB || {};
+    if (!cfg.url || cfg.url.includes('XXXX')) return showErr('Server hələ qoşulmayıb.');
+    const sbc = window.supabase.createClient(cfg.url, cfg.key);
+    const { data: { session } } = await sbc.auth.getSession();
+    if (!session) return showErr(`Bu görüntünü açmaq üçün <a href="giris.html?next=${next}">hesabınıza daxil olun</a>.`);
+    const { data: st, error } = await sbc.from('studies').select('*').eq('id', sid).maybeSingle();
+    if (error || !st) return showErr('Göndəriş tapılmadı, silinib və ya sizə aid deyil.');
+    if (st.status === 'uploading') return showErr('Bu göndəriş hələ tam yüklənməyib.');
+    const parts = [];
+    for (let i = 0; i < Math.max(1, st.parts); i++) {
+      showProg(0.02 + 0.6 * i / Math.max(1, st.parts), `${st.patient_name} — yüklənir ${i + 1} / ${st.parts} (${(st.file_size / 1e6).toFixed(0)} MB)`);
+      let blob = null, err = null;
+      for (let a = 0; a < 3 && !blob; a++) {
+        const r = await sbc.storage.from('studies').download(`${st.id}/part-${String(i).padStart(3, '0')}`);
+        blob = r.data; err = r.error;
+        if (!blob) await new Promise(r => setTimeout(r, 1200 * (a + 1)));
+      }
+      if (!blob) throw err || new Error('hissə yüklənmədi');
+      parts.push(blob);
+    }
+    sbc.rpc('mark_viewed', { sid: st.id }).then(() => {}, () => {});
+    document.title = `${st.patient_name} — Digipex CBCT`;
+    const file = new File(parts, st.file_name || 'study.zip', { type: st.file_name && !/\.zip$/i.test(st.file_name) ? 'application/octet-stream' : 'application/zip' });
+    await loadFiles([file]);
+    const meta = $('#meta');
+    if (meta) meta.insertAdjacentHTML('afterbegin', `<span>Göndərən</span><b>${esc(st.center_label || '')}</b>${st.note ? `<span>Qeyd</span><b>${esc(st.note)}</b>` : ''}`);
+  } catch (e) {
+    showErr('Göndərişi açarkən xəta baş verdi: ' + esc(e.message || String(e)));
+  }
+})();
 </script>
 </body>
 </html>

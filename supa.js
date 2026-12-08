@@ -1,10 +1,7 @@
 // Digipex — Supabase bağlantısı (bütün hesab səhifələri üçün ortaq)
-// Yeni Supabase layihəsini yaradandan sonra bu iki sətri doldurun:
-//   Supabase → Project Settings → API → Project URL və "anon public" açar.
-// anon açar ictimaidir, brauzerdə olması təhlükəsizdir (məlumatı RLS qoruyur).
-// "service_role" açarını HEÇ VAXT bura yazmayın.
-const SUPABASE_URL = 'https://XXXXXXXX.supabase.co';
-const SUPABASE_ANON_KEY = 'XXXXXXXX';
+// Bağlantı məlumatları supa-config.js faylındadır.
+const SUPABASE_URL = (window.DIGIPEX_SB || {}).url || 'https://XXXX';
+const SUPABASE_ANON_KEY = (window.DIGIPEX_SB || {}).key || '';
 
 const SITE_URL = location.origin;
 const SB_READY = !SUPABASE_URL.includes('XXXX') && typeof window.supabase !== 'undefined';
@@ -46,10 +43,20 @@ async function currentProfile() {
   if (error) return { user: session.user, profile: null, error };
   return { user: session.user, profile: data };
 }
-// Header-də "Giriş" linkini "Hesabım" ilə əvəz et
+// Header-də "Giriş" linkini "Hesabım" / "Kabinet" ilə əvəz et
 async function updateHeader() {
   const a = document.getElementById('navAccount'); if (!a || !sb) return;
   const { data: { session } } = await sb.auth.getSession();
-  if (session) { a.textContent = 'Hesabım'; a.href = 'hesab.html'; }
+  if (!session) return;
+  a.textContent = 'Hesabım'; a.href = 'hesab.html';
+  const { data } = await sb.from('profiles').select('role,status').eq('id', session.user.id).maybeSingle();
+  if (data && data.role === 'xray_center') { a.textContent = 'Kabinet'; a.href = 'merkez.html'; }
+  if (data && data.role === 'doctor' && data.status === 'approved') {
+    const g = document.createElement('a'); g.href = 'gelenler.html'; g.textContent = 'Gələnlər'; a.before(g);
+  }
 }
-updateHeader();
+document.addEventListener('DOMContentLoaded', updateHeader);
+
+const fmtSize = b => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b >= 1e6 ? (b / 1e6).toFixed(0) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+const fmtDT = s => s ? new Date(s).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+const fmtD = s => s ? new Date(s).toLocaleDateString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
