@@ -67,7 +67,7 @@
 
     <!-- YENİ GÖNDƏRİŞ -->
     <section data-p="yeni">
-      <form id="nf" novalidate>
+      <form action="javascript:void(0)" id="nf" novalidate>
         <h3 style="margin:0 0 4px;font-size:15px">1. Pasiyent və müayinə</h3>
         <div class="row2">
           <label class="f">Pasiyentin adı, soyadı<input name="patient_name" required maxlength="120"></label>
@@ -148,7 +148,7 @@ function renderStats() {
 }
 const STATUS_TXT = { uploading: 'Yüklənir / yarımçıq', sent: 'Göndərildi', viewed: 'Baxıldı' };
 function waLink(s) {
-  const t = `Salam! ${me.org_name || 'Rentgen mərkəzi'} — ${s.patient_name} (${MOD_SHORT(s.modality)}) görüntüləri Digipex-də sizin hesabınıza göndərildi: ${SITE_URL}/gelenler.html`;
+  const t = `Salam! ${me.org_name || 'Rentgen mərkəzi'} — ${s.patient_name} (${MOD_SHORT(s.modality)}) görüntüləri Digipex-də sizin hesabınıza göndərildi: ${SITE_URL}/hekim.html`;
   return 'https://wa.me/?text=' + encodeURIComponent(t);
 }
 function renderStudies() {

@@ -52,9 +52,7 @@ async function updateHeader() {
   a.textContent = 'Hesabım'; a.href = 'hesab.html';
   const { data } = await sb.from('profiles').select('role,status').eq('id', session.user.id).maybeSingle();
   if (data && data.role === 'xray_center') { a.textContent = 'Kabinet'; a.href = 'merkez.html'; }
-  if (data && data.role === 'doctor' && data.status === 'approved') {
-    const g = document.createElement('a'); g.href = 'gelenler.html'; g.textContent = 'Gələnlər'; a.before(g);
-  }
+  if (data && data.role === 'doctor') { a.textContent = 'Kabinet'; a.href = 'hekim.html'; }
 }
 document.addEventListener('DOMContentLoaded', updateHeader);
 

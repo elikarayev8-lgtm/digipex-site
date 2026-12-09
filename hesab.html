@@ -29,7 +29,7 @@
     <div class="msg" id="stMsg" style="margin-top:18px"></div>
     <div class="tiles" id="tiles"></div>
     <h3 style="margin:30px 0 4px;font-size:15px">Profil məlumatları</h3>
-    <form id="pf" style="margin-top:12px">
+    <form action="javascript:void(0)" id="pf" style="margin-top:12px">
       <div class="row2">
         <label class="f"><span id="lName">Ad, soyad</span><input name="full_name" maxlength="120"></label>
         <label class="f"><span id="lOrg">Klinika</span><input name="org_name" maxlength="160"></label>
@@ -54,13 +54,14 @@
   </div>
 </div>
 <script>
+$('#pf').addEventListener('submit', e => e.preventDefault()); // səhifə heç vaxt formu URL-ə göndərməsin
 (async () => {
   if (setupWarning()) { $('#loading').textContent = ''; return; }
   const r = await currentProfile();
   if (!r) { location.href = 'giris.html'; return; }
   $('#loading').classList.add('hidden'); $('#out').classList.remove('hidden');
   const p = r.profile;
-  if (!p) { showMsg($('#stMsg'), 'err', 'Profil tapılmadı. Bizimlə əlaqə saxlayın.'); return; }
+  if (!p) { showMsg($('#stMsg'), 'err', 'Profil oxunmadı: ' + esc((r.error && (r.error.message || r.error.code)) || 'naməlum xəta')); return; }
   const isDoc = p.role === 'doctor';
   $('#hName').textContent = p.full_name || r.user.email;
   $('#hRole').textContent = `${ROLE_AZ[p.role]}${p.org_name ? ' · ' + p.org_name : ''} · ${r.user.email}`;
@@ -71,7 +72,7 @@
   const tiles = isDoc ? [
     ['🩻', 'CBCT Baxış', 'CBCT / DICOM fayllarını açın, implant planlayın', 'cbct.html', true],
     ['⬇️', 'Digipex proqramı', 'Müalicə planlaması proqramını yükləyin', './#pricing', ok],
-    ['📥', 'Gələn görüntülər', 'Rentgen mərkəzlərinin sizə göndərdiyi CBCT və rentgenlər', 'gelenler.html', ok]
+    ['🏠', 'Həkim kabineti', 'Gələn CBCT-lər, pasiyentlər və mərkəzlər', 'hekim.html', true]
   ] : [
     ['📤', 'Həkimə göndər', 'CBCT / rentgeni birbaşa həkimin hesabına göndərin', 'merkez.html#yeni', ok],
     ['📋', 'Göndərişlər', 'Göndərdiyiniz görüntülər və həkimin baxıb-baxmadığı', 'merkez.html#gonderisler', ok],

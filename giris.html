@@ -23,7 +23,7 @@
   <div id="login">
     <h1>Giriş</h1>
     <p class="sub">Həkim və rentgen mərkəzi hesabına daxil olun.</p>
-    <form id="f" novalidate>
+    <form action="javascript:void(0)" id="f" novalidate>
       <label class="f">E-mail<input name="email" type="email" required autocomplete="email"></label>
       <label class="f">Şifrə<input name="password" type="password" required autocomplete="current-password"></label>
       <div class="msg" id="msg"></div>
@@ -35,7 +35,7 @@
   <div id="reset" class="hidden">
     <h1>Yeni şifrə</h1>
     <p class="sub">Hesabınız üçün yeni şifrə təyin edin.</p>
-    <form id="f2" novalidate>
+    <form action="javascript:void(0)" id="f2" novalidate>
       <label class="f">Yeni şifrə <small>ən azı 8 simvol</small><input name="p1" type="password" minlength="8" autocomplete="new-password"></label>
       <label class="f">Təkrar<input name="p2" type="password" minlength="8" autocomplete="new-password"></label>
       <div class="msg" id="msg2"></div>
@@ -55,7 +55,7 @@ f.onsubmit = async e => {
   if (error) return showMsg(msg, 'err', azError(error));
   const r = await currentProfile();
   const back = new URLSearchParams(location.search).get('next');
-  location.href = back && /^[\w.-]+\.html(\?[\w=&-]*)?$/.test(back) ? back : (r && r.profile && r.profile.role === 'xray_center' ? 'merkez.html' : 'hesab.html');
+  location.href = back && /^[\w.-]+\.html(\?[\w=&-]*)?$/.test(back) ? back : (r && r.profile && r.profile.role === 'xray_center' ? 'merkez.html' : (r && r.profile && r.profile.role === 'doctor' ? 'hekim.html' : 'hesab.html'));
 };
 $('#forgot').onclick = async e => {
   e.preventDefault();
