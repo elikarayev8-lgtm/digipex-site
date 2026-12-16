@@ -2,8 +2,8 @@
 // Patient files are never cached or sent anywhere; only the app itself is cached.
 const CACHE = 'digipex-cbct-v2';
 const APP = ['cbct.html', 'digipex-logo.jpg', 'favicon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest',
-  'cbct_libs/dicomParser.min.js',
-  'cbct_libs/jszip.min.js'];
+  'https://cdn.jsdelivr.net/npm/dicom-parser@1.8.21/dist/dicomParser.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(APP.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });

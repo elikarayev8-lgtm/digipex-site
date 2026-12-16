@@ -13,8 +13,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Digipex CBCT">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="cbct_libs/dicomParser.min.js"></script>
-<script src="cbct_libs/jszip.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/dicom-parser@1.8.21/dist/dicomParser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -44,6 +47,13 @@
   .vhint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(245,185,74,.95);color:#1a1200;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;pointer-events:none;display:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   .maxbtn{position:absolute;right:8px;bottom:8px;padding:4px 8px;font-size:11px;opacity:.7}
   .maxbtn:hover{opacity:1}
+  .sbar{position:absolute;right:5px;top:58px;bottom:44px;width:14px;border-radius:7px;background:rgba(147,161,184,.13);cursor:ns-resize;z-index:2;display:none;touch-action:none}
+  .has-vol .sbar{display:block}
+  .sbar:hover,.sbar.drag{background:rgba(147,161,184,.24)}
+  .sbar .thumb{position:absolute;left:2px;right:2px;height:30px;border-radius:5px;background:var(--sc,#2DD4EC);opacity:.75;pointer-events:none}
+  .sbar:hover .thumb,.sbar.drag .thumb{opacity:1}
+  .sbar .stip{position:absolute;right:20px;transform:translateY(-50%);background:rgba(10,14,22,.92);border:1px solid #2A3650;color:#E6EDF7;font-size:11px;padding:3px 7px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none}
+  .sbar:hover .stip,.sbar.drag .stip{display:block}
   .grid.single{grid-template-columns:1fr;grid-template-rows:1fr}
   .grid.single > *:not(.max){display:none !important}
   .quad4{display:flex;flex-direction:column;min-height:0;gap:4px}
@@ -160,6 +170,7 @@
     .grid > .view.mshow{display:block !important}
     .quad4 .tabs{display:none}
     .maxbtn{display:none}
+    .sbar,.has-vol .sbar{display:none}
     .slbtns{display:flex;flex-direction:column;gap:8px;position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:2}
     .slbtns button{width:42px;height:42px;padding:0;justify-content:center;font-size:16px;border-radius:12px;background:rgba(26,34,51,.85)}
     .vhint{bottom:auto;top:34px;white-space:normal;text-align:center;max-width:88%}
@@ -212,9 +223,9 @@
   <div class="mtabs" id="mtabs"><button data-mv="axial" class="on">Aksial</button><button data-mv="coronal">Koronal</button><button data-mv="sagittal">Sagittal</button><button data-mv="pano">Panoramik</button><button data-mv="info">Məlumat</button></div>
   <div class="fab" id="fab"><button id="fabUndo">↶ Geri</button><button id="fabDone" class="primary">✓ Bitir</button><button id="fabCancel">✕ Ləğv</button></div>
   <div class="grid" id="grid">
-    <div class="view" id="v-axial"><canvas></canvas><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#2DD4EC">AKSİAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
-    <div class="view" id="v-coronal"><canvas></canvas><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#f5b94a">KORONAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
-    <div class="view" id="v-sagittal"><canvas></canvas><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#c084fc">SAGİTTAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
+    <div class="view" id="v-axial"><canvas></canvas><div class="sbar" style="--sc:#2DD4EC" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#2DD4EC">AKSİAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
+    <div class="view" id="v-coronal"><canvas></canvas><div class="sbar" style="--sc:#f5b94a" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#f5b94a">KORONAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
+    <div class="view" id="v-sagittal"><canvas></canvas><div class="sbar" style="--sc:#c084fc" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#c084fc">SAGİTTAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
     <div class="quad4" id="quad4">
       <div class="tabs"><button id="tabPano">Panoramik</button><button id="tabInfo" class="on">Məlumat</button></div>
       <div class="view" id="v-pano" style="display:none"><canvas></canvas><div class="vlabel" style="color:#3fe0a0">PANORAMİK</div><div class="vinfo"></div>
@@ -1299,6 +1310,63 @@ $('#imRot').addEventListener('wheel', e => { e.preventDefault(); const el = e.ta
 $('#panoCancel').onclick = cancelPano;
 $('#panoUndo').onclick = () => { if (S.pano.drawing && S.pano.pts.length) { S.pano.pts.pop(); setPanoDrawing(true); } };
 $('#panoDelete').onclick = deletePano;
+
+// ---- Kəsik sürüşdürmə zolağı (hər görüntünün sağında)
+function sliceRange(v) {
+  const d = S.pano.data;
+  if (v.name === 'sagittal' && S.cs && d && S.pano.sel >= 0)
+    return { cs: true, min: 0, max: d.W - 1, pos: S.pano.sel, step: 1 };
+  const n = S.n[v.name], X = (S.nx - 1) * S.sx, Y = (S.ny - 1) * S.sy, Z = (S.nz - 1) * S.sz;
+  let lo = Infinity, hi = -Infinity;
+  for (const x of [0, X]) for (const y of [0, Y]) for (const z of [0, Z]) { const t = n[0] * x + n[1] * y + n[2] * z; if (t < lo) lo = t; if (t > hi) hi = t; }
+  const step = Math.abs(n[0]) * S.sx + Math.abs(n[1]) * S.sy + Math.abs(n[2]) * S.sz;
+  return { cs: false, min: lo, max: hi, pos: dot(S.P, n), step };
+}
+function setSliceFrac(v, t) {
+  const r = sliceRange(v); t = clamp(t, 0, 1);
+  if (r.cs) {
+    const d = S.pano.data, rr = (dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm;
+    panoNavigate(Math.round(t * r.max), rr); return;
+  }
+  const target = r.min + t * (r.max - r.min);
+  S.P = add(S.P, mul(S.n[v.name], target - r.pos));
+  projectCenter(v); v.needSample = true;
+  for (const o of NAMES) if (o !== v.name) VIEWS[o].needDraw = true;
+  PV.needDraw = true; schedule();
+}
+function updateSbars() {
+  document.body.classList.toggle('has-vol', !!S.vol);
+  if (!S.vol) return;
+  for (const n of NAMES) {
+    const v = VIEWS[n], bar = v.sbar; if (!bar) continue;
+    const r = sliceRange(v), span = Math.max(1e-6, r.max - r.min);
+    const f = clamp((r.pos - r.min) / span, 0, 1), h = bar.clientHeight, th = bar.thumb.offsetHeight;
+    bar.thumb.style.top = (f * (h - th)) + 'px';
+    const total = Math.round(span / r.step) + 1, k = Math.round((r.pos - r.min) / r.step) + 1;
+    bar.tip.textContent = (r.cs ? 'Kəsik ' : '') + clamp(k, 1, total) + ' / ' + total;
+    bar.tip.style.top = (f * (h - th) + th / 2) + 'px';
+  }
+}
+for (const n of NAMES) {
+  const v = VIEWS[n], bar = v.el.querySelector('.sbar'); if (!bar) continue;
+  v.sbar = bar; bar.thumb = bar.querySelector('.thumb'); bar.tip = bar.querySelector('.stip');
+  let grab = null;
+  const fracAt = e => { const b = bar.getBoundingClientRect(), th = bar.thumb.offsetHeight; return (e.clientY - b.top - grab) / Math.max(1, b.height - th); };
+  bar.addEventListener('pointerdown', e => {
+    if (!S.vol || e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation(); setActive(n);
+    const tb = bar.thumb.getBoundingClientRect();
+    grab = (e.clientY >= tb.top && e.clientY <= tb.bottom) ? e.clientY - tb.top : bar.thumb.offsetHeight / 2;
+    bar.setPointerCapture(e.pointerId); bar.classList.add('drag');
+    setSliceFrac(v, fracAt(e));
+  });
+  bar.addEventListener('pointermove', e => { if (grab !== null) setSliceFrac(v, fracAt(e)); });
+  const end = () => { grab = null; bar.classList.remove('drag'); };
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+  bar.addEventListener('wheel', e => { if (!S.vol) return; e.preventDefault(); stepSlice(v, e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  bar.addEventListener('contextmenu', e => e.preventDefault());
+}
+{ const _frame = frame; frame = function () { _frame(); updateSbars(); }; }
 /* ---------------- 2D X-ray simulator (digitally reconstructed radiograph) ---------------- */
 const XR = { sel: null, drag: null, open: false, data: null, job: 0, timer: 0 };
 
