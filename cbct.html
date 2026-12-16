@@ -71,6 +71,58 @@
   .pano-empty b{color:#f5b94a}
   .drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0A0F18;z-index:5;padding:24px}
   .drop.hidden{display:none}
+  /* ---- rejimlər: Sərbəst baxış / İmplant ---- */
+  .modesw{display:inline-flex;background:#0A0F18;border:1px solid #2A3650;border-radius:10px;padding:3px;gap:2px;margin-left:6px}
+  .modesw button{border:0;background:transparent;padding:6px 12px;border-radius:7px}
+  .modesw button.on{background:#2DD4EC;color:#0A1018}
+  body.mode-free .sec[data-sec="pano"],body.mode-free .sec[data-sec="implant"],
+  body.mode-free #sheetTabs [data-sec="pano"],body.mode-free #sheetTabs [data-sec="implant"],
+  body.mode-free #tabPano,body.mode-free #mtabs [data-mv="pano"]{display:none!important}
+  /* ---- 3D model ---- */
+  #v-3d canvas{cursor:grab}
+  #v-3d canvas:active{cursor:grabbing}
+  .v3-ctl{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:2;pointer-events:none}
+  .v3-ctl > *{pointer-events:auto}
+  .v3-ctl button{padding:4px 8px;font-size:12px;background:rgba(26,34,51,.88)}
+  .v3-ctl button.on{background:#2DD4EC;color:#0A1018}
+  .v3-ctl label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#C7D2E3;background:rgba(14,20,32,.85);border:1px solid #2A3650;border-radius:8px;padding:3px 8px}
+  .v3-ctl input[type=range]{width:110px;accent-color:#2DD4EC}
+  .v3-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#93A1B8;font-size:13px;padding:20px;pointer-events:none}
+
+  /* ---- 2D rentgen rejimi ---- */
+  .v2d{position:absolute;inset:0;z-index:6;background:#0A0F18;display:flex;min-height:0}
+  .v2d.hidden{display:none}
+  body.mode2d .mbar,body.mode2d .mtabs,body.mode2d .fab,body.mode2d .barhint,body.mode2d .tools{display:none!important}
+  .v2d-main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+  .v2d-tb{display:flex;gap:6px;padding:6px;border-bottom:1px solid #1C2638;background:#0E1420;overflow-x:auto;flex-wrap:wrap;align-items:center}
+  .v2d-tb button{padding:6px 10px}
+  .v2d-tb .sep{height:22px}
+  .v2d-cv{flex:1;position:relative;min-height:0;background:#000}
+  .v2d-cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+  .v2d-cv.t-measure canvas,.v2d-cv.t-angle canvas,.v2d-cv.t-calib canvas{cursor:crosshair}
+  .v2d-cv.t-wl canvas{cursor:ns-resize}
+  .v2d-cv .vinfo{right:10px;top:8px}
+  .v2d-cv .vhint{display:none}
+  .v2d-side{width:250px;border-left:1px solid #1C2638;background:#0E1420;padding:12px;overflow-y:auto;font-size:13px}
+  .v2d-side h4{margin:14px 0 8px;font-size:11px;letter-spacing:.8px;color:#5C6B83}
+  .v2d-side h4:first-child{margin-top:0}
+  .v2d-side .sl{display:grid;grid-template-columns:72px 1fr 34px;gap:6px;align-items:center;margin-bottom:6px;color:#93A1B8;font-size:12px}
+  .v2d-side .sl b{color:#E8EDF5;text-align:right;font-size:12px}
+  .v2d-side input[type=range]{width:100%;accent-color:#2DD4EC}
+  .v2d-side .wide{width:100%;justify-content:center;margin-bottom:6px}
+  .v2d-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .v2d-thumbs canvas{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;border:2px solid #232E45;border-radius:6px;cursor:pointer}
+  .v2d-thumbs canvas.on{border-color:#2DD4EC}
+  .v2d-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;color:#93A1B8;font-size:12px}
+  .v2d-kv b{color:#E8EDF5;font-weight:600;word-break:break-word}
+  .v2d-note{font-size:11.5px;color:#93A1B8;line-height:1.45;background:#121A28;border:1px solid #232E45;border-radius:8px;padding:8px;margin-top:8px}
+  @media (max-width:800px), (pointer:coarse) and (max-width:1000px){
+    .v2d{flex-direction:column}
+    .v2d-side{width:auto;max-height:34vh;border-left:0;border-top:1px solid #1C2638}
+    .v2d-tb{flex-wrap:nowrap}
+    .v2d-tb button{padding:8px 11px;flex:none}
+  }
+
   .dropbox{max-width:620px;width:100%;border:2px dashed #2A3650;border-radius:20px;padding:44px 32px;text-align:center;background:#0E1420;transition:border-color .15s,background .15s}
   .dropbox.over{border-color:#2DD4EC;background:#10202c}
   .dropbox h1{font-family:'Space Grotesk';font-size:28px;margin:14px 0 10px}
@@ -168,6 +220,8 @@
     .quad4 .tabs{display:none}
     .maxbtn{display:none}
     .sbar,.has-vol .sbar{display:none}
+    .modesw{margin-left:0}.modesw button{padding:6px 9px}
+    .v3-ctl input[type=range]{width:80px}
     .slbtns{display:flex;flex-direction:column;gap:8px;position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:2}
     .slbtns button{width:42px;height:42px;padding:0;justify-content:center;font-size:16px;border-radius:12px;background:rgba(26,34,51,.85)}
     .vhint{bottom:auto;top:34px;white-space:normal;text-align:center;max-width:88%}
@@ -211,20 +265,31 @@
   <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex <small>CBCT BAXIŞ</small></a>
   <label class="btn primary">📁 Qovluq aç<input id="inDir" type="file" webkitdirectory directory multiple></label>
   <label class="btn">📄 Fayl / ZIP<input id="inFiles" type="file" multiple></label>
+  <div class="modesw" id="modesw"><button data-mode="free" class="on" title="Aksial, koronal, sagittal kəsiklər və 3D sümük modeli">Sərbəst baxış</button><button data-mode="imp" title="Panoramik, qövs boyunca kəsiklər və implant planlaması">🦷 İmplant</button></div>
   <span class="sp"></span>
   <button class="btn-install" id="btnInstall" title="Telefona quraşdır">📲 Quraşdır</button>
   <span class="barhint hide-m">Sağ düymə — bucağı fırlat · Təkər — kəsik · Ctrl+təkər — zoom</span>
 </div>
 
 <div class="main">
-  <div class="mtabs" id="mtabs"><button data-mv="axial" class="on">Aksial</button><button data-mv="coronal">Koronal</button><button data-mv="sagittal">Sagittal</button><button data-mv="pano">Panoramik</button><button data-mv="info">Məlumat</button></div>
+  <div class="mtabs" id="mtabs"><button data-mv="axial" class="on">Aksial</button><button data-mv="coronal">Koronal</button><button data-mv="sagittal">Sagittal</button><button data-mv="3d">3D</button><button data-mv="pano">Panoramik</button><button data-mv="info">Məlumat</button></div>
   <div class="fab" id="fab"><button id="fabUndo">↶ Geri</button><button id="fabDone" class="primary">✓ Bitir</button><button id="fabCancel">✕ Ləğv</button></div>
   <div class="grid" id="grid">
     <div class="view" id="v-axial"><canvas></canvas><div class="sbar" style="--sc:#2DD4EC" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#2DD4EC">AKSİAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
     <div class="view" id="v-coronal"><canvas></canvas><div class="sbar" style="--sc:#f5b94a" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#f5b94a">KORONAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
     <div class="view" id="v-sagittal"><canvas></canvas><div class="sbar" style="--sc:#c084fc" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#c084fc">SAGİTTAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
     <div class="quad4" id="quad4">
-      <div class="tabs"><button id="tabPano">Panoramik</button><button id="tabInfo" class="on">Məlumat</button></div>
+      <div class="tabs"><button id="tab3d">3D model</button><button id="tabPano">Panoramik</button><button id="tabInfo" class="on">Məlumat</button></div>
+      <div class="view" id="v-3d" style="display:none"><canvas></canvas><div class="vlabel" style="color:#f0e6d2">3D MODEL</div><div class="vinfo" id="v3info"></div>
+        <div class="v3-msg" id="v3msg"></div>
+        <div class="v3-ctl">
+          <button data-v3="front" title="Öndən">Ön</button><button data-v3="left" title="Soldan">Sol</button><button data-v3="right" title="Sağdan">Sağ</button><button data-v3="top" title="Yuxarıdan">Yuxarı</button><button data-v3="bottom" title="Aşağıdan">Aşağı</button>
+          <button id="v3mode" title="Səth / rentgen (MIP) görünüşü">Səth</button>
+          <label title="Hansı sıxlıqdan yuxarı sümük sayılsın">Sərhəd<input id="v3thr" type="range" min="1" max="254" value="120"></label>
+          <label title="Sümüyün qeyri-şəffaflığı — azaldanda implantlar sümüyün içindən görünür">Şəffaflıq<input id="v3op" type="range" min="10" max="100" value="100"></label>
+          <button id="v3clip" title="Aksial kəsik müstəvisindən yuxarını gizlət">✂ Kəs</button>
+        </div>
+        <button class="maxbtn" id="v3max">⤢</button></div>
       <div class="view" id="v-pano" style="display:none"><canvas></canvas><div class="vlabel" style="color:#3fe0a0">PANORAMİK</div><div class="vinfo"></div>
         <div class="pano-empty" id="panoEmpty">Panoramik görüntü üçün sağdakı <b>〰 Panoramik çək</b> düyməsini basın və<br>aksial görüntüdə diş qövsü boyunca soldan sağa nöqtələr qoyun.<br>Bitirmək üçün <b>iki dəfə klikləyin</b> və ya <b>Enter</b> basın.</div>
         <button class="maxbtn">⤢</button></div>
@@ -374,11 +439,44 @@
     </div>
   </div>
 
+  <div class="v2d hidden" id="v2d">
+    <div class="v2d-main">
+      <div class="v2d-tb" id="v2dTb">
+        <button data-t2="pan" class="on" title="Görüntünü sürüşdür (sol düymə)">✋ Sürüşdür</button>
+        <button data-t2="measure" title="İki nöqtə arası məsafə">📏 Ölçü</button>
+        <button data-t2="angle" title="Üç nöqtə ilə bucaq">∠ Bucaq</button>
+        <button data-t2="wl" title="Sürüşdürərək parlaqlıq / kontrast">☀️ Kontrast</button>
+        <button data-t2="calib" title="Məlum uzunluqlu xətt çəkib ölçünü kalibrləyin (məs. implant uzunluğu)">⚖ Kalibr</button>
+        <span class="sep"></span>
+        <button id="v2dRot" title="90° fırlat">⟳ 90°</button>
+        <button id="v2dFlip" title="Güzgü kimi çevir">⇋ Çevir</button>
+        <button id="v2dInv" title="Tərs rənglər">🌓 Tərs</button>
+        <button id="v2dFit" title="Ekrana sığdır">Sığdır</button>
+        <button id="v2d11" title="Real ölçü (1 piksel = 1 piksel)">1:1</button>
+        <button id="v2dClr" title="Ölçüləri sil">✕ Ölçülər</button>
+        <span class="sp"></span>
+        <button id="v2dClose" title="Bağla və başqa fayl aç">✕ Bağla</button>
+      </div>
+      <div class="v2d-cv" id="v2dCv"><canvas></canvas><div class="vinfo" id="v2dInfo"></div></div>
+    </div>
+    <aside class="v2d-side">
+      <h4>GÖRÜNTÜ</h4>
+      <div class="sl"><span>Parlaqlıq</span><input id="v2dB" type="range" min="-100" max="100" value="0"><b id="v2dBv">0</b></div>
+      <div class="sl"><span>Kontrast</span><input id="v2dC" type="range" min="-100" max="100" value="0"><b id="v2dCv2">0</b></div>
+      <div class="sl"><span>Kəskinlik</span><input id="v2dS" type="range" min="0" max="10" step="0.5" value="0"><b id="v2dSv">0</b></div>
+      <button class="wide" id="v2dResetImg">⟲ Görüntünü sıfırla</button>
+      <div id="v2dThumbsWrap"><h4>ŞƏKİLLƏR</h4><div class="v2d-thumbs" id="v2dThumbs"></div></div>
+      <h4>MƏLUMAT</h4>
+      <div class="v2d-kv" id="v2dMeta"></div>
+      <div class="v2d-note" id="v2dNote"></div>
+    </aside>
+  </div>
+
   <div class="drop" id="drop">
     <div class="dropbox" id="dropbox">
       <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#2DD4EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
-      <h1>CBCT / DICOM faylını açın</h1>
-      <p>CBCT qovluğunu, .dcm fayllarını və ya ZIP arxivini bura sürükləyin.<br>Aksial, koronal, sagittal kəsiklər avtomatik qurulacaq, panoramik görüntünü özünüz çəkəcəksiniz.</p>
+      <h1>CBCT / DICOM və ya rentgen şəklini açın</h1>
+      <p>CBCT qovluğunu, .dcm fayllarını və ya ZIP arxivini bura sürükləyin.<br>Aksial, koronal, sagittal kəsiklər avtomatik qurulacaq, panoramik görüntünü özünüz çəkəcəksiniz.<br>Panoramik, periapikal və sefalometrik rentgenlər (JPG, PNG, DICOM) 2D rejimdə açılır.</p>
       <div class="row">
         <label class="btn primary">📁 Qovluq seç<input id="inDir2" type="file" webkitdirectory directory multiple></label>
         <label class="btn">📄 Fayl / ZIP seç<input id="inFiles2" type="file" multiple></label>
@@ -1052,10 +1150,13 @@ function finishPano() {
   schedule();
 }
 function showTab(t) {
-  $('#tabPano').classList.toggle('on', t === 'pano'); $('#tabInfo').classList.toggle('on', t === 'info');
+  $('#tabPano').classList.toggle('on', t === 'pano'); $('#tabInfo').classList.toggle('on', t === 'info'); $('#tab3d').classList.toggle('on', t === '3d');
   PV.el.style.display = t === 'pano' ? '' : 'none'; $('#panel').style.display = t === 'info' ? '' : 'none';
+  $('#v-3d').style.display = t === '3d' ? '' : 'none';
+  if (t === '3d' && typeof r3dShow === 'function') r3dShow();
   PV.needMap = true; schedule();
 }
+$('#tab3d').onclick = () => showTab('3d');
 $('#tabPano').onclick = () => showTab('pano');
 $('#tabInfo').onclick = () => showTab('info');
 function zoomView(v, k) {
@@ -1364,6 +1465,336 @@ for (const n of NAMES) {
   bar.addEventListener('contextmenu', e => e.preventDefault());
 }
 { const _frame = frame; frame = function () { _frame(); updateSbars(); }; }
+
+/* ---------------- 2D rentgen rejimi (panoramik, periapikal, sefalometrik: JPG / PNG / tək DICOM) ---------------- */
+const I2 = {
+  imgs: [], cur: -1, tool: 'pan', meas: [], pending: null, ptrs: new Map(), drag: null,
+  zoom: 1, panx: 0, pany: 0, rot: 0, flip: false, needMap: true, raf: 0, hover: null
+};
+const V2 = { el: $('#v2d'), cv: $('#v2dCv'), canvas: $('#v2dCv canvas') };
+V2.ctx = V2.canvas.getContext('2d');
+V2.off = document.createElement('canvas'); V2.offCtx = V2.off.getContext('2d');
+
+function sniffRaster(ab) {
+  const b = new Uint8Array(ab, 0, Math.min(16, ab.byteLength));
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'image/jpeg';
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return 'image/png';
+  if (b[0] === 0x42 && b[1] === 0x4D) return 'image/bmp';
+  if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return 'image/gif';
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45) return 'image/webp';
+  if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2A) || (b[0] === 0x4D && b[1] === 0x4D && b[3] === 0x2A)) return 'image/tiff';
+  return null;
+}
+async function decodeBitmapGray(blob) {
+  const bmp = await createImageBitmap(blob);
+  const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height, out = new Float32Array(n);
+  for (let i = 0, j = 0; i < n; i++, j += 4) out[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+  return { w: c.width, h: c.height, data: out };
+}
+// one 2D image from a raster file
+async function img2dFromRaster(ab, type, name) {
+  const r = await decodeBitmapGray(new Blob([ab], { type }));
+  return { name, w: r.w, h: r.h, data: r.data, bits: 8, mmpx: null, mmKind: null, meta: {} };
+}
+// one 2D image from a DICOM frame (grey, RGB or JPEG-baseline)
+async function img2dFromDicom(info, f) {
+  const n = info.rows * info.cols;
+  let data, bits = info.bits;
+  if (info.compressed) {
+    let frag;
+    try { frag = dicomParser.readEncapsulatedImageFrame(info.ds, info.px, f); }
+    catch (e) { frag = dicomParser.readEncapsulatedPixelDataFromFragments(info.ds, info.px, 0, info.px.fragments.length); }
+    const r = await decodeBitmapGray(new Blob([frag], { type: 'image/jpeg' }));
+    data = r.data; bits = 8;
+  } else if (info.spp === 3) {
+    const pc = info.ds.uint16('x00280006') || 0, st = info.px.dataOffset + f * n * 3, b = info.ba;
+    data = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const R = pc ? b[st + i] : b[st + 3 * i], G = pc ? b[st + n + i] : b[st + 3 * i + 1], B = pc ? b[st + 2 * n + i] : b[st + 3 * i + 2];
+      data[i] = 0.299 * R + 0.587 * G + 0.114 * B;
+    }
+    bits = 8;
+  } else {
+    const tmp = new Int16Array(n); readFrame(info, f, tmp, 0); data = Float32Array.from(tmp);
+  }
+  // mm per pixel: Pixel Spacing (kalibrlənmiş) or Imager Pixel Spacing (detektorda, böyütmə daxil)
+  let mmpx = null, mmKind = null;
+  const ips = nums(info.ds, 'x00181164');
+  if (info.ps && info.ps[0] > 0) { mmpx = [info.ps[1] || info.ps[0], info.ps[0]]; mmKind = 'dicom'; }
+  else if (ips && ips[0] > 0) { mmpx = [ips[1] || ips[0], ips[0]]; mmKind = 'detector'; }
+  return { name: info.name, w: info.cols, h: info.rows, data, bits, mono1: info.mono1, wc0: info.wc, ww0: info.ww,
+    mmpx, mmKind, meta: info.meta || {} };
+}
+function prep2d(im) {
+  // auto window from percentiles
+  const st = Math.max(1, Math.floor(im.data.length / 300000)), s = [];
+  for (let i = 0; i < im.data.length; i += st) s.push(im.data[i]);
+  s.sort((a, b) => a - b);
+  const lo = s[Math.floor(s.length * 0.005)], hi = s[Math.floor(s.length * 0.995)];
+  if (im.bits === 8) { im.c0 = 127.5; im.w0 = 255; }
+  else if (im.wc0 != null && im.ww0 > 0) { im.c0 = im.wc0; im.w0 = im.ww0; }
+  else { im.c0 = (lo + hi) / 2; im.w0 = Math.max(1, hi - lo); }
+  im.bri = 0; im.con = 0; im.sharp = 0; im.inv = !!im.mono1; im.blur = null; im.calib = null;
+  im.meas = [];
+}
+// separable box blur ×2 (for unsharp mask)
+function blur2d(src, w, h, r) {
+  const a = new Float32Array(src.length), b = new Float32Array(src.length);
+  const pass = (inp, out, horiz) => {
+    const L = horiz ? w : h, M = horiz ? h : w, k = 1 / (2 * r + 1);
+    for (let m = 0; m < M; m++) {
+      const idx = i => horiz ? m * w + i : i * w + m;
+      let acc = 0;
+      for (let i = -r; i <= r; i++) acc += inp[idx(Math.min(L - 1, Math.max(0, i)))];
+      for (let i = 0; i < L; i++) {
+        out[idx(i)] = acc * k;
+        acc += inp[idx(Math.min(L - 1, i + r + 1))] - inp[idx(Math.max(0, i - r))];
+      }
+    }
+  };
+  pass(src, a, true); pass(a, b, false); pass(b, a, true); pass(a, b, false);
+  return b;
+}
+function cur2d() { return I2.imgs[I2.cur]; }
+function map2d() {
+  const im = cur2d(); if (!im) return;
+  if (V2.off.width !== im.w || V2.off.height !== im.h) { V2.off.width = im.w; V2.off.height = im.h; }
+  const id = V2.offCtx.createImageData(im.w, im.h), d = id.data, src = im.data, n = im.w * im.h;
+  const w = im.w0 * Math.pow(2, -im.con / 40), c = im.c0 - im.bri / 100 * im.w0 * 0.5;
+  const lo = c - w / 2, k = 255 / Math.max(1e-6, w), inv = im.inv;
+  let bl = null, amt = 0;
+  if (im.sharp > 0) {
+    if (!im.blur) im.blur = blur2d(src, im.w, im.h, Math.max(1, Math.round(Math.max(im.w, im.h) / 1500)));
+    bl = im.blur; amt = im.sharp * 0.35;
+  }
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    let v = src[i];
+    if (bl) v += amt * (v - bl[i]);
+    let g = (v - lo) * k; g = g < 0 ? 0 : g > 255 ? 255 : g;
+    if (inv) g = 255 - g;
+    d[j] = d[j + 1] = d[j + 2] = g; d[j + 3] = 255;
+  }
+  V2.offCtx.putImageData(id, 0, 0);
+}
+// image <-> screen transform
+function mat2d() {
+  const im = cur2d(), cw = V2.canvas.width, ch = V2.canvas.height, dpr = devicePixelRatio || 1;
+  const rw = I2.rot % 180 ? im.h : im.w, rh = I2.rot % 180 ? im.w : im.h;
+  const fit = Math.min(cw / rw, ch / rh) * 0.96;
+  return new DOMMatrix().translate(cw / 2 + I2.panx * dpr, ch / 2 + I2.pany * dpr).scale(fit * I2.zoom)
+    .rotate(I2.rot).scale(I2.flip ? -1 : 1, 1).translate(-im.w / 2, -im.h / 2);
+}
+function toImg(e) {
+  const r = V2.canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  const p = mat2d().inverse().transformPoint(new DOMPoint((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr));
+  return [p.x, p.y];
+}
+function toScr(p) { const q = mat2d().transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; }
+function mmPerPx(im) { return im.calib ? [im.calib, im.calib] : im.mmpx; }
+function dist2d(im, a, b) {
+  const s = mmPerPx(im), dx = b[0] - a[0], dy = b[1] - a[1];
+  if (!s) return { v: Math.hypot(dx, dy), u: 'px' };
+  return { v: Math.hypot(dx * s[0], dy * s[1]), u: 'mm', approx: !(im.mmKind === 'dicom' && !im.calib) };
+}
+function angle2d(a, b, c) {
+  const u = [a[0] - b[0], a[1] - b[1]], v = [c[0] - b[0], c[1] - b[1]];
+  const cs = (u[0] * v[0] + u[1] * v[1]) / Math.max(1e-9, Math.hypot(...u) * Math.hypot(...v));
+  return Math.acos(Math.max(-1, Math.min(1, cs))) * 180 / Math.PI;
+}
+function schedule2d() { if (!I2.raf) I2.raf = requestAnimationFrame(draw2d); }
+function draw2d() {
+  I2.raf = 0;
+  const c = V2.canvas, dpr = devicePixelRatio || 1, r = c.getBoundingClientRect();
+  const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const g = V2.ctx, im = cur2d();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  if (!im) return;
+  if (I2.needMap) { map2d(); I2.needMap = false; }
+  const m = mat2d();
+  g.setTransform(m); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(V2.off, 0, 0);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // measurements
+  const lw = 2 * dpr, fs = 13 * dpr;
+  g.font = `600 ${fs}px Inter,sans-serif`; g.lineWidth = lw;
+  const label = (txt, x, y, col) => {
+    const tw = g.measureText(txt).width;
+    g.fillStyle = 'rgba(0,0,0,.72)'; g.fillRect(x + 8 * dpr, y - fs - 2 * dpr, tw + 10 * dpr, fs + 8 * dpr);
+    g.fillStyle = col; g.fillText(txt, x + 13 * dpr, y + 1 * dpr);
+  };
+  const dotAt = (p, col) => { g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], 3.5 * dpr, 0, 7); g.fill(); };
+  const all = im.meas.slice();
+  if (I2.pending) all.push({ ...I2.pending, pts: [...I2.pending.pts, I2.hover].filter(Boolean), live: true });
+  for (const ms of all) {
+    const col = ms.type === 'calib' ? '#f5b94a' : ms.type === 'angle' ? '#c084fc' : '#3fe0a0';
+    const P = ms.pts.map(toScr);
+    g.strokeStyle = col; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
+    P.forEach(p => dotAt(p, col));
+    if (ms.type !== 'angle' && ms.pts.length === 2) {
+      const d = dist2d(im, ms.pts[0], ms.pts[1]);
+      const t = ms.type === 'calib' && !ms.live ? `${ms.mm} mm (kalibr)` : `${d.approx ? '≈ ' : ''}${d.v.toFixed(d.u === 'mm' ? 1 : 0)} ${d.u}`;
+      label(t, P[1][0], P[1][1], col);
+    } else if (ms.type === 'angle' && ms.pts.length === 3) label(angle2d(...ms.pts).toFixed(1) + '°', P[1][0], P[1][1], col);
+  }
+  const s = mmPerPx(im);
+  $('#v2dInfo').innerHTML = `${im.w} × ${im.h}${s ? ` · ${s[0].toFixed(3)} mm/px${im.calib ? ' (kalibr)' : ''}` : ''} · ×${I2.zoom.toFixed(1)}`;
+}
+function fit2d() { I2.zoom = 1; I2.panx = I2.pany = 0; schedule2d(); }
+function zoom2d(k, cx, cy) {
+  const nz = Math.min(40, Math.max(0.2, I2.zoom * k)); k = nz / I2.zoom;
+  const r = V2.canvas.getBoundingClientRect();
+  if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+  const ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2;
+  I2.panx = ox - (ox - I2.panx) * k; I2.pany = oy - (oy - I2.pany) * k; I2.zoom = nz; schedule2d();
+}
+function setTool2d(t) {
+  I2.tool = t; I2.pending = null;
+  document.querySelectorAll('#v2dTb [data-t2]').forEach(b => b.classList.toggle('on', b.dataset.t2 === t));
+  V2.cv.className = 'v2d-cv t-' + t; schedule2d();
+}
+function syncSliders2d() {
+  const im = cur2d(); if (!im) return;
+  $('#v2dB').value = im.bri; $('#v2dBv').textContent = im.bri;
+  $('#v2dC').value = im.con; $('#v2dCv2').textContent = im.con;
+  $('#v2dS').value = im.sharp; $('#v2dSv').textContent = im.sharp;
+  $('#v2dInv').classList.toggle('on', im.inv);
+}
+function meta2d() {
+  const im = cur2d(); if (!im) return;
+  const m = im.meta || {}, row = (k, v) => v ? `<span>${k}</span><b>${esc(v)}</b>` : '';
+  const date = m.date && m.date.length === 8 ? `${m.date.slice(6)}.${m.date.slice(4, 6)}.${m.date.slice(0, 4)}` : m.date;
+  const st = window.STUDY_INFO || {};
+  $('#v2dMeta').innerHTML = row('Göndərən', st.center) + row('Qeyd', st.note) + row('Pasiyent', m.patient || st.patient) + row('Tarix', date) +
+    row('Cihaz', [m.maker, m.model].filter(Boolean).join(' ')) + row('Fayl', im.name.split('/').pop()) + row('Ölçü', `${im.w} × ${im.h} px`);
+  $('#v2dNote').innerHTML = im.calib ? `Ölçülər sizin kalibrinizə görədir (${im.calib.toFixed(4)} mm/px).`
+    : im.mmKind === 'dicom' ? 'Ölçülər DICOM faylındakı piksel ölçüsünə görədir.'
+    : im.mmKind === 'detector' ? 'Ölçülər detektor piksel ölçüsünə görədir — rentgen böyütməsi (adətən 1.1–1.3×) daxildir, ona görə təxminidir. Dəqiq ölçü üçün <b>⚖ Kalibr</b> edin.'
+    : 'Bu şəkildə millimetr məlumatı yoxdur — ölçülər pikseldədir. Millimetr üçün <b>⚖ Kalibr</b>: uzunluğu məlum obyektin (implant, ştift, kalibr kürəsi) üzərində xətt çəkin.';
+  if (/pan|opg|ortho/i.test(im.name + ' ' + (st.modality || '')) || m.modality === 'PX') $('#v2dNote').innerHTML += '<br>Panoramik rentgendə üfüqi ölçülər bölgəyə görə dəyişir; şaquli ölçülər daha etibarlıdır.';
+}
+function thumbs2d() {
+  const box = $('#v2dThumbs'); box.innerHTML = '';
+  $('#v2dThumbsWrap').style.display = I2.imgs.length > 1 ? '' : 'none';
+  I2.imgs.forEach((im, i) => {
+    const c = document.createElement('canvas'), k = Math.min(1, 220 / Math.max(im.w, im.h));
+    c.width = Math.max(1, Math.round(im.w * k)); c.height = Math.max(1, Math.round(im.h * k));
+    const g = c.getContext('2d'), id = g.createImageData(c.width, c.height);
+    const lo = im.c0 - im.w0 / 2, kk = 255 / im.w0;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      let v = (im.data[Math.min(im.h - 1, Math.floor(y / k)) * im.w + Math.min(im.w - 1, Math.floor(x / k))] - lo) * kk;
+      v = v < 0 ? 0 : v > 255 ? 255 : v; if (im.inv) v = 255 - v;
+      const j = (y * c.width + x) * 4; id.data[j] = id.data[j + 1] = id.data[j + 2] = v; id.data[j + 3] = 255;
+    }
+    g.putImageData(id, 0, 0);
+    c.title = im.name.split('/').pop(); c.classList.toggle('on', i === I2.cur);
+    c.onclick = () => select2d(i);
+    box.appendChild(c);
+  });
+}
+function select2d(i) {
+  I2.cur = i; I2.pending = null; I2.needMap = true; I2.rot = 0; I2.flip = false;
+  document.querySelectorAll('#v2dThumbs canvas').forEach((c, k) => c.classList.toggle('on', k === i));
+  syncSliders2d(); meta2d(); fit2d();
+}
+function open2d(imgs) {
+  imgs.forEach(prep2d);
+  I2.imgs = imgs; setTool2d('pan');
+  $('#drop').classList.add('hidden'); V2.el.classList.remove('hidden'); document.body.classList.add('mode2d');
+  thumbs2d(); select2d(0);
+}
+function close2d() {
+  V2.el.classList.add('hidden'); document.body.classList.remove('mode2d'); I2.imgs = []; I2.cur = -1;
+  $('#drop').classList.remove('hidden'); $('#prog').style.display = 'none';
+}
+
+// ---- controls
+document.querySelectorAll('#v2dTb [data-t2]').forEach(b => b.onclick = () => setTool2d(b.dataset.t2));
+$('#v2dRot').onclick = () => { I2.rot = (I2.rot + 90) % 360; I2.panx = I2.pany = 0; schedule2d(); };
+$('#v2dFlip').onclick = () => { I2.flip = !I2.flip; $('#v2dFlip').classList.toggle('on', I2.flip); schedule2d(); };
+$('#v2dInv').onclick = () => { const im = cur2d(); if (!im) return; im.inv = !im.inv; I2.needMap = true; syncSliders2d(); schedule2d(); };
+$('#v2dFit').onclick = fit2d;
+$('#v2d11').onclick = () => {
+  const im = cur2d(); if (!im) return;
+  const r = V2.canvas.getBoundingClientRect(), rw = I2.rot % 180 ? im.h : im.w, rh = I2.rot % 180 ? im.w : im.h;
+  const fit = Math.min(r.width / rw, r.height / rh) * 0.96;
+  I2.zoom = 1 / fit; schedule2d();
+};
+$('#v2dClr').onclick = () => { const im = cur2d(); if (im) { im.meas = []; I2.pending = null; schedule2d(); } };
+$('#v2dClose').onclick = close2d;
+$('#v2dResetImg').onclick = () => { const im = cur2d(); if (!im) return; im.bri = im.con = im.sharp = 0; im.inv = !!im.mono1; I2.needMap = true; I2.rot = 0; I2.flip = false; $('#v2dFlip').classList.remove('on'); syncSliders2d(); fit2d(); };
+for (const [id, key, out] of [['#v2dB', 'bri', '#v2dBv'], ['#v2dC', 'con', '#v2dCv2'], ['#v2dS', 'sharp', '#v2dSv']]) {
+  $(id).oninput = e => { const im = cur2d(); if (!im) return; im[key] = +e.target.value; $(out).textContent = e.target.value; I2.needMap = true; schedule2d(); };
+}
+
+// ---- pointer: pan / measure / angle / W-L / calibrate; two fingers = pinch
+{
+  const c = V2.canvas;
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  c.addEventListener('pointerdown', e => {
+    const im = cur2d(); if (!im) return;
+    c.setPointerCapture(e.pointerId); I2.ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (I2.ptrs.size === 2) {
+      const [a, b] = [...I2.ptrs.values()];
+      I2.drag = { t: 'pinch', d0: Math.hypot(a[0] - b[0], a[1] - b[1]), z0: I2.zoom, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, px: I2.panx, py: I2.pany };
+      I2.pending = null; return;
+    }
+    const tool = e.button === 1 ? 'pan' : e.button === 2 ? 'wl' : I2.tool;
+    if (tool === 'pan') I2.drag = { t: 'pan', x: e.clientX, y: e.clientY, px: I2.panx, py: I2.pany };
+    else if (tool === 'wl') I2.drag = { t: 'wl', x: e.clientX, y: e.clientY, b: im.bri, c: im.con };
+    else {
+      const p = toImg(e);
+      if (!I2.pending) I2.pending = { type: tool, pts: [p] };
+      else I2.pending.pts.push(p);
+      const need = tool === 'angle' ? 3 : 2;
+      if (I2.pending.pts.length >= need) finishMeas2d();
+      I2.drag = { t: 'measure' };
+    }
+    e.preventDefault();
+  });
+  c.addEventListener('pointermove', e => {
+    if (I2.ptrs.has(e.pointerId)) I2.ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    const d = I2.drag, im = cur2d(); if (!im) return;
+    if (I2.pending) { I2.hover = toImg(e); schedule2d(); }
+    if (!d) return;
+    if (d.t === 'pinch' && I2.ptrs.size >= 2) {
+      const [a, b] = [...I2.ptrs.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      I2.zoom = d.z0; I2.panx = d.px + (mx - d.mx); I2.pany = d.py + (my - d.my);
+      zoom2d(dd / Math.max(1, d.d0), mx, my);
+    } else if (d.t === 'pan') { I2.panx = d.px + e.clientX - d.x; I2.pany = d.py + e.clientY - d.y; schedule2d(); }
+    else if (d.t === 'wl') {
+      im.bri = Math.round(Math.max(-100, Math.min(100, d.b - (e.clientY - d.y) * 0.4)));
+      im.con = Math.round(Math.max(-100, Math.min(100, d.c + (e.clientX - d.x) * 0.4)));
+      I2.needMap = true; syncSliders2d(); schedule2d();
+    }
+  });
+  const end = e => { I2.ptrs.delete(e.pointerId); if (I2.ptrs.size < 2 && I2.drag && I2.drag.t === 'pinch') I2.drag = null; if (!I2.ptrs.size) I2.drag = null; };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  c.addEventListener('wheel', e => { if (!cur2d()) return; e.preventDefault(); zoom2d(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+  c.addEventListener('dblclick', () => { if (!I2.pending) fit2d(); });
+  new ResizeObserver(() => schedule2d()).observe(V2.cv);
+}
+function finishMeas2d() {
+  const im = cur2d(), ms = I2.pending; I2.pending = null; I2.hover = null;
+  if (ms.type === 'calib') {
+    const px = Math.hypot(ms.pts[1][0] - ms.pts[0][0], ms.pts[1][1] - ms.pts[0][1]);
+    const v = prompt('Bu xəttin həqiqi uzunluğu neçə millimetrdir? (məs. implant uzunluğu: 10)', '10');
+    const mm = parseFloat(String(v || '').replace(',', '.'));
+    if (mm > 0 && px > 2) {
+      im.calib = mm / px; ms.mm = mm;
+      im.meas = im.meas.filter(m => m.type !== 'calib'); im.meas.push(ms); meta2d();
+    }
+  } else im.meas.push(ms);
+  schedule2d();
+}
+window.addEventListener('keydown', e => {
+  if (V2.el.classList.contains('hidden') || e.target.tagName === 'INPUT') return;
+  if (e.key === 'Escape') { I2.pending = null; schedule2d(); }
+  if (e.key === 'Delete' || e.key === 'Backspace') { const im = cur2d(); if (im && im.meas.length) { im.meas.pop(); schedule2d(); } }
+});
 /* ---------------- 2D X-ray simulator (digitally reconstructed radiograph) ---------------- */
 const XR = { sel: null, drag: null, open: false, data: null, job: 0, timer: 0 };
 
@@ -1620,9 +2051,9 @@ let mView = 'axial';
 function setMobileView(name) {
   mView = name;
   document.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('on', b.dataset.mv === name));
-  const map = { axial: 'v-axial', coronal: 'v-coronal', sagittal: 'v-sagittal', pano: 'quad4', info: 'quad4' };
+  const map = { axial: 'v-axial', coronal: 'v-coronal', sagittal: 'v-sagittal', pano: 'quad4', info: 'quad4', '3d': 'quad4' };
   ['v-axial', 'v-coronal', 'v-sagittal', 'quad4'].forEach(id => document.getElementById(id).classList.toggle('mshow', map[name] === id));
-  if (name === 'pano' || name === 'info') { _showTab(name); setActive(name === 'pano' ? 'pano' : S.active); }
+  if (name === 'pano' || name === 'info' || name === '3d') { _showTab(name); setActive(name === 'pano' ? 'pano' : S.active); }
   else setActive(name);
   markAll(true);
 }
@@ -1754,6 +2185,268 @@ document.querySelectorAll('label.btn').forEach(l => {
   const inp = l.querySelector('input[type=file]'); if (!inp) return;
   l.addEventListener('click', e => { if (e.target === inp) return; e.preventDefault(); try { inp.click(); } catch (_) {} });
 });
+
+/* ---------------- rejimlər + 3D sümük modeli (WebGL2 ray-marching) ---------------- */
+let APP_MODE = 'free';
+function setMode(m) {
+  APP_MODE = m;
+  document.body.classList.toggle('mode-free', m === 'free'); document.body.classList.toggle('mode-imp', m === 'imp');
+  document.querySelectorAll('#modesw button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  if (m === 'free') {
+    if (S.pano.drawing) cancelPano();
+    if (S.tool === 'implant') setTool('cross');
+    showTab('3d'); if (isMobile() && mView === 'pano') setMobileView('3d');
+  } else {
+    showTab('pano'); if (isMobile() && mView === '3d') setMobileView('pano');
+  }
+  // mobile sheet: fall back to "view" section if a hidden one is open
+  if (m === 'free' && typeof sheetSec !== 'undefined' && (sheetSec === 'pano' || sheetSec === 'implant')) openSheet(false, 'view');
+  markAll(true);
+}
+document.querySelectorAll('#modesw button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+
+const R3 = { el: $('#v-3d'), canvas: $('#v-3d canvas'), gl: null, prog: null, tex: null, ready: false, dirty: true, raf: 0,
+  yaw: 0, pitch: 0, dist: 3.2, panx: 0, pany: 0, mode: 0, thr: 120, op: 1, clip: false, dims: null, ext: null, map: null, failed: '' };
+
+function r3dMsg(t) { $('#v3msg').innerHTML = t || ''; }
+function r3dInitGL() {
+  if (R3.gl || R3.failed) return !!R3.gl;
+  const gl = R3.canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+  if (!gl) { R3.failed = 'Bu brauzer WebGL2 dəstəkləmir — 3D model göstərilə bilmir.'; r3dMsg(R3.failed); return false; }
+  const vs = `#version 300 es
+  in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0., 1.); }`;
+  const fs = `#version 300 es
+  precision highp float; precision highp sampler3D;
+  in vec2 uv; out vec4 o;
+  uniform sampler3D vol; uniform vec3 ext; uniform mat4 cam; uniform float aspect, thr, op, stepw, fovk;
+  uniform int mode; uniform int clipOn; uniform float clipZ; uniform vec2 wl;
+  uniform int nIm; uniform vec3 imA[16]; uniform vec3 imB[16]; uniform float imR[16]; uniform vec3 imC[16]; uniform int imSel;
+  float V(vec3 w){ return texture(vol, w / ext).r; }
+  vec3 grad(vec3 w, float h){
+    return vec3(V(w+vec3(h,0,0))-V(w-vec3(h,0,0)), V(w+vec3(0,h,0))-V(w-vec3(0,h,0)), V(w+vec3(0,0,h))-V(w-vec3(0,0,h)));
+  }
+  // finite cylinder (iq)
+  vec4 cyl(vec3 ro, vec3 rd, vec3 a, vec3 b, float ra){
+    vec3 ba=b-a, oc=ro-a; float baba=dot(ba,ba), bard=dot(ba,rd), baoc=dot(ba,oc);
+    float k2=baba-bard*bard, k1=baba*dot(oc,rd)-baoc*bard, k0=baba*dot(oc,oc)-baoc*baoc-ra*ra*baba;
+    float h=k1*k1-k2*k0; if(h<0.) return vec4(-1.);
+    h=sqrt(h); float t=(-k1-h)/k2; float y=baoc+t*bard;
+    if(y>0. && y<baba) return vec4(t,(oc+t*rd-ba*y/baba)/ra);
+    t=(((y<0.)?0.:baba)-baoc)/bard;
+    if(abs(k1+k2*t)<h) return vec4(t,ba*sign(y)/sqrt(baba));
+    return vec4(-1.);
+  }
+  void main(){
+    vec3 ro = (cam * vec4(0,0,0,1)).xyz;
+    vec3 rd = normalize((cam * vec4(uv.x*aspect*fovk, uv.y*fovk, -1., 0.)).xyz);
+    vec3 inv = 1./rd; vec3 t0 = (vec3(0)-ro)*inv, t1 = (ext-ro)*inv;
+    vec3 tmin = min(t0,t1), tmax = max(t0,t1);
+    float tn = max(max(tmin.x,tmin.y),max(tmin.z,0.)), tf = min(min(tmax.x,tmax.y),tmax.z);
+    vec3 bg = mix(vec3(0.03,0.045,0.07), vec3(0.09,0.12,0.17), uv.y*0.5+0.5);
+    // implants
+    float ti = 1e9; vec3 ni = vec3(0); vec3 ci = vec3(0);
+    for(int i=0;i<16;i++){ if(i>=nIm) break; vec4 r = cyl(ro, rd, imA[i], imB[i], imR[i]); if(r.x>0. && r.x<ti){ ti=r.x; ni=r.yzw; ci=imC[i]*(i==imSel?1.25:1.); } }
+    vec3 L = normalize((cam*vec4(0.35,0.55,1.,0.)).xyz);
+    if(tf <= tn && ti > 1e8){ o = vec4(bg,1); return; }
+    if(mode==1){ // MIP (rentgen kimi)
+      float m = 0.;
+      for(int i=0;i<1400;i++){ float t = tn + float(i)*stepw; if(t>tf) break; vec3 w=ro+rd*t; if(clipOn==1 && w.z>clipZ) continue; m=max(m,V(w)); }
+      float g = clamp((m-wl.x)/max(1e-3,wl.y-wl.x),0.,1.);
+      vec3 col = vec3(g);
+      if(ti<1e8){ float d=max(dot(ni,L),0.); col = mix(col, ci*(0.35+0.65*d), 0.85); }
+      o = vec4(col,1); return;
+    }
+    vec3 acc = vec3(0); float a = 0.; bool inside = false; int layers = 0;
+    float tend = min(tf, ti);
+    tn += stepw * fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453);
+    for(int i=0;i<1400;i++){
+      float t = tn + float(i)*stepw; if(t>tend || a>0.97) break;
+      vec3 w = ro+rd*t;
+      if(clipOn==1 && w.z>clipZ){ inside=false; continue; }
+      float v = V(w);
+      if(!inside && v>=thr){
+        // refine
+        float ta=t-stepw, tb=t;
+        for(int k=0;k<5;k++){ float tm=(ta+tb)*.5; if(V(ro+rd*tm)>=thr) tb=tm; else ta=tm; }
+        vec3 p = ro+rd*tb; vec3 g = grad(p, stepw);
+        vec3 n = length(g)>1e-5 ? -normalize(g) : -rd;
+        if(clipOn==1 && abs(p.z-clipZ)<stepw*1.5) n = vec3(0,0,1);
+        if(dot(n,rd)>0.) n=-n;
+        float dif = max(dot(n,L),0.), amb = 0.28;
+        vec3 h = normalize(L-rd); float sp = pow(max(dot(n,h),0.),40.)*0.35;
+        float dens = clamp((V(p+rd*stepw*2.)-thr)/(1.-thr+1e-3)*1.6,0.,1.);
+        vec3 base = mix(vec3(0.86,0.80,0.68), vec3(0.98,0.97,0.94), dens);
+        vec3 c = base*(amb+0.78*dif)+sp;
+        float al = layers==0 ? op : op*0.6;
+        acc += (1.-a)*al*c; a += (1.-a)*al; layers++;
+        inside = true;
+        if(op>0.995) break;
+      } else if(inside && v<thr*0.92) inside=false;
+    }
+    if(ti<1e8 && a<0.999){
+      float d=max(dot(ni,L),0.); vec3 h=normalize(L-rd); float sp=pow(max(dot(ni,h),0.),30.)*0.6;
+      vec3 c = ci*(0.3+0.7*d)+sp; acc += (1.-a)*c; a = 1.;
+    }
+    o = vec4(acc + (1.-a)*bg, 1.);
+  }`;
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  try {
+    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    R3.prog = p;
+  } catch (e) { console.error(e); R3.failed = '3D model qurulmadı (qrafik kart xətası).'; r3dMsg(R3.failed); return false; }
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(R3.prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  R3.U = n => gl.getUniformLocation(R3.prog, n);
+  R3.gl = gl; return true;
+}
+// downsampled 8-bit copy of the volume + auto bone threshold (two-level Otsu)
+async function r3dBuild() {
+  if (!S.vol || !r3dInitGL()) return false;
+  if (R3.dims && R3.src === S.vol) return true;
+  r3dMsg('3D model hazırlanır…'); await new Promise(r => setTimeout(r, 30));
+  const { nx, ny, nz } = S, maxD = Math.max(nx, ny, nz);
+  const f = Math.max(1, Math.ceil(maxD / 256));
+  const tx = Math.floor(nx / f), ty = Math.floor(ny / f), tz = Math.floor(nz / f);
+  // value range from percentiles
+  const st = Math.max(1, Math.floor(S.vol.length / 300000)), smp = [];
+  for (let i = 0; i < S.vol.length; i += st) smp.push(S.vol[i]);
+  smp.sort((a, b) => a - b);
+  const lo = smp[Math.floor(smp.length * 0.01)], hi = smp[Math.min(smp.length - 1, Math.floor(smp.length * 0.9995))];
+  const k = 255 / Math.max(1, hi - lo), out = new Uint8Array(tx * ty * tz), inv = 1 / (f * f * f), vol = S.vol, rc = nx * ny;
+  for (let z = 0; z < tz; z++) {
+    for (let y = 0; y < ty; y++) for (let x = 0; x < tx; x++) {
+      let s = 0;
+      for (let dz = 0; dz < f; dz++) for (let dy = 0; dy < f; dy++) { let base = (z * f + dz) * rc + (y * f + dy) * nx + x * f; for (let dx = 0; dx < f; dx++) s += vol[base + dx]; }
+      let v = (s * inv - lo) * k; out[(z * ty + y) * tx + x] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    if (z % 24 === 0) await new Promise(r => setTimeout(r, 0));
+  }
+  // Otsu on a histogram
+  const hist = new Float64Array(256); for (let i = 0; i < out.length; i += 3) hist[out[i]]++;
+  const otsu = (a, b) => {
+    let tot = 0, sum = 0; for (let i = a; i <= b; i++) { tot += hist[i]; sum += i * hist[i]; }
+    let wB = 0, sB = 0, best = a, bv = -1;
+    for (let i = a; i < b; i++) { wB += hist[i]; if (!wB) continue; const wF = tot - wB; if (!wF) break; sB += i * hist[i];
+      const mB = sB / wB, mF = (sum - sB) / wF, bt = wB * wF * (mB - mF) * (mB - mF); if (bt > bv) { bv = bt; best = i; } }
+    return best;
+  };
+  const t1 = otsu(0, 255), t2 = otsu(t1 + 1, 255);
+  R3.autoThr = Math.max(t1 + 4, Math.min(250, t2));
+  R3.thr = R3.autoThr; $('#v3thr').value = R3.thr;
+  R3.map = { lo, hi };
+  const gl = R3.gl;
+  if (R3.tex) gl.deleteTexture(R3.tex);
+  R3.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_3D, R3.tex);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, tx, ty, tz, 0, gl.RED, gl.UNSIGNED_BYTE, out);
+  for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, p, gl.LINEAR);
+  for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, p, gl.CLAMP_TO_EDGE);
+  R3.dims = [tx, ty, tz]; R3.src = S.vol;
+  // world extent (mm) covered by the downsampled texture
+  R3.ext = [tx * f * S.sx, ty * f * S.sy, tz * f * S.sz];
+  R3.vox = Math.min(f * S.sx, f * S.sy, f * S.sz);
+  r3dMsg(''); r3dViewPreset('front', true);
+  return true;
+}
+function r3dViewPreset(n, quiet) {
+  const P = { front: [0, 0], left: [-90, 0], right: [90, 0], top: [0, 89.9], bottom: [0, -89.9] }[n] || [0, 0];
+  R3.yaw = P[0]; R3.pitch = P[1]; R3.panx = R3.pany = 0; R3.dist = 3.2; if (!quiet) r3dDraw(); else R3.dirty = true;
+}
+function r3dCam(aspect = 1) {
+  // camera orbits volume centre; yaw around z (up), pitch up/down. Front = from anterior (−y) looking +y.
+  const e = R3.ext, c = [e[0] / 2, e[1] / 2, e[2] / 2], R = Math.hypot(...e) / 2 * R3.dist / Math.min(1, aspect);
+  const yw = R3.yaw * Math.PI / 180, pt = R3.pitch * Math.PI / 180;
+  const fwd = [Math.sin(yw) * Math.cos(pt), Math.cos(yw) * Math.cos(pt), -Math.sin(pt)];  // view direction
+  const up0 = Math.abs(pt) > 1.5 ? [Math.sin(yw), Math.cos(yw), 0].map(x => x * (pt > 0 ? 1 : -1)) : [0, 0, 1];
+  const right = norm(cross(fwd, up0)), up = cross(right, fwd);
+  const span = Math.hypot(...e) / 2;
+  const pos = add(add(sub(c, mul(fwd, R)), mul(right, -R3.panx * span)), mul(up, -R3.pany * span));
+  // column-major mat4: columns = right, up, -fwd, pos
+  return new Float32Array([...right, 0, ...up, 0, ...mul(fwd, -1), 0, ...pos, 1]);
+}
+function r3dDraw() { R3.dirty = true; if (!R3.raf) R3.raf = requestAnimationFrame(r3dFrame); }
+function r3dFrame() {
+  R3.raf = 0;
+  if (!R3.dirty || !R3.gl || !R3.tex || R3.el.style.display === 'none' || R3.el.offsetParent === null) return;
+  R3.dirty = false;
+  const gl = R3.gl, c = R3.canvas, r = c.getBoundingClientRect();
+  const sc = Math.min(1.5, devicePixelRatio || 1) * (R3.drag ? 0.6 : 1);
+  const W = Math.max(1, Math.round(r.width * sc)), H = Math.max(1, Math.round(r.height * sc));
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  gl.viewport(0, 0, W, H); gl.useProgram(R3.prog);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, R3.tex); gl.uniform1i(R3.U('vol'), 0);
+  gl.uniform3fv(R3.U('ext'), R3.ext); gl.uniformMatrix4fv(R3.U('cam'), false, r3dCam(W / H));
+  gl.uniform1f(R3.U('aspect'), W / H); gl.uniform1f(R3.U('fovk'), Math.tan(15 * Math.PI / 180));
+  gl.uniform1f(R3.U('thr'), R3.thr / 255); gl.uniform1f(R3.U('op'), R3.op);
+  gl.uniform1f(R3.U('stepw'), R3.vox * (R3.drag ? 1.0 : 0.5));
+  gl.uniform1i(R3.U('mode'), R3.mode);
+  gl.uniform1i(R3.U('clipOn'), R3.clip ? 1 : 0); gl.uniform1f(R3.U('clipZ'), S.P[2]);
+  gl.uniform2f(R3.U('wl'), R3.thr / 255 * 0.6, 1.0);
+  const ims = (S.implants || []).slice(0, 16), A = [], B = [], Rr = [], C = [];
+  let sel = -1;
+  ims.forEach((im, i) => {
+    const a = norm(im.axis), L = im.len;
+    A.push(...add(im.c, mul(a, -L / 2))); B.push(...add(im.c, mul(a, L / 2))); Rr.push(im.d / 2);
+    const hx = (im.color || '#2DD4EC').replace('#', ''); C.push(parseInt(hx.slice(0, 2), 16) / 255, parseInt(hx.slice(2, 4), 16) / 255, parseInt(hx.slice(4, 6), 16) / 255);
+    if (im === S.sel) sel = i;
+  });
+  while (A.length < 48) { A.push(0); B.push(0); C.push(0); } while (Rr.length < 16) Rr.push(0);
+  gl.uniform1i(R3.U('nIm'), ims.length); gl.uniform3fv(R3.U('imA[0]'), A); gl.uniform3fv(R3.U('imB[0]'), B);
+  gl.uniform1fv(R3.U('imR[0]'), Rr); gl.uniform3fv(R3.U('imC[0]'), C); gl.uniform1i(R3.U('imSel'), sel);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  const hu = R3.map ? Math.round(R3.map.lo + R3.thr / 255 * (R3.map.hi - R3.map.lo)) : '';
+  $('#v3info').textContent = `${R3.mode ? 'Rentgen (MIP)' : 'Səth'} · sərhəd ${hu}${ims.length ? ' · implant: ' + ims.length : ''}`;
+  if (R3.drag) setTimeout(() => { if (!R3.drag) r3dDraw(); }, 120);
+}
+async function r3dShow() {
+  if (!S.vol) { r3dMsg('CBCT yükləndikdən sonra burada sümüyün 3D modeli görünəcək.'); return; }
+  if (await r3dBuild()) r3dDraw();
+}
+// interaction: left drag rotate, right/middle drag pan, wheel zoom, double click reset
+{
+  const c = R3.canvas, ptrs = new Map(); let d = null;
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  c.addEventListener('pointerdown', e => {
+    c.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; d = { t: 'pinch', d0: Math.hypot(a[0] - b[0], a[1] - b[1]), z0: R3.dist, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, px: R3.panx, py: R3.pany }; return; }
+    d = (e.button === 2 || e.button === 1 || e.shiftKey) ? { t: 'pan', x: e.clientX, y: e.clientY, px: R3.panx, py: R3.pany } : { t: 'rot', x: e.clientX, y: e.clientY, yw: R3.yaw, pt: R3.pitch };
+    R3.drag = true; e.preventDefault();
+  });
+  c.addEventListener('pointermove', e => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!d) return;
+    const r = c.getBoundingClientRect();
+    if (d.t === 'pinch' && ptrs.size >= 2) {
+      const [a, b] = [...ptrs.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      R3.dist = clamp(d.z0 * d.d0 / Math.max(1, dd), 0.8, 12);
+      R3.panx = d.px - ((a[0] + b[0]) / 2 - d.mx) / r.height * 2; R3.pany = d.py + ((a[1] + b[1]) / 2 - d.my) / r.height * 2;
+    } else if (d.t === 'rot') { R3.yaw = d.yw + (e.clientX - d.x) * 0.4; R3.pitch = clamp(d.pt + (e.clientY - d.y) * 0.4, -89.9, 89.9); }
+    else if (d.t === 'pan') { R3.panx = d.px - (e.clientX - d.x) / r.height * 2 * R3.dist / 4; R3.pany = d.py + (e.clientY - d.y) / r.height * 2 * R3.dist / 4; }
+    R3.drag = true; r3dDraw();
+  });
+  const end = e => { ptrs.delete(e.pointerId); if (ptrs.size === 0) { d = null; R3.drag = false; r3dDraw(); } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  c.addEventListener('wheel', e => { e.preventDefault(); R3.dist = clamp(R3.dist * (e.deltaY > 0 ? 1.1 : 1 / 1.1), 0.8, 12); r3dDraw(); }, { passive: false });
+  c.addEventListener('dblclick', () => r3dViewPreset('front'));
+  new ResizeObserver(() => r3dDraw()).observe(R3.el);
+}
+document.querySelectorAll('[data-v3]').forEach(b => b.onclick = () => r3dViewPreset(b.dataset.v3));
+$('#v3mode').onclick = () => { R3.mode = R3.mode ? 0 : 1; $('#v3mode').textContent = R3.mode ? 'Rentgen' : 'Səth'; $('#v3mode').classList.toggle('on', !!R3.mode); r3dDraw(); };
+$('#v3thr').oninput = e => { R3.thr = +e.target.value; r3dDraw(); };
+$('#v3op').oninput = e => { R3.op = +e.target.value / 100; r3dDraw(); };
+$('#v3clip').onclick = () => { R3.clip = !R3.clip; $('#v3clip').classList.toggle('on', R3.clip); r3dDraw(); };
+$('#v3max').onclick = () => {
+  const g = $('#grid'), q = $('#quad4'), isMax = !q.classList.contains('max');
+  g.querySelectorAll('.max').forEach(x => x.classList.remove('max'));
+  if (isMax) q.classList.add('max'); g.classList.toggle('single', isMax); markAll(true); r3dDraw();
+};
+// redraw 3D when crosshair / implants change (cheap: only if visible)
+{ const _f = frame; frame = function () { _f(); if (R3.tex && (R3.clip || (S.implants && S.implants.length))) r3dDraw(); }; }
+// new volume → rebuild; open the tab that fits the mode
+{ const _o = onVolumeLoaded; onVolumeLoaded = function () { _o(); R3.dims = null; R3.src = null; showTab(APP_MODE === 'free' ? '3d' : 'info'); }; }
+setMode('free');
 /* ---------------- loading ---------------- */
 function showProg(p, t) { $('#prog').style.display = 'block'; $('#progFill').style.width = (p * 100).toFixed(0) + '%'; $('#progText').textContent = t; }
 function showErr(msg) { const e = $('#err'); e.innerHTML = msg; e.style.display = 'block'; $('#prog').style.display = 'none'; $('#drop').classList.remove('hidden'); }
@@ -1863,22 +2556,45 @@ function median(a) { const s = [...a].sort((x, y) => x - y); return s[s.length >
 
 async function loadFiles(rawFiles) {
   $('#err').style.display = 'none';
+  if (typeof close2d === 'function' && !$('#v2d').classList.contains('hidden')) close2d();
   $('#drop').classList.remove('hidden');
   try {
     const files = await expand(rawFiles);
     if (!files.length) return showErr('Fayl tapılmadı.');
-    const infos = []; let compressedSeen = 0, colorSeen = 0;
+    const infos = [], rasters = [], dic2d = []; let compressedSeen = 0, colorSeen = 0, tiffSeen = 0;
+    const JPEG_TS = ['1.2.840.10008.1.2.4.50', '1.2.840.10008.1.2.4.51'];
     for (let i = 0; i < files.length; i++) {
       if (i % 8 === 0) { showProg(i / files.length * 0.8, `Fayllar oxunur… ${i} / ${files.length}`); await tick(); }
       let ab; try { ab = await files[i].buf(); } catch (e) { continue; }
+      if (ab.byteLength < 64) continue;
+      const rt = sniffRaster(ab);
+      if (rt) { if (rt === 'image/tiff') tiffSeen++; else rasters.push({ ab, type: rt, name: files[i].name }); continue; }
       if (ab.byteLength < 256) continue;
       const info = parseFile(ab, files[i].name);
       if (!info) continue;
-      if (info.compressed) { compressedSeen++; continue; }
-      if (info.spp !== 1) { colorSeen++; continue; }
+      if (info.compressed) {
+        if (JPEG_TS.includes(info.ts) && info.frames === 1 && info.px.encapsulatedPixelData) dic2d.push(info); else compressedSeen++;
+        continue;
+      }
+      if (info.spp !== 1) { if (info.spp === 3 && info.bits === 8 && info.frames === 1) dic2d.push(info); else colorSeen++; continue; }
       infos.push(info);
     }
+    // 2D: no real volume (fewer than 8 slices) but there are images → open 2D rentgen mode
+    {
+      const g = new Map(); for (const it of infos) { const k = it.series + '|' + it.rows + 'x' + it.cols; g.set(k, (g.get(k) || 0) + it.frames); }
+      const maxN = Math.max(0, ...g.values());
+      if (maxN < 8 && (rasters.length || dic2d.length || infos.length)) {
+        const imgs = [], all = rasters.length + dic2d.length + infos.reduce((s, it) => s + it.frames, 0);
+        let k = 0, bad = 0;
+        const step = async () => { k++; showProg(0.85 * k / all, `Şəkillər hazırlanır… ${k} / ${all}`); await tick(); };
+        for (const r of rasters) { try { imgs.push(await img2dFromRaster(r.ab, r.type, r.name)); } catch (e) { bad++; } await step(); }
+        for (const it of dic2d.concat(infos)) for (let f = 0; f < it.frames; f++) { try { imgs.push(await img2dFromDicom(it, f)); } catch (e) { bad++; } await step(); }
+        if (imgs.length) { showProg(1, 'Hazırdır'); open2d(imgs); return; }
+        return showErr(bad ? 'Şəkil faylı açılmadı. Faylı JPG, PNG və ya sıxılmamış DICOM kimi ixrac edin.' : 'Görüntü tapılmadı.');
+      }
+    }
     if (!infos.length) {
+      if (tiffSeen) return showErr('TIFF formatı brauzerdə açılmır. Şəkli JPG və ya PNG kimi ixrac edin.');
       if (compressedSeen) return showErr(`<b>Bu fayllar sıxılmış formatdadır</b> (JPEG / JPEG 2000 və s.). Bu versiya hələ yalnız sıxılmamış DICOM-u açır.<br>CBCT proqramınızda ixrac edərkən <b>“Uncompressed”</b> və ya <b>“Explicit VR Little Endian”</b> seçin.`);
       if (colorSeen) return showErr('Seçilən fayllar rəngli şəkillərdir, CBCT kəsikləri deyil.');
       return showErr('Seçilən fayllarda DICOM görüntüsü tapılmadı. CBCT ixrac qovluğunu (.dcm faylları və ya DICOMDIR olan qovluq) seçin.');
@@ -2013,6 +2729,7 @@ markAll();
     }
     sbc.rpc('mark_viewed', { sid: st.id }).then(() => {}, () => {});
     document.title = `${st.patient_name} — Digipex CBCT`;
+    window.STUDY_INFO = { center: st.center_label || '', note: st.note || '', patient: st.patient_name || '', modality: st.modality || '' };
     const file = new File(parts, st.file_name || 'study.zip', { type: st.file_name && !/\.zip$/i.test(st.file_name) ? 'application/octet-stream' : 'application/zip' });
     await loadFiles([file]);
     const meta = $('#meta');
@@ -2021,6 +2738,7 @@ markAll();
     showErr('Göndərişi açarkən xəta baş verdi: ' + esc(e.message || String(e)));
   }
 })();
+
 </script>
 </body>
 </html>

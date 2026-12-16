@@ -1,6 +1,6 @@
 // Digipex CBCT — service worker: lets the viewer open instantly and work offline.
 // Patient files are never cached or sent anywhere; only the app itself is cached.
-const CACHE = 'digipex-cbct-v3';
+const CACHE = 'digipex-cbct-v5';
 const APP = ['cbct.html', 'digipex-logo.jpg', 'favicon.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest',
   'cbct_libs/dicomParser.min.js',
   'cbct_libs/jszip.min.js'];
