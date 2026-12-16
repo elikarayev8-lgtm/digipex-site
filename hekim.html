@@ -66,7 +66,7 @@
 <div class="card wide">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
     <div><h1 id="dName">Həkim kabineti</h1><p class="sub" id="dSub" style="margin:0">Yüklənir…</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm hidden" id="adminLink" href="admin.html">⚙ Admin</a><a class="btn sm" href="hesab.html">Profil</a><button class="btn sm" id="logout">Çıxış</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm hidden" id="notifBtn" type="button"></button><a class="btn sm hidden" id="adminLink" href="admin.html">⚙ Admin</a><a class="btn sm" href="hesab.html">Profil</a><button class="btn sm" id="logout">Çıxış</button></div>
   </div>
   <div class="msg" id="gate" style="margin-top:16px"></div>
   <div id="app" class="hidden">
@@ -81,6 +81,7 @@
       <div class="search"><input id="q" placeholder="Pasiyent və ya mərkəz üzrə axtar…">
         <div class="flt"><button data-f="all" class="on">Hamısı</button><button data-f="new">Yeni</button></div></div>
       <div class="msg" id="lMsg"></div>
+      <p class="sub" style="margin:0 0 10px;font-size:12.5px">ℹ️ Görüntülər göndərildikdən sonra <b>3 gün</b> serverdə saxlanılır, sonra avtomatik silinir.</p>
       <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
     </section>
     <section data-p="pasiyentler" class="hidden">
@@ -112,10 +113,12 @@ function tab(t) {
 }
 document.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
 document.querySelectorAll('.flt button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.flt button').forEach(x => x.classList.toggle('on', x === b)); renderInbox(); });
-const openBtn = s => `<a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a>`;
+const live = s => s.status === 'sent' || s.status === 'viewed';
+const openBtn = s => live(s) ? `<a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a>` : '<span class="st expired">Silinib</span>';
+const leftTxt = s => live(s) ? `<div class="left${new Date(s.expires_at) - Date.now() < 864e5 ? ' soon' : ''}">⏳ ${timeLeft(s.expires_at)}</div>` : '<div class="left">müddəti bitib</div>';
 function renderStats() {
   const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
-  const nNew = list.filter(s => s.status === 'sent').length;
+  const nNew = list.filter(s => s.status === 'sent').length;  // 'expired' sayılmır
   const pats = new Set(list.map(key)).size, ctrs = new Set(list.map(s => s.center_id)).size;
   $('#stats').innerHTML = [[nNew, 'Yeni (baxılmamış)'], [list.filter(s => new Date(s.sent_at || s.created_at) >= month).length, 'Bu ay gələn'], [pats, 'Pasiyent'], [ctrs, 'Mərkəz']]
     .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -131,7 +134,7 @@ function renderInbox() {
     <td>${esc(MOD(s.modality))}<div class="muted">${esc(s.region || '')}${s.study_date ? ' · ' + fmtD(s.study_date) : ''}</div></td>
     <td>${esc(s.center_label || '')}</td>
     <td class="muted" style="max-width:260px">${esc(s.note || '')}</td>
-    <td><div class="acts">${openBtn(s)}<span class="muted">${fmtSize(s.file_size)}</span></div></td>
+    <td><div class="acts">${openBtn(s)}<span class="muted">${live(s) ? fmtSize(s.file_size) : ''}</span></div>${leftTxt(s)}</td>
   </tr>`).join('') : `<tr><td colspan="6" class="empty">${list.length ? 'Uyğun nəticə yoxdur.' : 'Hələ sizə göndərilmiş görüntü yoxdur. Rentgen mərkəzi sizi adınız və ya e-mailinizlə tapıb göndərə bilər.'}</td></tr>`;
 }
 function renderPatients() {
@@ -153,10 +156,18 @@ function renderCenters() {
 function renderAll() { renderStats(); renderInbox(); renderPatients(); renderCenters(); }
 $('#q').oninput = renderInbox; $('#pQ').oninput = renderPatients;
 $('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); location.href = './'; };
+let seen = null;   // artıq gördüyümüz göndərişlər (yenilərini bildirmək üçün)
 async function load() {
   const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(1000);
   if (error) return showMsg($('#lMsg'), 'err', azError(error));
-  list = data; renderAll();
+  list = data.filter(s => s.status !== 'uploading');
+  if (seen) {
+    const fresh = list.filter(s => s.status === 'sent' && !seen.has(s.id));
+    if (fresh.length === 1) notifyUser('Yeni görüntü gəldi', `${fresh[0].center_label || 'Rentgen mərkəzi'}: ${fresh[0].patient_name} — ${MOD(fresh[0].modality)}`, 'cbct.html?study=' + fresh[0].id);
+    else if (fresh.length > 1) notifyUser(`${fresh.length} yeni görüntü gəldi`, fresh.map(s => s.patient_name).join(', '), 'hekim.html#gelenler');
+  }
+  seen = new Set(list.map(s => s.id));
+  renderAll();
 }
 (async () => {
   if (setupWarning()) return;
@@ -177,7 +188,8 @@ async function load() {
   $('#app').classList.remove('hidden');
   tab(location.hash.slice(1) || 'gelenler');
   await load();
-  setInterval(() => { if (!document.hidden) load(); }, 60000);   // yeni gələnlər üçün hər dəqiqə yoxla
+  setupNotifyButton($('#notifBtn'));
+  setInterval(load, 30000);   // yeni gələnlər üçün hər 30 saniyədən bir yoxla (arxa tabda da)
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
 </script>

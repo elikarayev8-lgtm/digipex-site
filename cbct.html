@@ -13,8 +13,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Digipex CBCT">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="cbct_libs/dicomParser.min.js"></script>
-<script src="cbct_libs/jszip.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/dicom-parser@1.8.21/dist/dicomParser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -2715,6 +2718,8 @@ markAll();
     const { data: st, error } = await sbc.from('studies').select('*').eq('id', sid).maybeSingle();
     if (error || !st) return showErr('Göndəriş tapılmadı, silinib və ya sizə aid deyil.');
     if (st.status === 'uploading') return showErr('Bu göndəriş hələ tam yüklənməyib.');
+    if (st.status === 'expired' || (st.expires_at && new Date(st.expires_at) < new Date()))
+      return showErr('Bu görüntünün saxlama müddəti (3 gün) bitib və serverdən silinib. Lazımdırsa, rentgen mərkəzindən yenidən göndərməsini xahiş edin.');
     const parts = [];
     for (let i = 0; i < Math.max(1, st.parts); i++) {
       showProg(0.02 + 0.6 * i / Math.max(1, st.parts), `${st.patient_name} — yüklənir ${i + 1} / ${st.parts} (${(st.file_size / 1e6).toFixed(0)} MB)`);

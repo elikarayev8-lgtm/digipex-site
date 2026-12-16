@@ -47,7 +47,8 @@ function render() {
     <td class="muted">${p.role === 'doctor' ? esc([p.specialty, p.license_no && 'Lisenziya: ' + p.license_no].filter(Boolean).join(' · ')) : esc([p.devices, p.address].filter(Boolean).join(' · '))}${p.admin_note ? '<br>Qeyd: ' + esc(p.admin_note) : ''}</td>
     <td class="muted">${fmtDate(p.created_at)}</td>
     <td><span class="badge ${p.status}">${STATUS_AZ[p.status]}</span></td>
-    <td style="white-space:nowrap">${p.status !== 'approved' ? `<button class="btn sm ok" data-a="approve" data-id="${p.id}">✓ Təsdiqlə</button>` : ''}
+    <td style="white-space:nowrap"><button class="btn sm" data-doc="${p.id}">📄 Sənəd</button>
+        ${p.status !== 'approved' ? `<button class="btn sm ok" data-a="approve" data-id="${p.id}">✓ Təsdiqlə</button>` : ''}
         ${p.status !== 'rejected' && !p.is_admin ? `<button class="btn sm danger" data-a="reject" data-id="${p.id}">✕ Rədd et</button>` : ''}</td>
   </tr>`).join('') : '<tr><td colspan="7" class="muted" style="padding:24px">Bu filtrə uyğun hesab yoxdur.</td></tr>';
 }
@@ -66,6 +67,13 @@ async function setStatus(id, status) {
 }
 document.querySelectorAll('#fStatus button').forEach(b => b.onclick = () => { fs = b.dataset.s; document.querySelectorAll('#fStatus button').forEach(x => x.classList.toggle('on', x === b)); render(); });
 document.querySelectorAll('#fRole button').forEach(b => b.onclick = () => { fr = b.dataset.r; document.querySelectorAll('#fRole button').forEach(x => x.classList.toggle('on', x === b)); render(); });
+$('#rows').addEventListener('click', async e => {
+  const d = e.target.closest('button[data-doc]'); if (!d) return;
+  d.disabled = true; const t = d.textContent; d.textContent = '…';
+  const doc = await latestDoc(d.dataset.doc);
+  d.disabled = false; d.textContent = t;
+  if (doc) openDoc(doc.path); else { d.textContent = 'Sənəd yoxdur'; d.classList.add('danger'); }
+});
 $('#rows').onclick = e => { const b = e.target.closest('button[data-a]'); if (b) setStatus(b.dataset.id, b.dataset.a === 'approve' ? 'approved' : 'rejected'); };
 (async () => {
   if (setupWarning()) { $('#stats').textContent = ''; return; }

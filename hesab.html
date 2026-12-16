@@ -28,6 +28,13 @@
     </div>
     <div class="msg" id="stMsg" style="margin-top:18px"></div>
     <div class="tiles" id="tiles"></div>
+    <h3 style="margin:30px 0 4px;font-size:15px" id="docH">Diplom</h3>
+    <div class="sub" id="docState" style="margin:4px 0 10px">Yoxlanılır…</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="btn sm primary" style="cursor:pointer">📎 Şəkil / PDF yüklə<input id="docIn" type="file" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+      <button class="btn sm hidden" type="button" id="docView">Bax</button>
+    </div>
+    <div class="msg" id="docMsg"></div>
     <h3 style="margin:30px 0 4px;font-size:15px">Profil məlumatları</h3>
     <form action="javascript:void(0)" id="pf" style="margin-top:12px">
       <div class="row2">
@@ -36,7 +43,6 @@
       </div>
       <div class="row2 doc">
         <label class="f">İxtisas<input name="specialty" maxlength="80"></label>
-        <label class="f">Diplom / lisenziya №<input name="license_no" maxlength="60"></label>
       </div>
       <label class="f ctr">Cihazlar<input name="devices" maxlength="200"></label>
       <div class="row2">
@@ -81,12 +87,30 @@ $('#pf').addEventListener('submit', e => e.preventDefault()); // səhifə heç v
   ];
   $('#tiles').innerHTML = tiles.map(([ic, t, s, h, on]) => `<a class="tile ${on ? '' : 'off'}" href="${h}"><span style="font-size:22px">${ic}</span><b>${t}</b><span>${s}</span></a>`).join('');
   const f = $('#pf');
-  ['full_name', 'org_name', 'specialty', 'license_no', 'devices', 'phone', 'city', 'address'].forEach(k => { if (f[k]) f[k].value = p[k] || ''; });
+  ['full_name', 'org_name', 'specialty', 'devices', 'phone', 'city', 'address'].forEach(k => { if (f[k]) f[k].value = p[k] || ''; });
   document.querySelectorAll('.doc').forEach(e => e.classList.toggle('hidden', !isDoc));
   document.querySelectorAll('.ctr').forEach(e => e.classList.toggle('hidden', isDoc));
   $('#lName').textContent = isDoc ? 'Ad, soyad' : 'Məsul şəxs';
   $('#lOrg').textContent = isDoc ? 'Klinika' : 'Mərkəzin adı';
   if (p.is_admin) $('#adminLink').classList.remove('hidden');
+  $('#docH').textContent = isDoc ? 'Diplom' : 'Lisenziya / VÖEN sənədi';
+  let doc = null;
+  async function refreshDoc() {
+    doc = await latestDoc(r.user.id);
+    $('#docState').innerHTML = doc ? `✓ Yüklənib — ${fmtD(doc.created_at)}. Yalnız siz və Digipex administrasiyası görür.`
+      : (isDoc ? '<span style="color:#f5b94a">Diplomun şəkli hələ yüklənməyib — təsdiq üçün lazımdır.</span>' : 'Sənəd yüklənməyib (istəyə bağlı).');
+    $('#docView').classList.toggle('hidden', !doc);
+  }
+  $('#docView').onclick = () => doc && openDoc(doc.path);
+  $('#docIn').onchange = async e => {
+    const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+    const bad = checkDoc(file); if (bad) return showMsg($('#docMsg'), 'err', bad);
+    showMsg($('#docMsg'), 'info', 'Yüklənir…');
+    const { error } = await uploadDoc(r.user.id, file);
+    if (error) return showMsg($('#docMsg'), 'err', azError(error));
+    showMsg($('#docMsg'), 'ok', 'Sənəd yükləndi.'); refreshDoc();
+  };
+  refreshDoc();
   f.onsubmit = async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));

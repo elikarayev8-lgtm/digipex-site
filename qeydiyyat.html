@@ -35,8 +35,9 @@
       <label class="f">İxtisas<select name="specialty">
         <option value="">Seçin</option><option>Ümumi stomatoloq</option><option>Ortoped</option><option>Terapevt / endodontist</option>
         <option>Cərrah / implantoloq</option><option>Ortodont</option><option>Parodontoloq</option><option>Uşaq stomatoloqu</option><option>Digər</option></select></label>
-      <label class="f">Diplom / lisenziya № <small>yoxlama üçün</small><input name="license_no" maxlength="60"></label>
     </div>
+    <label class="f"><span id="lDoc">Diplomun şəkli <small>yoxlama üçün — yalnız Digipex administrasiyası görür</small></span>
+      <input name="docfile" type="file" accept="image/*,application/pdf"></label>
     <label class="f ctr hidden">Cihazlar <small>məs. Planmeca ProMax 3D, Vatech PaX-i3D</small><input name="devices" maxlength="200"></label>
     <div class="row2">
       <label class="f">Telefon<input name="phone" type="tel" maxlength="40" placeholder="+994 __ ___ __ __" autocomplete="tel"></label>
@@ -65,6 +66,8 @@ function setRole(r) {
   $('#lName').textContent = r === 'doctor' ? 'Ad, soyad' : 'Məsul şəxs (ad, soyad)';
   $('#lOrg').textContent = r === 'doctor' ? 'Klinika' : 'Mərkəzin adı';
   f.org_name.required = r === 'xray_center';
+  $('#lDoc').innerHTML = r === 'doctor' ? 'Diplomun şəkli <small>yoxlama üçün — yalnız Digipex administrasiyası görür</small>'
+    : 'Lisenziya və ya VÖEN sənədi <small>istəyə bağlı — yoxlamanı sürətləndirir</small>';
 }
 document.querySelectorAll('.role').forEach(b => b.onclick = () => setRole(b.dataset.role));
 if (new URLSearchParams(location.search).get('rol') === 'merkez') setRole('xray_center');
@@ -77,10 +80,14 @@ f.onsubmit = async e => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return showMsg(msg, 'err', 'E-mail ünvanı düzgün deyil.');
   if (d.password.length < 8) return showMsg(msg, 'err', 'Şifrə ən azı 8 simvol olmalıdır.');
   if (d.password !== d.password2) return showMsg(msg, 'err', 'Şifrələr eyni deyil.');
+  const docFile = f.docfile.files[0];
+  const docErr = docFile ? checkDoc(docFile) : (role === 'doctor' ? 'Diplomunuzun şəklini əlavə edin.' : '');
+  if (docErr) return showMsg(msg, 'err', docErr);
   if (!f.agree.checked) return showMsg(msg, 'err', 'Gizlilik siyasəti ilə razılığınızı təsdiqləyin.');
   if (!sb) return showMsg(msg, 'info', 'Server hələ qoşulmayıb — qeydiyyat tezliklə aktiv olacaq.');
+  delete d.docfile;
   const meta = { role, full_name: d.full_name.trim(), org_name: d.org_name.trim(), phone: d.phone.trim(), city: d.city.trim() };
-  if (role === 'doctor') Object.assign(meta, { specialty: d.specialty, license_no: d.license_no.trim() });
+  if (role === 'doctor') Object.assign(meta, { specialty: d.specialty });
   else Object.assign(meta, { devices: d.devices.trim(), address: d.address.trim() });
   $('#go').disabled = true; $('#go').textContent = 'Göndərilir…';
   const { data, error } = await sb.auth.signUp({ email: d.email.trim(), password: d.password,
@@ -89,8 +96,15 @@ f.onsubmit = async e => {
   if (error) return showMsg(msg, 'err', azError(error));
   // Supabase mövcud e-maili gizlətmək üçün boş identities qaytarır
   if (data.user && data.user.identities && data.user.identities.length === 0) return showMsg(msg, 'err', azError({ message: 'already registered' }));
+  let docNote = '';
+  if (docFile && data.user) {
+    $('#go').textContent = 'Sənəd yüklənir…';
+    const up = await uploadDoc(data.user.id, docFile);
+    $('#go').textContent = 'Qeydiyyatdan keç';
+    if (up.error) docNote = '<br><br>⚠ Sənəd yüklənmədi (' + esc(up.error.message) + '). Hesabınıza daxil olduqdan sonra <b>Profil</b> səhifəsində yenidən yükləyin.';
+  }
   f.querySelectorAll('input,select,button').forEach(x => x.disabled = true);
-  showMsg(msg, 'ok', `<b>Qeydiyyat qəbul olundu!</b><br>${esc(d.email)} ünvanına təsdiq linki göndərdik. Linkə klikləyin — sonra hesabınız yoxlanılacaq və aktivləşdiriləcək. Məktub gəlmirsə, “Spam” qovluğuna baxın.`);
+  showMsg(msg, 'ok', `<b>Qeydiyyat qəbul olundu!</b><br>${esc(d.email)} ünvanına təsdiq linki göndərdik. Linkə klikləyin — sonra hesabınız yoxlanılacaq və aktivləşdiriləcək. Məktub gəlmirsə, “Spam” qovluğuna baxın.${docNote}`);
 };
 </script>
 
