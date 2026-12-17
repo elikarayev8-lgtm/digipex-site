@@ -81,7 +81,7 @@
       <div class="search"><input id="q" placeholder="Pasiyent və ya mərkəz üzrə axtar…">
         <div class="flt"><button data-f="all" class="on">Hamısı</button><button data-f="new">Yeni</button></div></div>
       <div class="msg" id="lMsg"></div>
-      <p class="sub" style="margin:0 0 10px;font-size:12.5px">ℹ️ Görüntülər göndərildikdən sonra <b>3 gün</b> serverdə saxlanılır, sonra avtomatik silinir.</p>
+      <p class="sub" style="margin:0 0 10px;font-size:12.5px">ℹ️ Görüntülər göndərildikdən sonra <b>3 gün</b> serverdə saxlanılır, sonra avtomatik silinir. Saxlamaq istədiyinizi <b>⬇ Yüklə</b> ilə kompüterinizə endirin.</p>
       <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
     </section>
     <section data-p="pasiyentler" class="hidden">
@@ -114,7 +114,7 @@ function tab(t) {
 document.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
 document.querySelectorAll('.flt button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.flt button').forEach(x => x.classList.toggle('on', x === b)); renderInbox(); });
 const live = s => s.status === 'sent' || s.status === 'viewed';
-const openBtn = s => live(s) ? `<a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a>` : '<span class="st expired">Silinib</span>';
+const openBtn = s => live(s) ? `<a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a><button class="btn sm" type="button" data-dl="${s.id}" title="Faylı kompüterinizə yükləyin — 3 gündən sonra da sizdə qalsın">⬇ Yüklə</button>` : '<span class="st expired">Silinib</span>';
 const leftTxt = s => live(s) ? `<div class="left${new Date(s.expires_at) - Date.now() < 864e5 ? ' soon' : ''}">⏳ ${timeLeft(s.expires_at)}</div>` : '<div class="left">müddəti bitib</div>';
 function renderStats() {
   const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
@@ -156,6 +156,59 @@ function renderCenters() {
 function renderAll() { renderStats(); renderInbox(); renderPatients(); renderCenters(); }
 $('#q').oninput = renderInbox; $('#pQ').oninput = renderPatients;
 $('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); location.href = './'; };
+// ---- Kompüterə yüklə: hissələri serverdən çəkib bir fayl kimi saxlayır
+const safeName = t => String(t || '').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, '_').slice(0, 60);
+function dlName(s) {
+  const ext = ((s.file_name || '').match(/\.[A-Za-z0-9]{1,5}$/) || ['.zip'])[0];
+  const d = (s.study_date || s.sent_at || s.created_at || '').slice(0, 10);
+  return [safeName(s.patient_name), safeName(MOD(s.modality)), d].filter(Boolean).join('_') + ext;
+}
+async function downloadStudy(s, btn) {
+  const n = Math.max(1, s.parts || 1), name = dlName(s), label = btn.textContent;
+  const prog = t => { btn.textContent = t; };
+  let sink = null, chunks = [];
+  // Chrome/Edge: birbaşa diskə yazır (böyük CBCT yaddaşı doldurmur)
+  if (window.showSaveFilePicker) {
+    try {
+      const h = await showSaveFilePicker({ suggestedName: name });
+      sink = await h.createWritable();
+    } catch (e) { if (e && e.name === 'AbortError') return; sink = null; }
+  }
+  btn.disabled = true;
+  try {
+    for (let i = 0; i < n; i++) {
+      let blob = null, err = null;
+      for (let a = 0; a < 3 && !blob; a++) {
+        const r = await sb.storage.from('studies').download(`${s.id}/part-${String(i).padStart(3, '0')}`);
+        blob = r.data; err = r.error;
+        if (!blob) await new Promise(res => setTimeout(res, 1200 * (a + 1)));
+      }
+      if (!blob) throw err || new Error('hissə yüklənmədi');
+      if (sink) await sink.write(blob); else chunks.push(blob);
+      prog(`⬇ ${Math.round((i + 1) / n * 100)}%`);
+    }
+    if (sink) await sink.close();
+    else {
+      const url = URL.createObjectURL(new Blob(chunks, { type: 'application/octet-stream' }));
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+    if (s.status === 'sent') { try { await sb.rpc('mark_viewed', { sid: s.id }); } catch (e) { } }
+    toast(`<b>Yükləndi:</b> ${esc(name)}<br><span style="color:#93A1B8">Faylı Digipex proqramında və ya CBCT Baxış-da “Fayl / ZIP” ilə aça bilərsiniz.</span>`);
+    btn.textContent = '✓ Yükləndi';
+    setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 4000);
+    load();
+  } catch (e) {
+    try { if (sink) await sink.abort(); } catch (x) { }
+    btn.textContent = label; btn.disabled = false;
+    toast('<b>Yükləmə alınmadı.</b> ' + esc(azError(e)));
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-dl]'); if (!b || b.disabled) return;
+  const s = list.find(x => x.id === b.dataset.dl); if (s) downloadStudy(s, b);
+});
+
 let seen = null;   // artıq gördüyümüz göndərişlər (yenilərini bildirmək üçün)
 async function load() {
   const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(1000);
