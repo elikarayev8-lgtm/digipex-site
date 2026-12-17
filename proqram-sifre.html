@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proqram şifrəsi — Digipex</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
+  <nav><a href="./">Ana səhifə</a></nav>
+</header>
+<main>
+<div class="card">
+  <h1>Digipex proqramı — şifrə</h1>
+  <p class="sub" id="sub">Masaüstü Digipex proqramının bulud hesabı üçün şifrəni yeniləyin. (Bu, saytdakı həkim kabineti şifrəsi deyil.)</p>
+
+  <form action="javascript:void(0)" id="fReq" novalidate>
+    <label class="f">Proqramda işlətdiyiniz e-mail<input name="email" type="email" required autocomplete="email"></label>
+    <div class="msg" id="mReq"></div>
+    <button class="btn primary" id="bReq" type="submit">Şifrə yeniləmə linki göndər</button>
+  </form>
+
+  <form action="javascript:void(0)" id="fNew" class="hidden" novalidate>
+    <label class="f">Yeni şifrə <small>ən azı 8 simvol</small><input name="p1" type="password" minlength="8" required autocomplete="new-password"></label>
+    <label class="f">Yeni şifrə təkrar<input name="p2" type="password" minlength="8" required autocomplete="new-password"></label>
+    <div class="msg" id="mNew"></div>
+    <button class="btn primary" id="bNew" type="submit">Şifrəni yadda saxla</button>
+  </form>
+</div>
+</main>
+<footer class="bot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></footer>
+<script>
+// Masaüstü proqramın (pasiyent buludu) Supabase layihəsi — saytın layihəsindən ayrıdır.
+// Publishable açar ictimaidir; məlumatı RLS qoruyur.
+const APP_SB = { url: 'https://rletrqsnajhfpfnduwxo.supabase.co', key: 'sb_publishable_1BgT7dDC8eYUQrRizR9vpw_v13OSKxB' };
+const HERE = 'https://digipexdental.com/proqram-sifre.html';
+const $ = s => document.querySelector(s);
+const msg = (el, cls, html) => { el.className = 'msg ' + cls; el.innerHTML = html; el.style.display = 'block'; };
+const sb = supabase.createClient(APP_SB.url, APP_SB.key, { auth: { flowType: 'implicit', detectSessionInUrl: true, persistSession: false } });
+
+function showNew() { $('#fReq').classList.add('hidden'); $('#fNew').classList.remove('hidden'); $('#sub').textContent = 'Proqram üçün yeni şifrə təyin edin.'; }
+if (/type=recovery/.test(location.hash) || /error_description/.test(location.hash)) {
+  if (/error_description/.test(location.hash)) {
+    const p = new URLSearchParams(location.hash.slice(1));
+    msg($('#mReq'), 'err', 'Link etibarsızdır və ya vaxtı keçib (' + (p.get('error_description') || '').replace(/\+/g, ' ') + '). Yenidən link istəyin.');
+  } else showNew();
+}
+sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') showNew(); });
+
+$('#fReq').onsubmit = async () => {
+  const email = $('#fReq').email.value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return msg($('#mReq'), 'err', 'E-mail ünvanını düzgün yazın.');
+  $('#bReq').disabled = true;
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: HERE });
+  $('#bReq').disabled = false;
+  if (error) return msg($('#mReq'), 'err', 'Göndərilmədi: ' + error.message);
+  msg($('#mReq'), 'ok', '<b>Link göndərildi.</b> Poçtunuzu yoxlayın (Spam qovluğuna da baxın) və linkə klikləyin — bu səhifə yenidən açılacaq.');
+};
+$('#fNew').onsubmit = async () => {
+  const f = $('#fNew');
+  if (f.p1.value.length < 8) return msg($('#mNew'), 'err', 'Şifrə ən azı 8 simvol olmalıdır.');
+  if (f.p1.value !== f.p2.value) return msg($('#mNew'), 'err', 'Şifrələr eyni deyil.');
+  $('#bNew').disabled = true;
+  const { error } = await sb.auth.updateUser({ password: f.p1.value });
+  $('#bNew').disabled = false;
+  if (error) return msg($('#mNew'), 'err', 'Alınmadı: ' + error.message + '. Linkin vaxtı keçibsə, yenidən link istəyin.');
+  await sb.auth.signOut();
+  f.querySelectorAll('input,button').forEach(x => x.disabled = true);
+  history.replaceState(null, '', location.pathname);
+  msg($('#mNew'), 'ok', '<b>Şifrə yeniləndi.</b> İndi Digipex proqramında bu e-mail və yeni şifrə ilə daxil olun.');
+};
+</script>
+</body>
+</html>
