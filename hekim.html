@@ -49,6 +49,68 @@
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .search{display:flex;gap:8px;margin-bottom:12px}
 .empty{padding:30px;text-align:center;color:#5C6B83}
+
+/* ---- Pasiyent arxivi ---- */
+.ax-wrap{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.ax-side{flex:1 1 280px;max-width:340px;min-width:0;background:#0F1625;border:1px solid #232E45;border-radius:14px;padding:12px}
+.ax-side input{width:100%;box-sizing:border-box}
+.ax-meta{display:flex;justify-content:space-between;gap:8px;color:#93A1B8;font-size:12px;margin:10px 2px 8px}
+.ax-list{display:flex;flex-direction:column;gap:3px;max-height:620px;overflow-y:auto}
+.ax-row{display:flex;gap:10px;align-items:center;width:100%;padding:8px 9px;border-radius:10px;border:1px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.ax-row:hover{background:#141F31}.ax-row.on{border-color:#2DD4EC;background:#13283A}
+.ax-av{width:36px;height:36px;flex:none;border-radius:50%;background:#1C2A40;color:#9FE9F5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ax-av.big{width:50px;height:50px;font-size:17px}
+.ax-rt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ax-rt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.ax-rt small{color:#93A1B8;font-size:12px}
+.ax-detail{flex:999 1 520px;min-width:0;background:#0F1625;border:1px solid #232E45;border-radius:14px;padding:20px}
+.ax-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.ax-head h2{margin:0;font-family:'Space Grotesk';font-size:21px}
+.ax-head .muted{color:#93A1B8;font-size:13px;margin-top:3px}
+.ax-head > div{flex:1 1 180px}
+.ax-badge{background:#0F2A33;color:#7EE8F7;border:1px solid #1E4B57;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ax-back{display:none}
+.ax-tabs{display:flex;gap:4px;margin:18px 0 16px;border-bottom:1px solid #232E45;overflow-x:auto}
+.ax-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#93A1B8;padding:10px 14px;font:600 14px Inter;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
+.ax-tabs button.on{color:#E8EDF5;border-bottom-color:#2DD4EC}.ax-tabs span{color:#93A1B8;font-weight:500}
+.ax-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.ax-grid.sm{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.ax-tile{display:block;padding:0;background:#0B111C;border:1px solid #232E45;border-radius:12px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.ax-tile:hover{border-color:#2DD4EC}
+.ax-img{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#000}
+.ax-img img{width:100%;height:100%;object-fit:cover}.ax-noimg{font-size:28px;opacity:.6}
+.ax-img em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:10.5px;background:rgba(0,0,0,.7);color:#f5b94a;padding:2px 6px;border-radius:6px}
+.ax-cap{display:block;padding:8px 10px;font-size:12px;color:#C7D2E3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-case{margin-bottom:20px}.ax-ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}.ax-ch .muted{color:#93A1B8;font-size:12px}
+.ax-connect{display:flex;gap:28px;flex-wrap:wrap;align-items:stretch}
+.ax-cbox{flex:1 1 380px;background:#0F1625;border:1px solid #232E45;border-radius:16px;padding:28px}
+.ax-cbox h3{margin:0 0 8px;font-family:'Space Grotesk';font-size:22px}.ax-cbox p{color:#93A1B8;line-height:1.6;margin:0 0 20px}
+.ax-info{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
+.ax-info div{background:#0F1625;border:1px solid #232E45;border-radius:12px;padding:16px;color:#93A1B8;font-size:13.5px;line-height:1.55}.ax-info b{color:#E8EDF5;display:block;margin-bottom:4px}
+/* baxış */
+.axv{position:fixed;inset:0;z-index:900;background:#05080D;display:flex;flex-direction:column;color:#E8EDF5}
+.axv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #1C2638;flex-wrap:wrap}
+.axv-top .t b{display:block;font-size:15px}.axv-top .t span{color:#93A1B8;font-size:12.5px}
+.axv-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.axv-tools button,.axv-nav{height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1px solid #2A3650;background:#121A28;color:#E8EDF5;font:600 13px Inter;cursor:pointer}
+.axv-tools button.on{border-color:#2DD4EC;background:#13283A}.axv-tools button:disabled{opacity:.4;cursor:default}
+.axv-zoom{min-width:58px;text-align:center;font-size:13px;color:#C7D2E3}
+.axv-body{flex:1;display:flex;min-height:0}
+.axv-stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+.axv-stage img{max-width:92%;max-height:92%;user-select:none;-webkit-user-drag:none;transition:transform .08s}
+.axv-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:20px;background:rgba(18,26,40,.85)}
+.axv-nav.l{left:14px}.axv-nav.r{right:14px}
+.axv-note{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,15,24,.9);border:1px solid #232E45;border-radius:999px;padding:6px 14px;font-size:12px;color:#f5b94a;max-width:90%}
+.axv-note:empty{display:none}
+.axv-side{width:250px;border-left:1px solid #1C2638;background:#0B111C;padding:16px;box-sizing:border-box;overflow-y:auto}
+.axv-side h4{margin:0 0 10px;font-size:11px;letter-spacing:.8px;color:#6B7A93}
+.axv-side label{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;font-size:13px;color:#C7D2E3;margin-bottom:10px}
+.axv-side input[type=range]{accent-color:#2DD4EC;width:100%}
+.axv-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.axv-thumbs button{aspect-ratio:4/3;background:#000;border:2px solid #232E45;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;color:#93A1B8}
+.axv-thumbs button.on{border-color:#2DD4EC}.axv-thumbs img{width:100%;height:100%;object-fit:cover}
+@media (max-width:800px){
+  .ax-side{max-width:none}.ax-wrap.has-sel .ax-side{display:none}.ax-wrap:not(.has-sel) .ax-detail{display:none}
+  .ax-back{display:inline-flex}.ax-list{max-height:none}
+  .axv-side{display:none}.axv-nav{display:none}.axv-tools button{padding:0 10px}
+}
 </style>
 <style>
 .flt{display:flex;gap:6px}.flt button{font:600 13px Inter;padding:8px 12px;border-radius:9px;border:1px solid #2A3650;background:#0F1625;color:#C7D2E3;cursor:pointer}
@@ -73,6 +135,7 @@
     <div class="stats" id="stats" style="margin-top:20px"></div>
     <div class="ktabs">
       <button data-t="gelenler" class="on">📥 Gələnlər <span class="n" id="nNew">0</span></button>
+      <button data-t="arxiv">🗂 Pasiyent arxivi</button>
       <button data-t="pasiyentler">Pasiyentlər</button>
       <button data-t="merkezler">Mərkəzlər</button>
       <button data-t="aletler">Alətlər</button>
@@ -83,6 +146,40 @@
       <div class="msg" id="lMsg"></div>
       <p class="sub" style="margin:0 0 10px;font-size:12.5px">ℹ️ Görüntülər göndərildikdən sonra <b>3 gün</b> serverdə saxlanılır, sonra avtomatik silinir. Saxlamaq istədiyinizi <b>⬇ Yüklə</b> ilə kompüterinizə endirin.</p>
       <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+    <section data-p="arxiv" class="hidden">
+      <div id="axConnect" class="hidden">
+        <div class="ax-connect">
+          <div class="ax-cbox">
+            <h3>Proqramdakı pasiyentlərinizə burada baxın</h3>
+            <p>Digipex proqramında buluda yedəklədiyiniz pasiyentlərin şəkilləri, rentgenləri və CBCT-ləri istənilən kompüterdən və telefondan açılır. Bir dəfə <b>proqram</b> hesabınızla daxil olun.</p>
+            <form id="axForm" action="javascript:void(0)" novalidate style="max-width:420px">
+              <label class="f">Proqramdakı e-mail<input id="axEmail" type="email" autocomplete="username"></label>
+              <label class="f">Proqramdakı şifrə<input id="axPass" type="password" autocomplete="current-password"></label>
+              <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#C7D2E3;margin:4px 0 14px"><input id="axRemember" type="checkbox" checked style="width:16px;height:16px;accent-color:#2DD4EC">Bu kompüterdə yadda saxla</label>
+              <div class="msg" id="axMsg"></div>
+              <button class="btn primary" id="axGo" type="submit" style="width:100%">Qoş və arxivi aç</button>
+              <p style="text-align:center;margin:12px 0 0;font-size:13px"><a href="proqram-sifre.html">Proqram şifrəsini unutmusunuz?</a></p>
+            </form>
+          </div>
+          <div class="ax-info">
+            <div><b>🔒 Yalnız siz görürsünüz</b>Hər həkim yalnız öz pasiyentlərini görür. Şəkillər qapalı saxlanılır, linklər bir neçə dəqiqə keçərlidir.</div>
+            <div><b>💻 Kompüterə yüklənmir</b>Baxış brauzerdə olur. Lazım olan şəkli ⬇ Yüklə ilə saxlaya bilərsiniz.</div>
+            <div><b>☁ Yeniləmə proqramdan gəlir</b>Proqramda pasiyentə şəkil əlavə edib yedəklədikdən sonra burada da görünür. Saytdan dəyişiklik edilmir — yalnız baxış.</div>
+          </div>
+        </div>
+      </div>
+      <div id="axMain" class="hidden">
+        <div class="ax-wrap" id="axWrap">
+          <aside class="ax-side">
+            <input id="axQ" placeholder="Pasiyent adı, telefon…" aria-label="Pasiyent axtar">
+            <div class="ax-meta"><span id="axCount"></span><span id="axSync"></span></div>
+            <div class="ax-list" id="axList"></div>
+            <button class="btn sm" id="axLogout" type="button" style="margin-top:10px;width:100%;justify-content:center">Proqram hesabından çıx</button>
+          </aside>
+          <div class="ax-detail" id="axDetail"></div>
+        </div>
+      </div>
     </section>
     <section data-p="pasiyentler" class="hidden">
       <div class="search"><input id="pQ" placeholder="Pasiyent adı…"></div>
@@ -110,6 +207,7 @@ function tab(t) {
   document.querySelectorAll('.ktabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   document.querySelectorAll('section[data-p]').forEach(s => s.classList.toggle('hidden', s.dataset.p !== t));
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  if (t === 'arxiv' && window.arxivOpen) window.arxivOpen();
 }
 document.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
 document.querySelectorAll('.flt button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.flt button').forEach(x => x.classList.toggle('on', x === b)); renderInbox(); });
@@ -247,6 +345,31 @@ async function load() {
 })();
 </script>
 
+<div class="axv hidden" id="axView" role="dialog" aria-modal="true" aria-label="Şəkil baxışı">
+  <div class="axv-top">
+    <div style="display:flex;gap:12px;align-items:center;min-width:0"><button class="btn sm" id="axvClose" type="button" aria-label="Bağla">←</button><div class="t" style="min-width:0"><b id="axvTitle"></b><span id="axvSub"></span></div></div>
+    <div class="axv-tools">
+      <button id="axvOut" type="button" aria-label="Kiçilt">−</button><span class="axv-zoom" id="axvZoom">100%</span><button id="axvIn" type="button" aria-label="Böyüt">+</button>
+      <button id="axvInv" type="button">🌓 Tərs</button><button id="axvRot" type="button">⟳ 90°</button><button id="axvDl" type="button">⬇ Yüklə</button>
+    </div>
+  </div>
+  <div class="axv-body">
+    <div class="axv-stage" id="axvStage">
+      <img id="axvImg" alt="">
+      <button class="axv-nav l" id="axvPrev" type="button" aria-label="Əvvəlki">‹</button>
+      <button class="axv-nav r" id="axvNext" type="button" aria-label="Növbəti">›</button>
+      <div class="axv-note" id="axvNote"></div>
+    </div>
+    <aside class="axv-side">
+      <h4>GÖRÜNTÜ</h4>
+      <label>Parlaqlıq<input id="axvB" type="range" min="-80" max="80" value="0"></label>
+      <label>Kontrast<input id="axvC" type="range" min="-80" max="150" value="0"></label>
+      <h4 style="margin-top:18px">BU PASİYENTİN DİGƏRLƏRİ</h4>
+      <div class="axv-thumbs" id="axvThumbs"></div>
+    </aside>
+  </div>
+</div>
+<script src="arxiv.js"></script>
 </main>
 <footer class="bot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></footer>
 </body>
