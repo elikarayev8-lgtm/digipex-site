@@ -6,7 +6,7 @@ const SUPABASE_ANON_KEY = (window.DIGIPEX_SB || {}).key || '';
 const SITE_URL = location.origin;
 const SB_READY = !SUPABASE_URL.includes('XXXX') && typeof window.supabase !== 'undefined';
 const sb = SB_READY ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
 }) : null;
 
 const $ = s => document.querySelector(s);
@@ -44,6 +44,8 @@ async function currentProfile() {
   if (error) return { user: session.user, profile: null, error };
   return { user: session.user, profile: data };
 }
+// Rola görə kabinet ünvanı
+function cabinetFor(role) { return role === 'xray_center' ? 'merkez.html' : role === 'doctor' ? 'hekim.html' : 'hesab.html'; }
 // Header-də "Giriş" linkini "Hesabım" / "Kabinet" ilə əvəz et
 async function updateHeader() {
   const a = document.getElementById('navAccount'); if (!a || !sb) return;
@@ -55,6 +57,18 @@ async function updateHeader() {
   if (data && data.role === 'doctor') { a.textContent = 'Kabinet'; a.href = 'hekim.html'; }
 }
 document.addEventListener('DOMContentLoaded', updateHeader);
+
+// Artıq daxil olmuş istifadəçi giriş / qeydiyyat səhifəsini açanda formu görməsin — birbaşa kabinetinə keçsin
+(async () => {
+  if (!sb || !/\/(giris|qeydiyyat)(\.html)?$/.test(location.pathname)) return;
+  if (/type=recovery|access_token|error_description/.test(location.hash)) return;   // şifrə bərpası / e-mail linki
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const next = new URLSearchParams(location.search).get('next');
+  if (next && /^[\w\-]+\.html(#[\w\-]*)?$/.test(next)) { location.replace(next); return; }
+  const { data } = await sb.from('profiles').select('role').eq('id', session.user.id).maybeSingle();
+  location.replace(cabinetFor(data && data.role));
+})();
 
 const fmtSize = b => b >= 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b >= 1e6 ? (b / 1e6).toFixed(0) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
 const fmtDT = s => s ? new Date(s).toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
