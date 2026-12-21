@@ -1,6 +1,6 @@
 /* Digipex maskotu: 3D qatlı maskot + kabinet bildirişi (digiPeek). maskot.css ilə birlikdə yüklənir. */
 (function () {
-  const P = 'maskot/';
+  const P = '';
   const STAR = '<path d="M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z" fill="#7DF3FF"/>';
   const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const img = (src, cls, z) => `<img src="${P}${src}" alt="" class="${cls || ''}"${z ? ` style="transform:translateZ(-${z}px)"` : ''}>`;

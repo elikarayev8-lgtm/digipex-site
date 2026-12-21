@@ -11,12 +11,12 @@
 .dm-eyes{position:absolute;inset:0;transform:translateZ(1px) var(--eyeT,translate(0,0));transition:transform .1s ease-out}
 .dm-eye{position:absolute !important;width:50px !important;height:50px !important;filter:drop-shadow(0 0 8px #2DD4EC);animation:dmBlink 4.6s ease-in-out infinite;transform-origin:50% 50%}
 .dm-eye.l{left:140px !important;top:114px !important}.dm-eye.r{left:206px !important;top:114px !important}
-.dm-sheen{position:absolute;inset:0;mix-blend-mode:screen;background:var(--sheen,none);-webkit-mask-image:url(maskot/bas.webp);mask-image:url(maskot/bas.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.dm-sheen{position:absolute;inset:0;mix-blend-mode:screen;background:var(--sheen,none);-webkit-mask-image:url(bas.webp);mask-image:url(bas.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .dm-armg{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(-1px)}
 .dm-arm{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:305px 188px}
 .dm-bolt-glow{filter:blur(4px) brightness(1.6);mix-blend-mode:screen;animation:dmFlicker 2.3s linear infinite}
 .dm-bolt-core{mix-blend-mode:screen;animation:dmFlicker 1.7s linear infinite reverse}
-.dm-flow{-webkit-mask-image:url(maskot/ildirim.webp);mask-image:url(maskot/ildirim.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(125,243,255,.9) 46%,#fff 50%,rgba(125,243,255,.9) 54%,rgba(0,0,0,0) 62%) 0 120%/100% 260% no-repeat;animation:dmFlow 1.6s cubic-bezier(.5,0,.5,1) infinite}
+.dm-flow{-webkit-mask-image:url(ildirim.webp);mask-image:url(ildirim.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(125,243,255,.9) 46%,#fff 50%,rgba(125,243,255,.9) 54%,rgba(0,0,0,0) 62%) 0 120%/100% 260% no-repeat;animation:dmFlow 1.6s cubic-bezier(.5,0,.5,1) infinite}
 .dm-flow.x{background:linear-gradient(100deg,rgba(0,0,0,0) 40%,rgba(255,255,255,.95) 50%,rgba(0,0,0,0) 60%) 120% 0/260% 100% no-repeat;animation:dmFlowX 2.4s ease-in-out .8s infinite}
 .dm-float{position:absolute;inset:0;animation:dmFloat 4.2s ease-in-out infinite}
 .dm-float.jumpA{animation:dmJumpA .7s ease-out 1,dmFloat 4.2s ease-in-out .7s infinite}
