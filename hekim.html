@@ -59,7 +59,7 @@
         <div style="padding:22px 24px 6px">
           <div class="kpanel-h"><h2>Gələn görüntülər</h2><span class="kwarn">Fayllar 3 gün sonra avtomatik silinir — lazım olanı ⬇ Yükləyin</span></div>
           <div class="search"><input id="q" placeholder="Pasiyent və ya mərkəz üzrə axtar…">
-            <div class="flt"><button data-f="all" class="on">Hamısı</button><button data-f="new">Yeni</button></div></div>
+            <div class="flt"><button data-f="all" class="on">Hamısı</button><button data-f="new">Yeni</button><button data-f="shared">Paylaşılanlar</button></div></div>
           <div class="msg" id="lMsg"></div>
         </div>
         <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
@@ -121,6 +121,21 @@
       </div>
     </section>
   </div>
+  <div class="shm hidden" id="shModal">
+    <div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shT">
+      <div class="shhead"><div><div class="eb">HƏKİMƏ ÖTÜR</div><h2 id="shT">Kolleqanızla paylaşın</h2><div class="muted" id="shSub"></div></div>
+        <button type="button" class="shx" data-shclose aria-label="Bağla">×</button></div>
+      <div class="shbody">
+        <label class="f">Həkimi axtarın<input id="shQ" placeholder="Ad, klinika və ya şəhər…" autocomplete="off"></label>
+        <div class="shres" id="shRes"></div>
+        <label class="f">Qeyd <small>istəyə görə</small><textarea id="shNote" rows="2" maxlength="500" placeholder="məs. 36 nahiyəsində implant planı — fikrin nədir?"></textarea></label>
+        <label class="shok"><input type="checkbox" id="shOk"><span><b>Pasiyentin razılığı var.</b> Görüntünü yalnız müalicə məqsədi ilə paylaşıram.</span></label>
+        <div class="shinfo">Fayl kopyalanmır. Kolleqa da görüntüyə <b id="shLeft"></b> baxa bilər — sonra hər ikinizdən silinir.</div>
+        <div class="msg" id="shMsg"></div>
+      </div>
+      <div class="shfoot"><button type="button" class="btn" data-shclose>Ləğv et</button><button type="button" class="btn primary" id="shGo" disabled>↗ Ötür</button></div>
+    </div>
+  </div>
   <div class="kfoot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></div>
 </main>
 <aside class="kside">
@@ -142,7 +157,8 @@
 </div>
 
 <script>
-let me = null, list = [], filter = 'all';
+let me = null, list = [], filter = 'all', shares = [], inc = new Map(), out = new Map();
+const isNew = s => s._share ? !s._share.viewed_at : s.status === 'sent';
 const MOD = m => (m || '').replace(' (OPG)', '');
 const key = s => (s.patient_name || '').trim().toLowerCase() + '|' + (s.patient_birth || '');
 function tab(t) {
@@ -156,10 +172,11 @@ document.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => tab(b.
 document.querySelectorAll('.flt button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.flt button').forEach(x => x.classList.toggle('on', x === b)); renderInbox(); });
 const live = s => s.status === 'sent' || s.status === 'viewed';
 const openBtn = s => live(s) ? `<a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a><button class="btn sm" type="button" data-dl="${s.id}" title="Faylı kompüterinizə yükləyin — 3 gündən sonra da sizdə qalsın">⬇ Yüklə</button>` : '<span class="st expired">Silinib</span>';
+const shareBtn = s => live(s) ? `<button class="btn sm dark" type="button" data-share="${s.id}" title="Bu görüntünü kolleqanızla paylaşın">↗ Ötür</button>` : '';
 const leftTxt = s => live(s) ? `<div class="left${new Date(s.expires_at) - Date.now() < 864e5 ? ' soon' : ''}">⏳ ${timeLeft(s.expires_at)}</div>` : '<div class="left">müddəti bitib</div>';
 function renderStats() {
   const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
-  const nNew = list.filter(s => s.status === 'sent').length;  // 'expired' sayılmır
+  const nNew = list.filter(s => live(s) && isNew(s)).length;  // 'expired' sayılmır
   const pats = new Set(list.map(key)).size, ctrs = new Set(list.map(s => s.center_id)).size;
   $('#stats').innerHTML = [[nNew, 'Yeni (baxılmamış)'], [list.filter(s => new Date(s.sent_at || s.created_at) >= month).length, 'Bu ay gələn'], [pats, 'Pasiyent'], [ctrs, 'Mərkəz']]
     .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -168,14 +185,14 @@ function renderStats() {
 }
 function renderInbox() {
   const q = $('#q').value.trim().toLowerCase();
-  const l = list.filter(s => (filter === 'all' || s.status === 'sent') && (!q || (s.patient_name + ' ' + (s.center_label || '')).toLowerCase().includes(q)));
+  const l = list.filter(s => (filter === 'all' || (filter === 'new' ? live(s) && isNew(s) : !!s._share)) && (!q || (s.patient_name + ' ' + (s.center_label || '') + ' ' + ((s._share && s._share.from_label) || '')).toLowerCase().includes(q)));
   $('#rows').innerHTML = l.length ? l.map(s => `<tr>
-    <td>${fmtD(s.sent_at || s.created_at)}${s.status === 'sent' ? ' <span class="st sent">Yeni</span>' : ''}</td>
-    <td><b>${esc(s.patient_name)}</b><div class="muted">${esc(s.patient_birth || '')}</div></td>
+    <td>${fmtD(s._share ? s._share.created_at : (s.sent_at || s.created_at))}${live(s) && isNew(s) ? ' <span class="st sent">Yeni</span>' : ''}</td>
+    <td><b>${esc(s.patient_name)}</b><div class="muted">${esc(s.patient_birth || '')}</div>${s._share ? `<span class="shb">↗ ${esc(s._share.from_label || 'Həkim')} paylaşdı</span>${s._share.note ? `<div class="shnote">“${esc(s._share.note)}”</div>` : ''}` : ''}</td>
     <td>${esc(MOD(s.modality))}<div class="muted">${esc(s.region || '')}${s.study_date ? ' · ' + fmtD(s.study_date) : ''}</div></td>
     <td>${esc(s.center_label || '')}</td>
     <td class="muted" style="max-width:260px">${esc(s.note || '')}</td>
-    <td><div class="acts">${openBtn(s)}<span class="muted">${live(s) ? fmtSize(s.file_size) : ''}</span></div>${leftTxt(s)}</td>
+    <td><div class="acts">${openBtn(s)}${shareBtn(s)}<span class="muted">${live(s) ? fmtSize(s.file_size) : ''}</span></div>${leftTxt(s)}${outChips(s)}</td>
   </tr>`).join('') : `<tr><td colspan="6" class="empty">${list.length ? 'Uyğun nəticə yoxdur.' : 'Hələ sizə göndərilmiş görüntü yoxdur. Rentgen mərkəzi sizi adınız və ya e-mailinizlə tapıb göndərə bilər.'}</td></tr>`;
 }
 function renderPatients() {
@@ -282,20 +299,112 @@ async function fillProfile(r) {
     if (doc) { $('#docView').classList.remove('hidden'); $('#docView').onclick = () => openDoc(doc.path); }
   } catch (e) { }
 }
-let seen = null;   // artıq gördüyümüz göndərişlər (yenilərini bildirmək üçün)
+
+// ---- həkimlər arası paylaşım
+const outChips = s => {
+  const a = out.get(s.id); if (!a || !a.length) return '';
+  return `<div class="shout">${a.map(x => `<span class="shchip${x.viewed_at ? ' ok' : ''}">↗ ${esc((x.to_label || 'Həkim').split(' · ')[0])} · ${x.viewed_at ? 'baxdı ✓' : 'hələ baxmayıb'}<button type="button" data-unshare="${x.id}" title="Paylaşımı ləğv et" aria-label="Paylaşımı ləğv et">×</button></span>`).join('')}</div>`;
+};
+let shTarget = null, shStudy = null, shTimer = 0;
+function openShare(s) {
+  shStudy = s; shTarget = null;
+  $('#shSub').textContent = [MOD(s.modality), s.patient_name, s.center_label].filter(Boolean).join(' · ');
+  $('#shQ').value = ''; $('#shNote').value = ''; $('#shOk').checked = false; $('#shRes').innerHTML = '<div class="muted" style="padding:6px 2px">Həkimin adını, klinikasını və ya şəhərini yazın.</div>';
+  $('#shLeft').textContent = timeLeft(s.expires_at);
+  $('#shMsg').className = 'msg'; $('#shMsg').innerHTML = '';
+  updShareBtn();
+  $('#shModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#shQ').focus(), 50);
+}
+function closeShare() { $('#shModal').classList.add('hidden'); document.body.style.overflow = ''; }
+function updShareBtn() {
+  const b = $('#shGo');
+  b.disabled = !(shTarget && $('#shOk').checked);
+  b.textContent = shTarget ? `↗ Ötür: ${shTarget.full_name}` : '↗ Ötür';
+}
+async function searchColleagues() {
+  const q = $('#shQ').value.trim();
+  if (q.length < 2) { $('#shRes').innerHTML = '<div class="muted" style="padding:6px 2px">Ən azı 2 hərf yazın.</div>'; return; }
+  const { data, error } = await sb.rpc('search_colleagues', { q });
+  if (error) { $('#shRes').innerHTML = `<div class="msg err" style="display:block">${esc(azError(error))}</div>`; return; }
+  const ini = n => (n || '?').replace(/^dr\.?\s*/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  $('#shRes').innerHTML = data.length ? data.map(d => `<button type="button" class="shdoc${shTarget && shTarget.id === d.id ? ' on' : ''}" data-doc="${d.id}">
+      <span class="ax-av">${esc(ini(d.full_name))}</span><span class="t"><b>${esc(d.full_name || '')}</b><small>${esc([d.specialty, d.org_name, d.city].filter(Boolean).join(' · '))}</small></span><span class="pk">${shTarget && shTarget.id === d.id ? 'Seçildi ✓' : 'Seç'}</span></button>`).join('')
+    : '<div class="muted" style="padding:6px 2px">Uyğun həkim tapılmadı. Həkim platformada qeydiyyatdan keçməli və təsdiqlənməlidir.</div>';
+  $('#shRes').querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { shTarget = data.find(d => d.id === b.dataset.doc); searchColleaguesRender(data); updShareBtn(); });
+  function searchColleaguesRender(arr) {
+    $('#shRes').querySelectorAll('[data-doc]').forEach(b => { const on = shTarget && b.dataset.doc === shTarget.id; b.classList.toggle('on', on); b.querySelector('.pk').textContent = on ? 'Seçildi ✓' : 'Seç'; });
+  }
+}
+async function doShare() {
+  if (!shTarget || !$('#shOk').checked || !shStudy) return;
+  const b = $('#shGo'); b.disabled = true; b.textContent = 'Göndərilir…';
+  const { error } = await sb.rpc('share_study', { sid: shStudy.id, target: shTarget.id, note: $('#shNote').value, consent: true });
+  if (error) { showMsg($('#shMsg'), 'err', azError(error)); updShareBtn(); return; }
+  closeShare();
+  toast(`<b>Paylaşıldı:</b> ${esc(shTarget.full_name)} indi bu görüntüyə baxa bilər.`);
+  load();
+}
+async function unshare(id) {
+  if (!confirm('Bu paylaşımı ləğv edək? Kolleqa görüntünü artıq görməyəcək.')) return;
+  const { error } = await sb.from('study_shares').delete().eq('id', id);
+  if (error) return toast('<b>Alınmadı.</b> ' + esc(azError(error)));
+  toast('Paylaşım ləğv edildi.'); load();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-share]'); if (b) { const s = list.find(x => x.id === b.dataset.share); if (s) openShare(s); return; }
+  const u = e.target.closest('button[data-unshare]'); if (u) unshare(u.dataset.unshare);
+});
+$('#shQ').oninput = () => { clearTimeout(shTimer); shTimer = setTimeout(searchColleagues, 300); };
+$('#shOk').onchange = updShareBtn;
+$('#shGo').onclick = doShare;
+document.querySelectorAll('[data-shclose]').forEach(b => b.onclick = closeShare);
+$('#shModal').addEventListener('click', e => { if (e.target.id === 'shModal') closeShare(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#shModal').classList.contains('hidden')) closeShare(); });
+function peekShares(fresh) {
+  if (!window.digiPeek || !fresh.length) return;
+  const sh = fresh[0], st = list.find(x => x.id === sh.study_id);
+  digiPeek(fresh.length === 1 ? {
+    tag: 'PAYLAŞILDI', title: `${(sh.from_label || 'Kolleqanız').split(' · ')[0]} sizinlə ${st ? MOD(st.modality) : 'görüntü'} paylaşdı.`,
+    text: (st ? 'Pasiyent: ' + st.patient_name : '') + (sh.note ? ` · “${sh.note}”` : ''), href: 'cbct.html?study=' + sh.study_id, linkText: 'İndi aç'
+  } : { tag: 'PAYLAŞILDI', title: `Kolleqalarınız sizinlə ${fresh.length} görüntü paylaşdı.`, text: '', href: 'hekim.html#gelenler', linkText: 'Gələnlərə bax' });
+  try {
+    const done = JSON.parse(localStorage.getItem('dpx_peeked') || '[]');
+    localStorage.setItem('dpx_peeked', JSON.stringify(done.concat(fresh.map(x => 'sh:' + x.id)).slice(-300)));
+  } catch (e) { }
+}
+let seen = null, seenSh = null;   // artıq gördüyümüz göndərişlər (yenilərini bildirmək üçün)
 async function load() {
   const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(1000);
   if (error) return showMsg($('#lMsg'), 'err', azError(error));
   list = data.filter(s => s.status !== 'uploading');
+  const shr = await sb.from('study_shares').select('*').order('created_at', { ascending: false });
+  shares = shr.error ? [] : shr.data; inc = new Map(); out = new Map();
+  shares.forEach(x => {
+    if (x.to_doctor === me.id) inc.set(x.study_id, x);
+    if (x.from_doctor === me.id) { if (!out.has(x.study_id)) out.set(x.study_id, []); out.get(x.study_id).push(x); }
+  });
+  list.forEach(s => { s._share = (s.doctor_id !== me.id && inc.get(s.id)) || null; });
+  list.sort((a, b) => new Date(b._share ? b._share.created_at : b.created_at) - new Date(a._share ? a._share.created_at : a.created_at));
+  const incLive = shares.filter(x => x.to_doctor === me.id && !x.viewed_at && list.some(s => s.id === x.study_id && live(s)));
+  if (seenSh) {
+    const f = incLive.filter(x => !seenSh.has(x.id));
+    if (f.length) { notifyUser('Kolleqanız görüntü paylaşdı', `${(f[0].from_label || 'Həkim').split(' · ')[0]}`, 'hekim.html#gelenler'); setTimeout(() => peekShares(f), 400); }
+  } else {
+    let done = []; try { done = JSON.parse(localStorage.getItem('dpx_peeked') || '[]'); } catch (e) { }
+    const f = incLive.filter(x => !done.includes('sh:' + x.id));
+    if (f.length) setTimeout(() => peekShares(f), 2600);
+  }
+  seenSh = new Set(incLive.map(x => x.id));
   if (seen) {
-    const fresh = list.filter(s => s.status === 'sent' && !seen.has(s.id));
+    const fresh = list.filter(s => s.status === 'sent' && !s._share && !seen.has(s.id));
     if (fresh.length === 1) notifyUser('Yeni görüntü gəldi', `${fresh[0].center_label || 'Rentgen mərkəzi'}: ${fresh[0].patient_name} — ${MOD(fresh[0].modality)}`, 'cbct.html?study=' + fresh[0].id);
     else if (fresh.length > 1) notifyUser(`${fresh.length} yeni görüntü gəldi`, fresh.map(s => s.patient_name).join(', '), 'hekim.html#gelenler');
     if (fresh.length) peekFor(fresh);
   } else {
     // səhifə açılanda: hələ salamlaşmadığımız yeni görüntülər varsa maskot xəbər versin
     let done = []; try { done = JSON.parse(localStorage.getItem('dpx_peeked') || '[]'); } catch (e) { }
-    const fresh = list.filter(s => s.status === 'sent' && !done.includes(s.id));
+    const fresh = list.filter(s => s.status === 'sent' && !s._share && !done.includes(s.id));
     if (fresh.length) setTimeout(() => peekFor(fresh), 900);
   }
   seen = new Set(list.map(s => s.id));

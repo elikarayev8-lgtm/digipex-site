@@ -189,3 +189,34 @@ body.kab{background:#F3F5F9;color:#0A1220;display:block;min-height:100vh}
   .ax-back{display:inline-flex}.ax-list{max-height:none}
 }
 @media (max-width:640px){.kmain table{background:none}.kmain tr{background:#fff;border-color:#E3E8F0}.kprof .grid{grid-template-columns:1fr}.sendbox{padding:22px 18px}}
+
+/* həkimlər arası paylaşım */
+.shb{display:inline-block;margin-top:6px;background:#F3E8FF;color:#6B21A8;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.shnote{margin-top:6px;font-size:13px;background:#F7F9FC;border:1px solid #E3E8F0;border-radius:10px;padding:6px 10px;color:#3A4458;max-width:320px}
+.shout{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shchip{display:inline-flex;align-items:center;gap:6px;background:#F1F4F9;color:#3A4458;padding:4px 6px 4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.shchip.ok{background:#F3E8FF;color:#6B21A8}
+.shchip button{border:0;background:rgba(10,18,32,.08);color:inherit;width:20px;height:20px;border-radius:99px;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.shchip button:hover{background:#FEE4E2;color:#B42318}
+.shm{position:fixed;inset:0;z-index:1500;background:rgba(4,7,13,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.shm.hidden{display:none}
+.shbox{width:560px;max-width:100%;max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:#0A1220;border-radius:24px;box-shadow:0 40px 80px -20px rgba(4,7,13,.6)}
+.shhead{padding:22px 24px 14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.shhead .eb{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#1E7BFF}
+.shhead h2{font-family:Inter,sans-serif;font-size:23px;font-weight:800;letter-spacing:-.6px;margin:4px 0 2px}
+.shx{width:40px;height:40px;flex:none;border-radius:999px;border:1px solid #E3E8F0;background:#fff;cursor:pointer;font-size:20px;color:#5A6478}
+.shbody{padding:0 24px 18px;display:flex;flex-direction:column;gap:12px}
+.shbody label.f{margin:0}
+.shres{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto}
+.shdoc{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:14px;border:1px solid #E3E8F0;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.shdoc:hover{border-color:#9CC7FF}
+.shdoc.on{border:2px solid #1E7BFF;background:#EEF5FF;padding:8px 11px}
+.shdoc .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.shdoc .t b{font-size:14.5px}.shdoc .t small{font-size:12.5px;color:#5A6478}
+.shdoc .pk{font-size:12.5px;font-weight:700;color:#5A6478}.shdoc.on .pk{color:#0A5BD6}
+.shok{display:flex;gap:10px;align-items:flex-start;background:#F7F9FC;border:1px solid #E3E8F0;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#3A4458;cursor:pointer}
+.shok input{width:18px;height:18px;margin:1px 0 0;accent-color:#1E7BFF;flex:none}
+.shok b{color:#0A1220}
+.shinfo{font-size:13px;color:#3A4458;background:#EFF6FF;border-radius:12px;padding:10px 12px}
+.shfoot{padding:14px 24px;border-top:1px solid #EEF1F6;display:flex;justify-content:flex-end;gap:10px;background:#FBFCFE;border-radius:0 0 24px 24px}
+.shfoot .btn.primary:disabled{opacity:.45;cursor:not-allowed}
