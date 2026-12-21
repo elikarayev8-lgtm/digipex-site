@@ -7,67 +7,33 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="kabinet.css">
+<link rel="stylesheet" href="maskot.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="supa-config.js"></script>
 <script src="supa.js"></script>
-</head>
-<body>
-<header class="top">
-  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
-  <nav><a href="./">Ana səhifə</a><a href="cbct.html">CBCT Baxış</a><a id="navAccount" href="giris.html">Giriş</a></nav>
-</header>
-<main>
-<style>
-.ktabs{display:flex;gap:6px;margin:4px 0 22px;flex-wrap:wrap}
-.ktabs button{font:600 14px Inter;padding:10px 16px;border-radius:11px;border:1px solid #2A3650;background:#0F1625;color:#C7D2E3;cursor:pointer}
-.ktabs button.on{background:#2DD4EC;color:#0A1018;border-color:#2DD4EC}
-.ktabs .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:9px;background:rgba(0,0,0,.25);font-size:12px;margin-left:4px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 22px}
-.stat{background:#0F1625;border:1px solid #232E45;border-radius:12px;padding:14px}
-.stat b{display:block;font-size:22px;font-family:'Space Grotesk'}
-.stat span{font-size:12px;color:#93A1B8}
-.drop{border:2px dashed #2A3650;border-radius:14px;padding:26px;text-align:center;color:#93A1B8;transition:border-color .15s,background .15s}
-.drop.over{border-color:#2DD4EC;background:rgba(45,212,236,.06)}
-.drop b{color:#E8EDF5}
-.drop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.drop label.btn{cursor:pointer}
-.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.picked{margin-top:10px;font-size:13px;color:#C7D2E3}
-.docpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.docchip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(45,212,236,.1);border:1px solid #1d4a5c;font-size:13.5px}
-.docchip button{background:none;border:0;color:#93A1B8;cursor:pointer;font-size:15px}
-.results{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:280px;overflow:auto}
-.res{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #232E45;border-radius:10px;background:#0F1625;font-size:13.5px}
-.res .muted{color:#93A1B8;font-size:12.5px}
-.prog{height:8px;background:#0F1625;border-radius:99px;overflow:hidden;border:1px solid #232E45}
-.prog div{height:100%;width:0;background:#2DD4EC;transition:width .15s}
-.progtxt{font-size:13px;color:#93A1B8;margin-top:6px}
-.st{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.st.uploading{background:rgba(245,185,74,.14);color:#f5b94a}.st.sent{background:rgba(45,212,236,.12);color:#2DD4EC}.st.viewed{background:rgba(63,224,160,.14);color:#3fe0a0}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
-.search{display:flex;gap:8px;margin-bottom:12px}
-.empty{padding:30px;text-align:center;color:#5C6B83}
-</style>
+<script src="maskot.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<div class="card wide">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-    <div><h1 id="cName">Mərkəz kabineti</h1><p class="sub" id="cSub" style="margin:0">Yüklənir…</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm hidden" id="notifBtn" type="button"></button><a class="btn sm" href="hesab.html">Profil</a><button class="btn sm" id="logout">Çıxış</button></div>
+</head>
+<body class="kab">
+<div class="kshell side-left">
+<main class="kmain">
+  <div class="ktop">
+    <div><div class="hi">Rentgen mərkəzi</div><h1 id="cName">Mərkəz kabineti</h1><p class="sub" id="cSub" style="margin:2px 0 0">Yüklənir…</p></div>
+    <div class="acts"><button class="btn sm hidden" id="notifBtn" type="button"></button><button class="btn sm dark" id="logout">Çıxış</button></div>
   </div>
-  <div class="msg" id="gate" style="margin-top:16px"></div>
+  <div class="msg" id="gate" style="margin-bottom:18px"></div>
+  <div class="kpanel" id="prof"></div>
   <div id="app" class="hidden">
     <div class="stats" id="stats"></div>
-    <div class="ktabs">
-      <button data-t="yeni" class="on">＋ Yeni göndəriş</button>
-      <button data-t="gonderisler">Göndərişlər <span class="n" id="nSent">0</span></button>
-      <button data-t="hekimler">Həkimlər</button>
-    </div>
 
-    <!-- YENİ GÖNDƏRİŞ -->
     <section data-p="yeni">
-      <form action="javascript:void(0)" id="nf" novalidate>
+      <div class="sendbox">
+        <div class="eb">YENİ GÖNDƏRİŞ</div>
+        <h2>Həkimə CBCT göndər</h2>
+        <form action="javascript:void(0)" id="nf" novalidate>
         <h3 style="margin:0 0 4px;font-size:15px">1. Pasiyent və müayinə</h3>
         <div class="row2">
           <label class="f">Pasiyentin adı, soyadı<input name="patient_name" required maxlength="120"></label>
@@ -104,25 +70,47 @@
         <div class="msg" id="nMsg"></div>
         <button class="btn primary" id="send" type="submit">📤 Həkimə göndər</button>
       </form>
+      </div>
     </section>
 
-    <!-- GÖNDƏRİŞLƏR -->
     <section data-p="gonderisler" class="hidden">
-      <div class="search"><input id="sQ" placeholder="Pasiyent və ya həkim üzrə axtar…"></div>
-      <div class="msg" id="sMsg"></div>
-      <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Həkim</th><th>Ölçü</th><th>Status</th><th></th></tr></thead><tbody id="sRows"></tbody></table>
+      <div class="kpanel flush">
+        <div style="padding:22px 24px 6px">
+          <div class="kpanel-h"><h2>Göndərişlər</h2><span class="kwarn">Fayllar 3 gün serverdə qalır</span></div>
+          <div class="search"><input id="sQ" placeholder="Pasiyent və ya həkim üzrə axtar…"></div>
+          <div class="msg" id="sMsg"></div>
+        </div>
+        <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Həkim</th><th>Ölçü</th><th>Status</th><th></th></tr></thead><tbody id="sRows"></tbody></table>
+      </div>
     </section>
 
-    <!-- HƏKİMLƏR -->
     <section data-p="hekimler" class="hidden">
-      <p class="sub" style="margin-bottom:12px">Platformada qeydiyyatdan keçmiş və təsdiqlənmiş həkimlər. Göndəriş üçün həkimi seçin.</p>
-      <div class="search"><input id="hQ" placeholder="Ad, klinika və ya şəhər…"><button class="btn sm" id="hSearch" type="button">Axtar</button></div>
-      <div class="results" id="hRes" style="max-height:none"></div>
-      <h3 style="margin:22px 0 8px;font-size:15px">Son göndərdiyiniz həkimlər</h3>
-      <div class="results" id="hRecent" style="max-height:none"></div>
+      <div class="kpanel"><div class="kpanel-h"><h2>Həkimlər</h2></div>
+        <p class="sub" style="margin:0 0 12px">Platformada qeydiyyatdan keçmiş və təsdiqlənmiş həkimlər. Göndəriş üçün həkimi seçin.</p>
+        <div class="search"><input id="hQ" placeholder="Ad, klinika və ya şəhər…"><button class="btn sm primary" id="hSearch" type="button">Axtar</button></div>
+        <div class="results" id="hRes" style="max-height:none"></div>
+        <h3 style="margin:22px 0 8px;font-size:16px">Son göndərdiyiniz həkimlər</h3>
+        <div class="results" id="hRecent" style="max-height:none"></div></div>
     </section>
   </div>
+  <div class="kfoot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></div>
+</main>
+<aside class="kside">
+  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
+  <div class="krole">RENTGEN MƏRKƏZİ</div>
+  <nav class="ktabs" aria-label="Kabinet bölmələri">
+    <button data-t="yeni" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg>CBCT göndər</button>
+    <button data-t="gonderisler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Göndərişlər <span class="n" id="nSent">0</span></button>
+    <button data-t="hekimler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Həkimlər</button>
+  </nav>
+  <div class="ksep"></div>
+  <a class="klink" href="cbct.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>CBCT Viewer</a>
+  <a class="klink" href="hesab.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profili redaktə et</a>
+  <a class="klink" href="./"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana səhifə</a>
+  <div class="kstat"><small>Saxlama qaydası</small><b>Fayllar 3 gün qalır</b></div>
+</aside>
 </div>
+
 <script>
 const CHUNK = 45 * 1024 * 1024;         // Supabase pulsuz planı: fayl başına ≤ 50 MB
 let me = null, studies = [], picked = [], doctor = null;
@@ -167,6 +155,21 @@ function renderStudies() {
       <button class="btn sm danger" data-del="${s.id}">Sil</button></div></td>
   </tr>`).join('') : `<tr><td colspan="7" class="empty">${studies.length ? 'Axtarışa uyğun göndəriş yoxdur.' : 'Hələ göndəriş yoxdur. “＋ Yeni göndəriş” bölməsindən başlayın.'}</td></tr>`;
 }
+
+// ---- profil kartı
+async function fillProfile(r) {
+  const p = r.profile || {}, nm = p.org_name || p.full_name || r.user.email;
+  const pill = p.status === 'approved' ? '<span class="pill ok">Sənəd təsdiqlənib ✓</span>' : p.status === 'rejected' ? '<span class="pill no">Təsdiqlənmədi</span>' : '<span class="pill wait">Yoxlanılır</span>';
+  const f = (k, v) => `<div><small>${k}</small>${v ? esc(v) : '<span class="muted">—</span>'}</div>`;
+  $('#prof').innerHTML = `<div class="kprof">
+    <div class="who"><div class="av sq"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3B9BFF" stroke-width="1.8" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M12 10h.01M15 10h.01"/></svg></div><div style="min-width:0"><div class="eb">MƏRKƏZ PROFİLİ</div><div class="nm">${esc(nm)}</div><div class="rl">Rentgen / CBCT mərkəzi</div>${pill}</div></div>
+    <div class="grid">${f('Ünvan', p.address)}${f('Şəhər', p.city)}${f('Telefon', p.phone)}${f('E-poçt', r.user.email)}${f('Məsul şəxs', p.full_name)}${f('Cihazlar', p.devices)}</div>
+    <div class="pacts"><a class="btn sm dark" href="hesab.html">Redaktə et</a><button class="btn sm hidden" type="button" id="docView">Sənədə bax</button></div></div>`;
+  try {
+    const doc = await latestDoc(r.user.id);
+    if (doc) { $('#docView').classList.remove('hidden'); $('#docView').onclick = () => openDoc(doc.path); }
+  } catch (e) { }
+}
 let prevStatus = null;   // baxılma bildirişi üçün
 async function loadStudies() {
   const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(500);
@@ -176,6 +179,9 @@ async function loadStudies() {
     for (const s of seenNow.slice(0, 3))
       notifyUser('Həkim görüntüyə baxdı', `${s.doctor_label || s.doctor_email || 'Həkim'} — ${s.patient_name} (${MOD_SHORT(s.modality)})`, 'merkez.html#gonderisler');
     if (seenNow.length > 3) notifyUser('Həkimlər baxdı', `${seenNow.length} göndərişə baxılıb`, 'merkez.html#gonderisler');
+    if (seenNow.length && window.digiPeek) digiPeek(seenNow.length === 1
+      ? { tag: 'BAXILDI ✓', title: 'Həkim görüntüyə baxdı!', text: `${seenNow[0].doctor_label || seenNow[0].doctor_email || 'Həkim'} · Pasiyent: ${seenNow[0].patient_name}`, href: 'merkez.html#gonderisler', linkText: 'Göndərişlərə bax' }
+      : { tag: 'BAXILDI ✓', title: `Həkimlər ${seenNow.length} görüntüyə baxdı!`, text: seenNow.slice(0, 3).map(s => s.patient_name).join(', '), href: 'merkez.html#gonderisler', linkText: 'Göndərişlərə bax' });
   }
   prevStatus = new Map(data.map(s => [s.id, s.status]));
   studies = data; renderStats(); renderStudies(); renderRecent();
@@ -328,6 +334,7 @@ $('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); location.h
   me = r.profile;
   if (!me || me.role !== 'xray_center') { $('#cSub').textContent = ''; showMsg($('#gate'), 'err', 'Bu kabinet rentgen mərkəzləri üçündür. <a href="hesab.html">Hesabınıza qayıdın</a>.'); return; }
   $('#cName').textContent = me.org_name || 'Mərkəz kabineti';
+  fillProfile(r);
   $('#cSub').textContent = [me.full_name, me.city, r.user.email].filter(Boolean).join(' · ');
   if (me.status !== 'approved') { showMsg($('#gate'), 'info', 'Hesabınız yoxlanılır. Təsdiqdən sonra həkimlərə göndəriş edə biləcəksiniz.'); return; }
   $('#app').classList.remove('hidden');
@@ -337,8 +344,5 @@ $('#logout').onclick = async () => { if (sb) await sb.auth.signOut(); location.h
   setInterval(loadStudies, 30000);   // həkim baxanda bildiriş üçün
 })();
 </script>
-
-</main>
-<footer class="bot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></footer>
 </body>
 </html>

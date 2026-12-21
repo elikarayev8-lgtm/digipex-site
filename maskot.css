@@ -1,0 +1,63 @@
+/* Digipex maskotu — 3D qatlar, ildırım, əl sallama, bildiriş */
+.dm{position:relative;width:calc(400px*var(--s,1));height:calc(400px*var(--s,1));flex:none}
+.dm-stage{position:absolute;left:0;top:0;width:400px;height:400px;transform:scale(var(--s,1));transform-origin:0 0}
+.dm-stage img,.dm-stage svg,.dm-stage .dm-l{position:absolute;left:0;top:0;width:400px;height:400px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dm-w{position:absolute;inset:0;perspective:900px}
+.dm-w.head{perspective-origin:50% 40%;z-index:2}
+.dm-3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .16s ease-out}
+.dm-3d.body{transform:var(--bodyT,none)}
+.dm-3d.head{transform-origin:50% 52%;transform:var(--headT,none);transition-duration:.12s}
+.dm-dark{filter:brightness(.32) saturate(1.4)}
+.dm-eyes{position:absolute;inset:0;transform:translateZ(1px) var(--eyeT,translate(0,0));transition:transform .1s ease-out}
+.dm-eye{position:absolute !important;width:50px !important;height:50px !important;filter:drop-shadow(0 0 8px #2DD4EC);animation:dmBlink 4.6s ease-in-out infinite;transform-origin:50% 50%}
+.dm-eye.l{left:140px !important;top:114px !important}.dm-eye.r{left:206px !important;top:114px !important}
+.dm-sheen{position:absolute;inset:0;mix-blend-mode:screen;background:var(--sheen,none);-webkit-mask-image:url(maskot/bas.webp);mask-image:url(maskot/bas.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.dm-armg{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(-1px)}
+.dm-arm{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:305px 188px}
+.dm-bolt-glow{filter:blur(4px) brightness(1.6);mix-blend-mode:screen;animation:dmFlicker 2.3s linear infinite}
+.dm-bolt-core{mix-blend-mode:screen;animation:dmFlicker 1.7s linear infinite reverse}
+.dm-flow{-webkit-mask-image:url(maskot/ildirim.webp);mask-image:url(maskot/ildirim.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(125,243,255,.9) 46%,#fff 50%,rgba(125,243,255,.9) 54%,rgba(0,0,0,0) 62%) 0 120%/100% 260% no-repeat;animation:dmFlow 1.6s cubic-bezier(.5,0,.5,1) infinite}
+.dm-flow.x{background:linear-gradient(100deg,rgba(0,0,0,0) 40%,rgba(255,255,255,.95) 50%,rgba(0,0,0,0) 60%) 120% 0/260% 100% no-repeat;animation:dmFlowX 2.4s ease-in-out .8s infinite}
+.dm-float{position:absolute;inset:0;animation:dmFloat 4.2s ease-in-out infinite}
+.dm-float.jumpA{animation:dmJumpA .7s ease-out 1,dmFloat 4.2s ease-in-out .7s infinite}
+.dm-float.jumpB{animation:dmJumpB .7s ease-out 1,dmFloat 4.2s ease-in-out .7s infinite}
+.dm.wave-loop .dm-arm{animation:dmWave 6s cubic-bezier(.45,0,.4,1) 1s infinite}
+.dm.wave-once .dm-arm{animation:dmWaveOnce 1.8s cubic-bezier(.45,0,.4,1) 1 both}
+.dm.wave-twice .dm-arm{animation:dmWaveOnce 2s cubic-bezier(.45,0,.4,1) .6s 2 both}
+@keyframes dmFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+@keyframes dmJumpA{0%{transform:none}25%{transform:translateY(8px) scale(1.08,.9)}55%{transform:translateY(-70px) scale(.95,1.06) rotate(-8deg)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+@keyframes dmJumpB{0%{transform:none}25%{transform:translateY(8px) scale(1.08,.9)}55%{transform:translateY(-70px) scale(.95,1.06) rotate(8deg)}80%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+@keyframes dmBlink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes dmFlicker{0%{opacity:.35}4%{opacity:1}7%{opacity:.45}10%{opacity:1}38%{opacity:.75}41%{opacity:.3}43%{opacity:1}68%{opacity:.8}70%{opacity:.4}73%{opacity:1}100%{opacity:.35}}
+@keyframes dmFlow{0%{background-position:0 120%}100%{background-position:0 -120%}}
+@keyframes dmFlowX{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes dmWave{0%,46%,100%{transform:rotate(0)}6%{transform:rotate(-150deg)}11%{transform:rotate(-128deg)}16%{transform:rotate(-172deg)}21%{transform:rotate(-128deg)}26%{transform:rotate(-172deg)}31%{transform:rotate(-128deg)}36%{transform:rotate(-150deg)}}
+@keyframes dmWaveOnce{0%,100%{transform:rotate(0)}15%{transform:rotate(-150deg)}30%{transform:rotate(-128deg)}45%{transform:rotate(-172deg)}60%{transform:rotate(-128deg)}75%{transform:rotate(-150deg)}}
+
+/* bildiriş maskotu (kabinetlər) */
+.dpk{position:fixed;right:0;bottom:120px;z-index:1200;display:flex;align-items:flex-end;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+.dpk-bub{pointer-events:auto;margin:0 -34px 96px 0;width:270px;background:#fff;color:#0A1220;border-radius:20px 20px 4px 20px;padding:16px 18px;box-shadow:0 24px 50px -16px rgba(10,18,32,.45),0 0 0 1px #E3E8F0}
+.dpk-tag{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:#1E7BFF}
+.dpk-tag i{width:8px;height:8px;border-radius:99px;background:#1E7BFF;box-shadow:0 0 0 4px #DCEBFF}
+.dpk-t{font-size:16px;font-weight:800;letter-spacing:-.3px;margin:6px 0 2px}
+.dpk-s{font-size:13px;color:#5A6478;margin-bottom:12px;line-height:1.45}
+.dpk-acts{display:flex;gap:8px}
+.dpk-acts a,.dpk-acts button{border:0;border-radius:999px;padding:10px 16px;font:700 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.dpk-acts a{background:#1E7BFF;color:#fff !important}.dpk-acts button{background:#F1F4F9;color:#0A1220;font-weight:600}
+.dpk-bot{width:170px;height:170px;transform-origin:100% 100%}
+.dpk.show .dpk-bot{animation:dpkIn .9s cubic-bezier(.2,.8,.3,1) both}
+.dpk.show .dpk-bub{animation:dpkBub 1.1s ease-out both}
+.dpk.hide .dpk-bot{animation:dpkOut .5s ease-in both}
+.dpk.hide .dpk-bub{animation:dpkBubOut .25s ease-in both;pointer-events:none}
+@keyframes dpkIn{0%{transform:translateX(130%) rotate(-14deg)}60%{transform:translateX(-6%) rotate(-14deg)}80%{transform:translateX(3%) rotate(-14deg)}100%{transform:rotate(-14deg)}}
+@keyframes dpkOut{from{transform:rotate(-14deg)}to{transform:translateX(130%) rotate(-14deg)}}
+@keyframes dpkBub{0%,35%{opacity:0;transform:translateY(10px) scale(.85)}55%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes dpkBubOut{to{opacity:0;transform:translateY(8px) scale(.9)}}
+@media (max-width:640px){.dpk{bottom:76px}.dpk-bub{width:220px;margin-bottom:80px}.dpk-bot{width:130px;height:130px}}
+
+@media (prefers-reduced-motion:reduce){
+  .dm-float,.dm-float.jumpA,.dm-float.jumpB,.dm-eye,.dm-bolt-glow,.dm-bolt-core,.dm-flow,.dm.wave-loop .dm-arm,.dm.wave-once .dm-arm,.dm.wave-twice .dm-arm,
+  .dpk.show .dpk-bot,.dpk.show .dpk-bub,.dpk.hide .dpk-bot,.dpk.hide .dpk-bub{animation:none}
+  .dpk.show .dpk-bot{transform:rotate(-14deg)}.dpk.hide{display:none}
+  .dm-3d{transition:none}
+}

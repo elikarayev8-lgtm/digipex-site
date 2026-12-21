@@ -7,83 +7,15 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="kabinet.css">
+<link rel="stylesheet" href="maskot.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="supa-config.js"></script>
 <script src="supa.js"></script>
-</head>
-<body>
-<header class="top">
-  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
-  <nav><a href="./">Ana səhifə</a><a href="cbct.html">CBCT Baxış</a><a id="navAccount" href="giris.html">Giriş</a></nav>
-</header>
-<main>
+<script src="maskot.js"></script>
 <style>
-.ktabs{display:flex;gap:6px;margin:4px 0 22px;flex-wrap:wrap}
-.ktabs button{font:600 14px Inter;padding:10px 16px;border-radius:11px;border:1px solid #2A3650;background:#0F1625;color:#C7D2E3;cursor:pointer}
-.ktabs button.on{background:#2DD4EC;color:#0A1018;border-color:#2DD4EC}
-.ktabs .n{display:inline-block;min-width:20px;padding:1px 6px;border-radius:9px;background:rgba(0,0,0,.25);font-size:12px;margin-left:4px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 22px}
-.stat{background:#0F1625;border:1px solid #232E45;border-radius:12px;padding:14px}
-.stat b{display:block;font-size:22px;font-family:'Space Grotesk'}
-.stat span{font-size:12px;color:#93A1B8}
-.drop{border:2px dashed #2A3650;border-radius:14px;padding:26px;text-align:center;color:#93A1B8;transition:border-color .15s,background .15s}
-.drop.over{border-color:#2DD4EC;background:rgba(45,212,236,.06)}
-.drop b{color:#E8EDF5}
-.drop .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.drop label.btn{cursor:pointer}
-.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.picked{margin-top:10px;font-size:13px;color:#C7D2E3}
-.docpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.docchip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(45,212,236,.1);border:1px solid #1d4a5c;font-size:13.5px}
-.docchip button{background:none;border:0;color:#93A1B8;cursor:pointer;font-size:15px}
-.results{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:280px;overflow:auto}
-.res{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #232E45;border-radius:10px;background:#0F1625;font-size:13.5px}
-.res .muted{color:#93A1B8;font-size:12.5px}
-.prog{height:8px;background:#0F1625;border-radius:99px;overflow:hidden;border:1px solid #232E45}
-.prog div{height:100%;width:0;background:#2DD4EC;transition:width .15s}
-.progtxt{font-size:13px;color:#93A1B8;margin-top:6px}
-.st{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.st.uploading{background:rgba(245,185,74,.14);color:#f5b94a}.st.sent{background:rgba(45,212,236,.12);color:#2DD4EC}.st.viewed{background:rgba(63,224,160,.14);color:#3fe0a0}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
-.search{display:flex;gap:8px;margin-bottom:12px}
-.empty{padding:30px;text-align:center;color:#5C6B83}
-
-/* ---- Pasiyent arxivi ---- */
-.ax-wrap{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.ax-side{flex:1 1 280px;max-width:340px;min-width:0;background:#0F1625;border:1px solid #232E45;border-radius:14px;padding:12px}
-.ax-side input{width:100%;box-sizing:border-box}
-.ax-meta{display:flex;justify-content:space-between;gap:8px;color:#93A1B8;font-size:12px;margin:10px 2px 8px}
-.ax-list{display:flex;flex-direction:column;gap:3px;max-height:620px;overflow-y:auto}
-.ax-row{display:flex;gap:10px;align-items:center;width:100%;padding:8px 9px;border-radius:10px;border:1px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
-.ax-row:hover{background:#141F31}.ax-row.on{border-color:#2DD4EC;background:#13283A}
-.ax-av{width:36px;height:36px;flex:none;border-radius:50%;background:#1C2A40;color:#9FE9F5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.ax-av.big{width:50px;height:50px;font-size:17px}
-.ax-rt{flex:1;min-width:0;display:flex;flex-direction:column}
-.ax-rt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.ax-rt small{color:#93A1B8;font-size:12px}
-.ax-detail{flex:999 1 520px;min-width:0;background:#0F1625;border:1px solid #232E45;border-radius:14px;padding:20px}
-.ax-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.ax-head h2{margin:0;font-family:'Space Grotesk';font-size:21px}
-.ax-head .muted{color:#93A1B8;font-size:13px;margin-top:3px}
-.ax-head > div{flex:1 1 180px}
-.ax-badge{background:#0F2A33;color:#7EE8F7;border:1px solid #1E4B57;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.ax-back{display:none}
-.ax-tabs{display:flex;gap:4px;margin:18px 0 16px;border-bottom:1px solid #232E45;overflow-x:auto}
-.ax-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#93A1B8;padding:10px 14px;font:600 14px Inter;cursor:pointer;margin-bottom:-1px;white-space:nowrap}
-.ax-tabs button.on{color:#E8EDF5;border-bottom-color:#2DD4EC}.ax-tabs span{color:#93A1B8;font-weight:500}
-.ax-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.ax-grid.sm{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.ax-tile{display:block;padding:0;background:#0B111C;border:1px solid #232E45;border-radius:12px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;text-align:left}
-.ax-tile:hover{border-color:#2DD4EC}
-.ax-img{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#000}
-.ax-img img{width:100%;height:100%;object-fit:cover}.ax-noimg{font-size:28px;opacity:.6}
-.ax-img em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:10.5px;background:rgba(0,0,0,.7);color:#f5b94a;padding:2px 6px;border-radius:6px}
-.ax-cap{display:block;padding:8px 10px;font-size:12px;color:#C7D2E3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ax-case{margin-bottom:20px}.ax-ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}.ax-ch .muted{color:#93A1B8;font-size:12px}
-.ax-connect{display:flex;gap:28px;flex-wrap:wrap;align-items:stretch}
-.ax-cbox{flex:1 1 380px;background:#0F1625;border:1px solid #232E45;border-radius:16px;padding:28px}
-.ax-cbox h3{margin:0 0 8px;font-family:'Space Grotesk';font-size:22px}.ax-cbox p{color:#93A1B8;line-height:1.6;margin:0 0 20px}
-.ax-info{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
-.ax-info div{background:#0F1625;border:1px solid #232E45;border-radius:12px;padding:16px;color:#93A1B8;font-size:13.5px;line-height:1.55}.ax-info b{color:#E8EDF5;display:block;margin-bottom:4px}
 /* baxış */
 .axv{position:fixed;inset:0;z-index:900;background:#05080D;display:flex;flex-direction:column;color:#E8EDF5}
 .axv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #1C2638;flex-wrap:wrap}
@@ -106,47 +38,34 @@
 .axv-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
 .axv-thumbs button{aspect-ratio:4/3;background:#000;border:2px solid #232E45;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;color:#93A1B8}
 .axv-thumbs button.on{border-color:#2DD4EC}.axv-thumbs img{width:100%;height:100%;object-fit:cover}
-@media (max-width:800px){
-  .ax-side{max-width:none}.ax-wrap.has-sel .ax-side{display:none}.ax-wrap:not(.has-sel) .ax-detail{display:none}
-  .ax-back{display:inline-flex}.ax-list{max-height:none}
-  .axv-side{display:none}.axv-nav{display:none}.axv-tools button{padding:0 10px}
-}
+
+@media (max-width:800px){.axv-side{display:none}.axv-nav{display:none}.axv-tools button{padding:0 10px}}
 </style>
-<style>
-.flt{display:flex;gap:6px}.flt button{font:600 13px Inter;padding:8px 12px;border-radius:9px;border:1px solid #2A3650;background:#0F1625;color:#C7D2E3;cursor:pointer}
-.flt button.on{border-color:#2DD4EC;color:#2DD4EC}
-.pt{border:1px solid #232E45;border-radius:12px;background:#0F1625;margin-bottom:10px}
-.pt summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;list-style:none}
-.pt summary::-webkit-details-marker{display:none}
-.pt .muted,.res .muted,td .muted{color:#93A1B8;font-size:12.5px}
-.pt .items{padding:0 15px 12px;display:flex;flex-direction:column;gap:6px}
-.pt .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #1B2438;font-size:13.5px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.pc{background:#0F1625;border:1px solid #232E45;border-radius:14px;padding:18px}
-.pc h3{margin:0 0 6px;font-size:16px}.pc p{margin:0 0 14px;color:#93A1B8;font-size:13.5px;line-height:1.5}
-</style>
-<div class="card wide">
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-    <div><h1 id="dName">Həkim kabineti</h1><p class="sub" id="dSub" style="margin:0">Yüklənir…</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm hidden" id="notifBtn" type="button"></button><a class="btn sm hidden" id="adminLink" href="admin.html">⚙ Admin</a><a class="btn sm" href="hesab.html">Profil</a><button class="btn sm" id="logout">Çıxış</button></div>
+</head>
+<body class="kab">
+<div class="kshell side-right">
+<main class="kmain">
+  <div class="ktop">
+    <div><div class="hi">Xoş gəlmisiniz,</div><h1 id="dName">Həkim kabineti</h1><p class="sub" id="dSub" style="margin:2px 0 0">Yüklənir…</p></div>
+    <div class="acts"><button class="btn sm hidden" id="notifBtn" type="button"></button><a class="btn sm hidden" id="adminLink" href="admin.html">⚙ Admin</a><button class="btn sm dark" id="logout">Çıxış</button></div>
   </div>
-  <div class="msg" id="gate" style="margin-top:16px"></div>
+  <div class="msg" id="gate" style="margin-bottom:18px"></div>
+  <div class="kpanel" id="prof"></div>
   <div id="app" class="hidden">
-    <div class="stats" id="stats" style="margin-top:20px"></div>
-    <div class="ktabs">
-      <button data-t="gelenler" class="on">📥 Gələnlər <span class="n" id="nNew">0</span></button>
-      <button data-t="arxiv">🗂 Pasiyent arxivi</button>
-      <button data-t="pasiyentler">Pasiyentlər</button>
-      <button data-t="merkezler">Mərkəzlər</button>
-      <button data-t="aletler">Alətlər</button>
-    </div>
+    <div class="stats" id="stats"></div>
+
     <section data-p="gelenler">
-      <div class="search"><input id="q" placeholder="Pasiyent və ya mərkəz üzrə axtar…">
-        <div class="flt"><button data-f="all" class="on">Hamısı</button><button data-f="new">Yeni</button></div></div>
-      <div class="msg" id="lMsg"></div>
-      <p class="sub" style="margin:0 0 10px;font-size:12.5px">ℹ️ Görüntülər göndərildikdən sonra <b>3 gün</b> serverdə saxlanılır, sonra avtomatik silinir. Saxlamaq istədiyinizi <b>⬇ Yüklə</b> ilə kompüterinizə endirin.</p>
-      <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="kpanel flush">
+        <div style="padding:22px 24px 6px">
+          <div class="kpanel-h"><h2>Gələn görüntülər</h2><span class="kwarn">Fayllar 3 gün sonra avtomatik silinir — lazım olanı ⬇ Yükləyin</span></div>
+          <div class="search"><input id="q" placeholder="Pasiyent və ya mərkəz üzrə axtar…">
+            <div class="flt"><button data-f="all" class="on">Hamısı</button><button data-f="new">Yeni</button></div></div>
+          <div class="msg" id="lMsg"></div>
+        </div>
+        <table><thead><tr><th>Tarix</th><th>Pasiyent</th><th>Müayinə</th><th>Mərkəz</th><th>Qeyd</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
     </section>
+
     <section data-p="arxiv" class="hidden">
       <div id="axConnect" class="hidden">
         <div class="ax-connect">
@@ -156,7 +75,7 @@
             <form id="axForm" action="javascript:void(0)" novalidate style="max-width:420px">
               <label class="f">Proqramdakı e-mail<input id="axEmail" type="email" autocomplete="username"></label>
               <label class="f">Proqramdakı şifrə<input id="axPass" type="password" autocomplete="current-password"></label>
-              <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#C7D2E3;margin:4px 0 14px"><input id="axRemember" type="checkbox" checked style="width:16px;height:16px;accent-color:#2DD4EC">Bu kompüterdə yadda saxla</label>
+              <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#3A4458;margin:4px 0 14px"><input id="axRemember" type="checkbox" checked style="width:16px;height:16px;accent-color:#1E7BFF">Bu kompüterdə yadda saxla</label>
               <div class="msg" id="axMsg"></div>
               <button class="btn primary" id="axGo" type="submit" style="width:100%">Qoş və arxivi aç</button>
               <p style="text-align:center;margin:12px 0 0;font-size:13px"><a href="proqram-sifre.html">Proqram şifrəsini unutmusunuz?</a></p>
@@ -181,23 +100,47 @@
         </div>
       </div>
     </section>
+
     <section data-p="pasiyentler" class="hidden">
-      <div class="search"><input id="pQ" placeholder="Pasiyent adı…"></div>
-      <div id="pList"></div>
+      <div class="kpanel"><div class="kpanel-h"><h2>Pasiyentlər</h2></div>
+        <div class="search"><input id="pQ" placeholder="Pasiyent adı…"></div>
+        <div id="pList"></div></div>
     </section>
+
     <section data-p="merkezler" class="hidden">
-      <p class="sub" style="margin-bottom:12px">Sizə görüntü göndərmiş rentgen mərkəzləri.</p>
-      <div class="results" id="cList" style="max-height:none"></div>
+      <div class="kpanel"><div class="kpanel-h"><h2>Mərkəzlər</h2></div>
+        <p class="sub" style="margin:0 0 12px">Sizə görüntü göndərmiş rentgen mərkəzləri.</p>
+        <div class="results" id="cList" style="max-height:none"></div></div>
     </section>
+
     <section data-p="aletler" class="hidden">
       <div class="cards">
-        <div class="pc"><h3>🩻 CBCT Baxış</h3><p>Kompüterinizdəki CBCT / DICOM faylını brauzerdə açın: MPR, panoram, implant planlaması, 2D rentgen simulyatoru.</p><a class="btn sm primary" href="cbct.html">Aç</a></div>
-        <div class="pc"><h3>💻 Digipex proqramı</h3><p>Müalicə planlaması proqramı. Mərkəzdən CBCT gələndə proqram bildiriş göstərir və onu pasiyentin kartına link kimi əlavə edir.</p><a class="btn sm" href="./#pricing">Ətraflı</a></div>
-        <div class="pc"><h3>📱 Telefonda</h3><p>CBCT baxışını telefonda açıb “Ana ekrana əlavə et” seçin — tətbiq kimi işləyəcək.</p><a class="btn sm" href="cbct.html">Telefon üçün</a></div>
+        <div class="pc blue"><div class="eb">CBCT VIEWER</div><h3>Öz faylınızı açın</h3><p>Kompüterinizdəki CBCT / DICOM faylını brauzerdə açın: MPR, panoram, implant planlaması, 2D rentgen simulyatoru.</p><a class="btn sm" href="cbct.html">Aç</a></div>
+        <div class="pc"><div class="eb">DIGIPEX PROQRAMI</div><h3>Müalicə planlaması</h3><p>Mərkəzdən CBCT gələndə proqram bildiriş göstərir və onu pasiyentin kartına link kimi əlavə edir.</p><a class="btn sm" href="./#xususiyyetler">Ətraflı</a></div>
+        <div class="pc"><div class="eb">TELEFONDA</div><h3>Tətbiq kimi</h3><p>CBCT baxışını telefonda açıb “Ana ekrana əlavə et” seçin — tətbiq kimi işləyəcək.</p><a class="btn sm" href="cbct.html">Telefon üçün</a></div>
       </div>
     </section>
   </div>
+  <div class="kfoot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></div>
+</main>
+<aside class="kside">
+  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex</a>
+  <div class="krole">HƏKİM KABİNETİ</div>
+  <nav class="ktabs" aria-label="Kabinet bölmələri">
+    <button data-t="gelenler" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>Gələnlər <span class="n" id="nNew">0</span></button>
+    <button data-t="arxiv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3zM3 7V5h6l2 2"/></svg>Pasiyent arxivi</button>
+    <button data-t="pasiyentler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Pasiyentlər</button>
+    <button data-t="merkezler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5"/></svg>Mərkəzlər</button>
+    <button data-t="aletler"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Alətlər</button>
+  </nav>
+  <div class="ksep"></div>
+  <a class="klink" href="cbct.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>CBCT Viewer</a>
+  <a class="klink" href="hesab.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profili redaktə et</a>
+  <a class="klink" href="./"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana səhifə</a>
+  <div class="kstat"><small>Saxlama qaydası</small><b>Görüntülər 3 gün qalır</b></div>
+</aside>
 </div>
+
 <script>
 let me = null, list = [], filter = 'all';
 const MOD = m => (m || '').replace(' (OPG)', '');
@@ -307,6 +250,38 @@ document.addEventListener('click', e => {
   const s = list.find(x => x.id === b.dataset.dl); if (s) downloadStudy(s, b);
 });
 
+
+// ---- maskot bildirişi
+function peekFor(fresh) {
+  if (!window.digiPeek) return;
+  const one = fresh.length === 1 ? fresh[0] : null;
+  digiPeek(one ? {
+    tag: 'YENİ ' + (MOD(one.modality) || 'GÖRÜNTÜ').toUpperCase(), title: `Salam! Sizə yeni ${MOD(one.modality) || 'görüntü'} gəldi.`,
+    text: `${one.center_label || 'Rentgen mərkəzi'} · Pasiyent: ${one.patient_name}`, href: 'cbct.html?study=' + one.id, linkText: 'İndi aç'
+  } : {
+    tag: 'YENİ GÖRÜNTÜLƏR', title: `Salam! Sizə ${fresh.length} yeni görüntü gəldi.`,
+    text: fresh.slice(0, 3).map(s => s.patient_name).join(', ') + (fresh.length > 3 ? '…' : ''), href: 'hekim.html#gelenler', linkText: 'Gələnlərə bax'
+  });
+  try {
+    const done = JSON.parse(localStorage.getItem('dpx_peeked') || '[]');
+    localStorage.setItem('dpx_peeked', JSON.stringify(done.concat(fresh.map(s => s.id)).slice(-300)));
+  } catch (e) { }
+}
+// ---- profil kartı
+async function fillProfile(r) {
+  const p = r.profile || {}, nm = p.full_name || r.user.email;
+  const ini = (nm || '?').replace(/^dr\.?\s*/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const pill = p.status === 'approved' ? '<span class="pill ok">Diplom təsdiqlənib ✓</span>' : p.status === 'rejected' ? '<span class="pill no">Təsdiqlənmədi</span>' : '<span class="pill wait">Yoxlanılır</span>';
+  const f = (k, v) => `<div><small>${k}</small>${v ? esc(v) : '<span class="muted">—</span>'}</div>`;
+  $('#prof').innerHTML = `<div class="kprof">
+    <div class="who"><div class="av">${esc(ini)}</div><div style="min-width:0"><div class="eb">HƏKİM PROFİLİ</div><div class="nm">${esc(nm)}</div><div class="rl">${esc(p.specialty || 'Stomatoloq')}</div>${pill}</div></div>
+    <div class="grid">${f('Klinika', p.org_name)}${f('Şəhər', p.city)}${f('Telefon', p.phone)}${f('E-poçt', r.user.email)}${f('Ünvan', p.address)}${f('Qeydiyyat', p.created_at ? fmtD(p.created_at) : '')}</div>
+    <div class="pacts"><a class="btn sm dark" href="hesab.html">Redaktə et</a><button class="btn sm hidden" type="button" id="docView">Diploma bax</button></div></div>`;
+  try {
+    const doc = await latestDoc(r.user.id);
+    if (doc) { $('#docView').classList.remove('hidden'); $('#docView').onclick = () => openDoc(doc.path); }
+  } catch (e) { }
+}
 let seen = null;   // artıq gördüyümüz göndərişlər (yenilərini bildirmək üçün)
 async function load() {
   const { data, error } = await sb.from('studies').select('*').order('created_at', { ascending: false }).limit(1000);
@@ -316,6 +291,12 @@ async function load() {
     const fresh = list.filter(s => s.status === 'sent' && !seen.has(s.id));
     if (fresh.length === 1) notifyUser('Yeni görüntü gəldi', `${fresh[0].center_label || 'Rentgen mərkəzi'}: ${fresh[0].patient_name} — ${MOD(fresh[0].modality)}`, 'cbct.html?study=' + fresh[0].id);
     else if (fresh.length > 1) notifyUser(`${fresh.length} yeni görüntü gəldi`, fresh.map(s => s.patient_name).join(', '), 'hekim.html#gelenler');
+    if (fresh.length) peekFor(fresh);
+  } else {
+    // səhifə açılanda: hələ salamlaşmadığımız yeni görüntülər varsa maskot xəbər versin
+    let done = []; try { done = JSON.parse(localStorage.getItem('dpx_peeked') || '[]'); } catch (e) { }
+    const fresh = list.filter(s => s.status === 'sent' && !done.includes(s.id));
+    if (fresh.length) setTimeout(() => peekFor(fresh), 900);
   }
   seen = new Set(list.map(s => s.id));
   renderAll();
@@ -328,6 +309,7 @@ async function load() {
   if (!me) { showMsg($('#gate'), 'err', 'Profil oxunmadı: ' + esc((r.error && r.error.message) || '')); return; }
   if (me.role !== 'doctor') { location.href = 'merkez.html'; return; }
   $('#dName').textContent = me.full_name || 'Həkim kabineti';
+  fillProfile(r);
   $('#dSub').textContent = [me.specialty, me.org_name, me.city].filter(Boolean).join(' · ') || r.user.email;
   if (me.is_admin) $('#adminLink').classList.remove('hidden');
   if (me.status !== 'approved') {
@@ -370,7 +352,5 @@ async function load() {
   </div>
 </div>
 <script src="arxiv.js"></script>
-</main>
-<footer class="bot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></footer>
 </body>
 </html>
