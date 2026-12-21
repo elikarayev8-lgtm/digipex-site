@@ -80,7 +80,166 @@
   .modesw button.on{background:#2DD4EC;color:#0A1018}
   body.mode-free .sec[data-sec="pano"],body.mode-free .sec[data-sec="implant"],
   body.mode-free #sheetTabs [data-sec="pano"],body.mode-free #sheetTabs [data-sec="implant"],
-  body.mode-free #tabPano,body.mode-free #mtabs [data-mv="pano"]{display:none!important}
+  body.mode-free #mtabs [data-mv="pano"],
+  body.mode-3d .sec[data-sec="pano"],body.mode-3d .sec[data-sec="implant"],body.mode-3d .sec[data-sec="xray"],
+  body.mode-3d #sheetTabs [data-sec="pano"],body.mode-3d #sheetTabs [data-sec="implant"],body.mode-3d #sheetTabs [data-sec="xray"],
+  body.mode-3d #mtabs [data-mv="pano"],body.mode-3d #mtabs [data-mv="axial"],body.mode-3d #mtabs [data-mv="coronal"],body.mode-3d #mtabs [data-mv="sagittal"],
+  body.mode-pano .sec[data-sec="implant"],body.mode-pano #sheetTabs [data-sec="implant"]{display:none!important}
+  .nvblk{display:flex;flex-direction:column;gap:7px;padding:9px;border:1px solid #3a3420;border-radius:10px;background:rgba(255,210,63,.05)}
+  .nvblk .cslab{color:#FFD23F}
+  .nvmsg{font-size:11.5px;color:#C9B56A;line-height:1.4}
+  .nvmsg:empty{display:none}
+  .csblk{display:flex;flex-direction:column;gap:7px}
+  .imitem{flex-wrap:wrap}
+  .imitem em{flex-basis:100%;font-style:normal;font-weight:700;font-size:11.5px;padding-left:18px}
+  body.nv-drawing #v-pano canvas,body.nv-drawing #v-sagittal canvas{cursor:crosshair}
+  /* ---- Romexis üslubu: məlumat zolağı, rəngli çərçivələr, rejim düzülüşü ---- */
+  .ibar{display:flex;gap:22px;align-items:center;padding:5px 14px;font-size:12px;color:#93A1B8;background:#0A0F18;border-bottom:1px solid #1C2638;white-space:nowrap;overflow:hidden;min-height:26px}
+  .ibar b{color:#E8EDF5;font-weight:600}
+  .ibar:empty{display:none}
+  .modesw button{padding:7px 16px;font-size:13.5px}
+  .modesw button.on{background:#1E7BFF;color:#fff}
+  #v-axial{border:1.5px dashed #4D7CFF}
+  #v-coronal{border:1.5px dashed #3FE07A}
+  #v-sagittal{border:1.5px dashed #FF4D5E}
+  #v-pano{border:1.5px dashed #2DD4EC}
+  .view.active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  body.mode-imp #v-sagittal .vlabel{font-size:0}
+  body.mode-imp #v-sagittal .vlabel::after{content:'KƏSİK (QÖVSƏ PERPENDİKULYAR)';font-size:12px;color:#FFB020}
+  body.mode-imp #v-sagittal{border-color:#FFB020}
+  body.mode-imp #v-pano .vlabel{font-size:0}
+  body.mode-imp #v-pano .vlabel::after{content:'PANORAMİK · İMPLANT PLANI';font-size:12px;color:#2DD4EC}
+  @media (min-width:1001px), (pointer:fine) and (min-width:801px){
+    .grid{grid-template-areas:"co sa" "ax q4"}
+    #v-axial{grid-area:ax} #v-coronal{grid-area:co} #v-sagittal{grid-area:sa} #quad4{grid-area:q4} #v-pano{grid-area:pn}
+    body.mode-free #v-pano{display:none}
+    body.mode-pano .grid{grid-template-areas:"pn pn" "ax q4";grid-template-rows:1.1fr 1fr}
+    body.mode-pano #v-coronal,body.mode-pano #v-sagittal{display:none}
+    body.mode-imp .grid{grid-template-rows:1fr 1.05fr;column-gap:3px}
+    body.mode-imp #v-axial,body.mode-imp #v-coronal{display:none}
+    body.mode-3d .grid{grid-template-areas:"q4";grid-template-columns:1fr;grid-template-rows:1fr}
+    body.mode-3d #v-axial,body.mode-3d #v-coronal,body.mode-3d #v-sagittal,body.mode-3d #v-pano{display:none}
+    #quad4 > .tabs{display:none}
+    #quad4 #v-3d{display:block!important}
+    #quad4 #panel{display:none!important}
+    .grid.single{grid-template-areas:none!important;grid-template-columns:1fr!important;grid-template-rows:1fr!important}
+    .grid.single > .max{grid-area:auto!important;display:block}
+    .grid.single > .quad4.max{display:flex}
+  }
+  /* ---- v2: təsdiqlənmiş dizayn ---- */
+  [hidden]{display:none!important}
+  body{background:#04070D}
+  .bar{background:#070B12;border-bottom:1px solid #1A2331;gap:10px;padding:8px 14px}
+  .brand{font-size:18px;gap:9px}
+  .brand small{font-size:12px;font-weight:700;letter-spacing:1px;color:#2DD4EC;background:rgba(45,212,236,.1);padding:4px 9px;border-radius:7px}
+  .modesw{background:#0E1522;border:0;border-radius:12px;padding:4px;margin-left:14px}
+  .modesw button{padding:8px 16px;font-size:14px;color:#C9D2E0;border-radius:9px}
+  .modesw button.on{background:#1E7BFF;color:#fff}
+  .barpat{font-size:13px;color:#93A1B8}.barpat b{color:#E8EDF5}
+  .bar label.btn{background:#0E1522;border-color:#263248}
+  .ibar{background:#05080D;border-bottom-color:#141C28;font-size:12.5px;gap:18px}
+  .ibar .ictr{margin-left:auto}
+  .grid{gap:6px;padding:6px;background:#04070D}
+  .view{border-radius:6px}
+  .view .vlabel{letter-spacing:1px;top:7px}
+  .view > .vinfo{left:50%;right:auto;transform:translateX(-50%);top:8px;color:#93A1B8;font-size:11.5px}
+  .vtools{position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:3}
+  .vtools button,.view .vtools .maxbtn{position:static;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:rgba(255,255,255,.06);color:#93A1B8;justify-content:center;opacity:1;font-size:13px}
+  .vtools button:hover{background:rgba(255,255,255,.14);color:#fff}
+  .ori{position:absolute;color:#E8EDF5;font-weight:700;font-size:14px;pointer-events:none;text-shadow:0 1px 3px #000;z-index:2}
+  .ori.l{left:22px;top:50%;transform:translateY(-50%)}.ori.r{right:44px;top:50%;transform:translateY(-50%)}
+  .ori.t{top:26px;left:50%;transform:translateX(-50%)}.ori.b{bottom:12px;left:50%;transform:translateX(-50%)}
+  .sbar{right:40px;width:8px;top:150px;bottom:40px;background:rgba(147,161,184,.08)}
+  .sbar .thumb{height:22px;border-radius:4px}
+  .slbtns{display:none}
+  .v3-ctl{gap:6px}
+  .v3-ctl button{padding:5px 10px;font-size:12px;border:0;border-radius:7px;background:#1A2233}
+  .v3-ctl button.on{background:#1E7BFF;color:#fff}
+  .v3sep{width:4px}
+  .csx{display:none;position:relative;background:#000;border:1.5px dashed #FFB02066;border-radius:6px;overflow:hidden;min-height:0;cursor:pointer}
+  .csx canvas{position:absolute;inset:0;width:100%;height:100%}
+  .csx:hover{border-color:#FFB020}
+  body.mode-imp #v-sagittal{border:1.5px solid #FFB020}
+  body.mode-imp #v-sagittal .vlabel::after{content:''}
+  body.mode-imp #v-sagittal > .vinfo,body.mode-imp #v-sagittal .vtools,body.mode-imp #v-sagittal .sbar,body.mode-imp #v-sagittal .ori{display:none}
+  /* side panel */
+  aside#tools{width:300px;padding:0;gap:0;background:#070B12;border-left:1px solid #1A2331}
+  #tools .psec{display:flex;flex-direction:column;gap:9px;padding:14px;border-bottom:1px solid #1A2331}
+  #tools .tools h4{margin:0 0 2px!important;font-size:11.5px;letter-spacing:1.6px;color:#6B7A92;font-weight:700}
+  #tools .igrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  #tools .igrid button{flex-direction:column;gap:5px;height:56px;padding:6px 2px;font-size:11.5px;justify-content:center;background:#0E1522;border:1px solid #1D2738;border-radius:10px;color:#C9D2E0}
+  #tools .igrid button span{font-size:11px;font-weight:600;white-space:nowrap}
+  #tools .igrid button.on,#tools .igrid button.primary.on{background:#1E7BFF;border-color:#1E7BFF;color:#fff}
+  #tools .igrid button.primary{background:#1E7BFF22;border-color:#1E7BFF;color:#fff}
+  #tools .igrid button.nerve{color:#FFD23F}
+  #tools .igrid button.draw{background:#FFD23F;border-color:#FFD23F;color:#1a1200}
+  #tools .igrid button.danger{color:#FF8A8A}
+  #tools .igrid button:hover{border-color:#2DD4EC}
+  #tools .tgrid button span{font-size:11px}
+  #tools .prow{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#93A1B8}
+  #tools .prow select{padding:6px 10px;background:#0E1522;border-color:#263248;min-width:96px}
+  #tools .sl{display:grid;grid-template-columns:92px 1fr 46px;gap:8px;align-items:center;font-size:13px;color:#93A1B8}
+  #tools .sl input{width:100%;accent-color:#1E7BFF}
+  #tools .sl b{text-align:right;color:#E8EDF5;font-weight:700;font-size:13px}
+  #tools .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+  #tools .seg button{justify-content:center;padding:7px 4px;font-size:12.5px;background:#0E1522;border:0;border-radius:8px;color:#C9D2E0}
+  #tools .seg button.on{background:#1E7BFF;color:#fff}
+  #tools .zrow{display:none}
+  .bar .shbtn{background:#1E7BFF;border-color:#1E7BFF;color:#fff}
+  .bar .shbtn:hover{background:#3B8DFF}
+  .shm{position:fixed;inset:0;z-index:50;background:rgba(2,4,8,.7);display:flex;align-items:center;justify-content:center;padding:20px}
+  .shm.hidden{display:none}
+  .shbox{width:540px;max-width:100%;max-height:calc(100vh - 40px);overflow:auto;background:#0E1522;border:1px solid #263248;border-radius:18px;box-shadow:0 40px 80px -20px #000}
+  .shhead{display:flex;justify-content:space-between;gap:12px;padding:20px 22px 8px}
+  .sheb{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#2DD4EC}
+  .shhead h2{margin:4px 0 2px;font-size:20px}
+  .shsub{font-size:13px;color:#93A1B8}
+  .shx{border:0;background:transparent;font-size:24px;color:#93A1B8;padding:0 6px;height:32px}
+  .shbody{padding:10px 22px 16px;display:flex;flex-direction:column;gap:12px}
+  .shf{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#C9D2E0}
+  .shf small{color:#6B7A92;font-weight:500}
+  .shf input,.shf textarea{font:500 14px Inter,sans-serif;color:#E8EDF5;background:#070B12;border:1px solid #263248;border-radius:10px;padding:10px 12px;resize:vertical}
+  .shf input:focus,.shf textarea:focus{outline:0;border-color:#1E7BFF}
+  .shres{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .shres .muted{font-size:13px;color:#6B7A92;padding:4px 2px}
+  .shdoc{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border-radius:12px;border:1px solid #263248;background:#070B12;text-align:left;white-space:normal}
+  .shdoc.on{border-color:#1E7BFF;background:#0E1A2E;color:#E8EDF5}
+  .shdoc .av{width:34px;height:34px;border-radius:50%;background:#1E7BFF33;color:#9CC7FF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+  .shdoc .t{flex:1;min-width:0;display:flex;flex-direction:column}
+  .shdoc .t small{font-size:12px;color:#93A1B8;font-weight:500}
+  .shdoc .pk{font-size:12px;color:#93A1B8}.shdoc.on .pk{color:#5BA3FF}
+  .shok{display:flex;gap:10px;align-items:flex-start;background:#070B12;border:1px solid #263248;border-radius:12px;padding:11px 13px;font-size:13px;color:#C9D2E0;cursor:pointer}
+  .shok input{width:17px;height:17px;margin:1px 0 0;accent-color:#1E7BFF;flex:none}
+  .shinfo{font-size:13px;color:#C9D2E0;background:#0F2238;border-radius:10px;padding:10px 12px;line-height:1.5}
+  .shinfo a{color:#5BA3FF}
+  .shmsg{font-size:13px;color:#FF8A8A}.shmsg:empty{display:none}
+  .shtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:#0E1A2E;border:1px solid #1E7BFF;color:#E8EDF5;padding:11px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 20px 40px -10px #000}
+  .shfoot{padding:14px 22px;border-top:1px solid #1A2331;display:flex;justify-content:flex-end;gap:10px}
+  .shfoot .primary{background:#1E7BFF;border-color:#1E7BFF;color:#fff}
+  .shfoot .primary:disabled{opacity:.45;cursor:not-allowed}
+  #csScroll{display:none;grid-area:sc;align-items:center;gap:6px;padding:0 4px;background:#0A0F18;border:1px solid #1A2331;border-radius:6px;min-height:0}
+  #csScroll input{flex:1;accent-color:#FFB020;height:14px}
+  #csScroll button{padding:0 8px;height:16px;font-size:10px;border:0;background:#1A2233;border-radius:4px}
+  #csScroll input:disabled{opacity:.35}
+  body.mode-imp #v-sagittal.max .vtools{display:flex}
+  body.mode-imp #v-sagittal.max .ori{display:block}
+  body.mode-imp #v-sagittal.max > .vinfo{display:block}
+  body.mode-imp #v-sagittal.max .vlabel::after{content:'İMPLANT MƏRKƏZLİ KƏSİK';font-size:12px;color:#FFB020}
+  #tools .imitem .imeye{padding:2px 5px;border:0;background:transparent;color:#93A1B8;margin-left:auto;min-height:0}
+  #tools .imitem .imeye:hover{color:#fff}
+  #tools .imitem .imeye + span{margin-left:6px}
+  #tools .imitem.hid b,#tools .imitem.hid span{opacity:.45}
+  body.mode-imp #tools .sec[data-sec="implant"] .psec{order:-2}
+  body.mode-pano #tools .sec[data-sec="pano"] .psec{order:-2}
+  #tools .tools .wide{border-radius:10px}
+  body.mode-3d #tools .psec.p3d{order:-1}
+  #tools .irow select{background:#0E1522;border-color:#263248}
+  #tools #imList{display:flex;flex-direction:column;gap:6px}
+  #tools .imitem{background:#0E1522;border-color:#1D2738;border-radius:10px;padding:9px 11px}
+  #tools .imitem.sel{border-color:#1E7BFF;background:#0E1A2E}
+  #tools .nvmsg{background:rgba(255,210,63,.06);border:1px solid #3a3420;border-radius:8px;padding:7px 9px}
+  #tools .csrow span{flex:1;text-align:center;align-self:center;font-size:12.5px;color:#93A1B8}
+  @media (max-width:800px), (pointer:coarse) and (max-width:1000px){ .ibar{display:none} .barpat{display:none} #tools .psec{display:contents} #tools .igrid{grid-template-columns:repeat(3,1fr)} aside#tools{width:auto;padding:0 14px 16px;gap:9px} .vtools,.ori{display:none} .sbar{right:5px;width:14px;top:58px} .slbtns{display:flex} .bar{flex-wrap:wrap!important;row-gap:6px} .modesw{order:9;flex-basis:100%;display:flex;margin:0!important} .modesw button{flex:1;justify-content:center;padding:7px 4px;font-size:13px} }
   /* ---- 3D model ---- */
   #v-3d canvas{cursor:grab}
   #v-3d canvas:active{cursor:grabbing}
@@ -265,37 +424,35 @@
 <body>
 
 <div class="bar">
-  <a class="brand" href="./"><img src="digipex-logo.jpg" alt="">Digipex <small>CBCT BAXIŞ</small></a>
-  <label class="btn primary">📁 Qovluq aç<input id="inDir" type="file" webkitdirectory directory multiple></label>
-  <label class="btn">📄 Fayl / ZIP<input id="inFiles" type="file" multiple></label>
-  <div class="modesw" id="modesw"><button data-mode="free" class="on" title="Aksial, koronal, sagittal kəsiklər və 3D sümük modeli">Sərbəst baxış</button><button data-mode="imp" title="Panoramik, qövs boyunca kəsiklər və implant planlaması">🦷 İmplant</button></div>
+  <a class="brand" href="./" title="Digipex"><img src="digipex-logo.jpg" alt="">Digipex <small>CBCT</small></a>
+  <div class="modesw" id="modesw"><button data-mode="free" class="on" title="Aksial, koronal, sagittal və 3D">Baxış</button><button data-mode="pano" title="Panoramik görüntü">Panoramik</button><button data-mode="imp" title="İmplant planı: panoramik, sinir kanalı, kəsiklər">İmplant</button><button data-mode="3d" title="Tam ekran 3D">3D</button></div>
   <span class="sp"></span>
+  <span class="barpat" id="barPat"></span>
+  <label class="btn" title="CBCT qovluğunu aç">📁 Aç<input id="inDir" type="file" webkitdirectory directory multiple></label>
+  <label class="btn" title="DICOM faylları və ya ZIP yüklə">⬇ Yüklə<input id="inFiles" type="file" multiple></label>
+  <button class="btn shbtn" id="btnShare" title="Bu CBCT-ni platformadakı başqa həkimə göndər">↗ Paylaş</button>
   <button class="btn-install" id="btnInstall" title="Telefona quraşdır">📲 Quraşdır</button>
-  <span class="barhint hide-m">Sağ düymə — bucağı fırlat · Təkər — kəsik · Ctrl+təkər — zoom</span>
 </div>
 
+<div class="ibar" id="ibar"></div>
 <div class="main">
   <div class="mtabs" id="mtabs"><button data-mv="axial" class="on">Aksial</button><button data-mv="coronal">Koronal</button><button data-mv="sagittal">Sagittal</button><button data-mv="3d">3D</button><button data-mv="pano">Panoramik</button><button data-mv="info">Məlumat</button></div>
   <div class="fab" id="fab"><button id="fabUndo">↶ Geri</button><button id="fabDone" class="primary">✓ Bitir</button><button id="fabCancel">✕ Ləğv</button></div>
   <div class="grid" id="grid">
-    <div class="view" id="v-axial"><canvas></canvas><div class="sbar" style="--sc:#2DD4EC" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#2DD4EC">AKSİAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
-    <div class="view" id="v-coronal"><canvas></canvas><div class="sbar" style="--sc:#f5b94a" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#f5b94a">KORONAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
-    <div class="view" id="v-sagittal"><canvas></canvas><div class="sbar" style="--sc:#c084fc" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#c084fc">SAGİTTAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
+    <div class="view" id="v-axial"><canvas></canvas><div class="sbar" style="--sc:#4D7CFF" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#4D7CFF">AKSİAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
+    <div class="view" id="v-coronal"><canvas></canvas><div class="sbar" style="--sc:#3FE07A" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#3FE07A">KORONAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
+    <div class="view" id="v-sagittal"><canvas></canvas><div class="sbar" style="--sc:#FF4D5E" title="Kəsiklər arasında gəzmək üçün sürüşdürün"><div class="thumb"></div><div class="stip"></div></div><div class="slbtns"><button data-sl="-1">▲</button><button data-sl="1">▼</button></div><div class="vlabel" style="color:#FF4D5E">SAGİTTAL</div><div class="vinfo"></div><div class="vhint"></div><button class="maxbtn">⤢</button></div>
     <div class="quad4" id="quad4">
-      <div class="tabs"><button id="tab3d">3D model</button><button id="tabPano">Panoramik</button><button id="tabInfo" class="on">Məlumat</button></div>
-      <div class="view" id="v-3d" style="display:none"><canvas></canvas><div class="vlabel" style="color:#f0e6d2">3D MODEL</div><div class="vinfo" id="v3info"></div>
+      <div class="tabs"><button id="tab3d">3D model</button><button id="tabPano" style="display:none">Panoramik</button><button id="tabInfo" class="on">Məlumat</button></div>
+      <div class="view" id="v-3d" style="display:none"><canvas></canvas><div class="vlabel" style="color:#2DD4EC">3D</div><div class="vinfo" id="v3info"></div>
         <div class="v3-msg" id="v3msg"></div>
         <div class="v3-ctl">
+          <button data-v3m="1" class="on">Rentgen</button><button data-v3m="0">Səth</button><span class="v3sep"></span>
           <button data-v3="front" title="Öndən">Ön</button><button data-v3="left" title="Soldan">Sol</button><button data-v3="right" title="Sağdan">Sağ</button><button data-v3="top" title="Yuxarıdan">Yuxarı</button><button data-v3="bottom" title="Aşağıdan">Aşağı</button>
-          <button id="v3mode" title="Səth / rentgen (MIP) görünüşü">Səth</button>
-          <label title="Hansı sıxlıqdan yuxarı sümük sayılsın">Sərhəd<input id="v3thr" type="range" min="1" max="254" value="120"></label>
-          <label title="Sümüyün qeyri-şəffaflığı — azaldanda implantlar sümüyün içindən görünür">Şəffaflıq<input id="v3op" type="range" min="10" max="100" value="100"></label>
           <button id="v3clip" title="Aksial kəsik müstəvisindən yuxarını gizlət">✂ Kəs</button>
+          <button id="v3mode" hidden>Səth</button>
         </div>
         <button class="maxbtn" id="v3max">⤢</button></div>
-      <div class="view" id="v-pano" style="display:none"><canvas></canvas><div class="vlabel" style="color:#3fe0a0">PANORAMİK</div><div class="vinfo"></div>
-        <div class="pano-empty" id="panoEmpty">Panoramik görüntü üçün sağdakı <b>〰 Panoramik çək</b> düyməsini basın və<br>aksial görüntüdə diş qövsü boyunca soldan sağa nöqtələr qoyun.<br>Bitirmək üçün <b>iki dəfə klikləyin</b> və ya <b>Enter</b> basın.</div>
-        <button class="maxbtn">⤢</button></div>
       <div class="panel" id="panel">
         <h3>KURSOR</h3>
         <div class="kv">
@@ -303,9 +460,7 @@
           <span>Mövqe</span><b id="posVal">—</b>
           <span>Bucaq</span><b id="angVal">—</b>
         </div>
-        <h3>PƏNCƏRƏ</h3>
-        <div class="wl"><span style="color:#5C6B83;width:44px">Mərkəz</span><input id="rC" type="range"><b id="tC" style="width:52px">—</b></div>
-        <div class="wl"><span style="color:#5C6B83;width:44px">En</span><input id="rW" type="range"><b id="tW" style="width:52px">—</b></div>
+                
         <h3>TƏDQİQAT</h3>
         <div class="kv" id="meta"></div>
         <h3>İDARƏETMƏ</h3>
@@ -324,92 +479,112 @@
         </ul>
       </div>
     </div>
+    <div class="view" id="v-pano"><canvas></canvas><div class="vlabel" style="color:#2DD4EC">PANORAMİK</div><div class="vinfo"></div>
+        <div class="pano-empty" id="panoEmpty"><div>Panoramik görüntü üçün sağdakı <b>〰 Panoramik çək</b> düyməsini basın və<br>aksial görüntüdə diş qövsü boyunca soldan sağa nöqtələr qoyun.<br>Bitirmək üçün <b>iki dəfə klikləyin</b> və ya <b>Enter</b> basın.</div></div>
+        <button class="maxbtn">⤢</button></div>
   </div>
 
   <aside class="tools" id="tools">
     <div class="sheet-head"><div class="sheet-tabs" id="sheetTabs"><button data-sec="view" class="on">Görüntü</button><button data-sec="pano">Panoramik</button><button data-sec="implant">İmplant</button><button data-sec="xray">Rentgen</button></div><button id="sheetClose" title="Bağla">✕</button></div>
-    <div class="sec sec-tools" data-sec="tools">
-    <h4>ALƏTLƏR</h4>
-    <div class="tgrid">
-      <button data-tool="cross" class="on" title="Kursor: kəsişmə nöqtəsini seç, implantı tut">✛<span>Kursor</span></button>
-      <button data-tool="pan" title="Görüntünü sürüşdür">✋<span>Sürüşdür</span></button>
-      <button data-tool="zoom" title="Yuxarı/aşağı sürüşdürərək böyüt">🔍<span>Zoom</span></button>
-      <button data-tool="wl" title="Parlaqlıq / kontrast">☀️<span>Kontrast</span></button>
-      <button data-tool="rot" title="Kəsiklərin bucağını fırlat">⟳<span>Fırlat</span></button>
-      <button data-tool="measure" title="İki nöqtə arası məsafə (mm)">📏<span>Ölçü</span></button>
-      <button data-tool="slice" title="Yuxarı/aşağı sürüşdürərək kəsiklər arasında keç">⇕<span>Kəsik</span></button>
-    </div>
-    <div class="trow">
-      <button id="btnZoomIn" title="Aktiv görüntünü böyüt">＋</button>
-      <button id="btnZoomOut" title="Aktiv görüntünü kiçilt">－</button>
-      <button id="btnFit" title="Zoom və sürüşməni sıfırla">Sığdır</button>
-    </div>
-    </div>
-    <div class="sec on" data-sec="view">
-    <h4>GÖRÜNTÜ</h4>
-    <select id="preset" class="wide" title="Pəncərə (W/L)">
-      <option value="auto">Pəncərə: Avto</option>
-      <option value="file">Fayldakı dəyər</option>
-      <option value="700,3000">Sümük</option>
-      <option value="1500,4000">Diş / emal</option>
-      <option value="40,400">Yumşaq toxuma</option>
-    </select>
-    <button id="btnInv" class="wide">🌓 Tərs rənglər</button>
-
-    <button id="btnReset" class="wide">⟲ Bucaq və mövqeyi sıfırla</button>
-    <button id="btnLines" class="wide">👁 Kəsik xətlərini gizlət</button>
-    <button id="btnClear" class="wide">✕ Ölçüləri sil</button>
-
-    </div>
-    <div class="sec" data-sec="pano">
-    <h4>PANORAMİK</h4>
-    <button id="btnPano" class="wide">〰 Panoramik çək</button>
-    <div class="trow" id="panoDrawRow" style="display:none"><button id="panoUndo" title="Son nöqtəni sil (Backspace)">↶ Geri</button><button id="panoCancel" class="danger" title="Çəkməkdən imtina et (Esc)">✕ Ləğv et</button></div>
-    <button id="panoDelete" class="wide danger" style="display:none">🗑 Panoramanı sil</button>
-    <select id="panoThick" class="wide" title="Panoramik qatın qalınlığı">
-      <option value="0">Qalınlıq: 0 mm</option>
-      <option value="5">Qalınlıq: 5 mm</option>
-      <option value="10" selected>Qalınlıq: 10 mm</option>
-      <option value="15">Qalınlıq: 15 mm</option>
-      <option value="20">Qalınlıq: 20 mm</option>
-      <option value="30">Qalınlıq: 30 mm</option>
-    </select>
-    <div class="cslab">Qövs boyunca kəsik</div>
-    <div class="trow csrow"><button id="csPrev" title="Əvvəlki kəsik (← oxu)">◀</button><span id="csInfo">—</span><button id="csNext" title="Növbəti kəsik (→ oxu)">▶</button></div>
-    <select id="csStepSel" class="wide" title="Kəsiklər arası məsafə">
-      <option value="0.5">Addım: 0.5 mm</option>
-      <option value="1" selected>Addım: 1 mm</option>
-      <option value="2">Addım: 2 mm</option>
-      <option value="3">Addım: 3 mm</option>
-    </select>
-
-    </div>
-    <div class="sec" data-sec="implant">
-    <h4>İMPLANT</h4>
-    <button id="btnAddImplant" class="wide primary">＋ İmplant əlavə et</button>
-    <div class="irow">
-      <label>Ø mm<select id="imD"><option>3.0</option><option>3.3</option><option>3.5</option><option>3.75</option><option selected>4.0</option><option>4.3</option><option>4.5</option><option>5.0</option><option>5.5</option><option>6.0</option></select></label>
-      <label>Uzunluq<select id="imL"><option>6</option><option>7</option><option>8</option><option>8.5</option><option selected>10</option><option>11.5</option><option>12</option><option>13</option><option>14</option><option>16</option></select></label>
-    </div>
-    <div id="imList"></div>
-    <div id="imActions" class="imact">
-      <label class="tooth">Diş №<input id="imTooth" maxlength="3" placeholder="36"></label>
-      <button id="imAlign" class="wide">🎯 Kəsikləri implanta yönəlt</button>
-      <div class="cslab">İmplant ətrafında fırlat <b id="imRotVal">0°</b></div>
-      <input id="imRot" type="range" min="0" max="359" value="0" class="rotr">
-      <div class="trow"><button id="imFlip" title="Baş / apeks istiqamətini çevir">⇅ Çevir</button><button id="imDel" class="danger">🗑 Sil</button></div>
-      <div class="iminfo" id="imInfo"></div>
-    </div>
-    <p class="tip">İmplantı əlavə etmək üçün düyməni basıb kəsikdə implantın mərkəzinə klikləyin. Ən rahatı: panoramik qövsü çəkin, ◀ ▶ ilə dişin yerinə gəlin və implantı KƏSİK görüntüsündə qoyun.</p>
-  </div>
-    <div class="sec" data-sec="xray">
-    <h4>2D RENTGEN SİMULYATORU</h4>
-    <button id="btnXray" class="wide">☢ Sensoru yerləşdir → 2D rentgen</button>
-    <p class="tip" style="margin:0">Sagittal (və ya istənilən) kəsikdə dişin üzərinə klikləyin və ya sahə çəkin — sensor ölçüsündə periapikal şəkil alınır, şüa kəsiyə perpendikulyar keçir.</p>
-
-    </div>
+    <div class="sec" data-sec="pano"><div class="psec">
+      <h4>PANORAMİK</h4>
+      <div class="igrid">
+        <button id="btnPano" title="Aksial görüntüdə diş qövsü boyunca nöqtələr qoyun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C4 9 8 5 12 5s8 4 8 13"/></svg><span>Qövs çək</span></button>
+        <button id="panoDelete" style="display:none" title="Panoramanı sil" class="danger"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Sil</span></button>
+      </div>
+      <div class="trow" id="panoDrawRow" style="display:none"><button id="panoUndo" title="Son nöqtəni sil (Backspace)">↶ Geri</button><button id="panoCancel" class="danger" title="Çəkməkdən imtina et (Esc)">✕ Ləğv et</button></div>
+      <div class="prow"><span>Qat qalınlığı</span><select id="panoThick" title="Panoramik qatın qalınlığı">
+        <option value="0">0 mm</option><option value="5">5 mm</option><option value="10" selected>10 mm</option><option value="15">15 mm</option><option value="20">20 mm</option><option value="30">30 mm</option>
+      </select></div>
+    </div></div>
+    <div class="sec" data-sec="implant"><div class="psec">
+      <h4>İMPLANT</h4>
+      <div class="igrid">
+        <button id="btnAddImplant" title="Düyməni basın, sonra kəsikdə implantın mərkəzinə klikləyin" class="primary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3h4V3M9 8h6M9.5 11h5M10 14h4M10.5 17h3M12 21v-2"/><path d="M9 6l1 13h4l1-13"/></svg><span>+ İmplant</span></button>
+        <button id="nvDraw" title="Panoramikdə sinir kanalı boyunca nöqtələr qoyun" class="nerve"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-6 6 2 9-2s6-6 9 0"/></svg><span>Sinir</span></button>
+        <button id="icBtn" title="İmplant mərkəzli görüntü: düyməni basın, sonra implantın üzərinə klikləyin — kəsik implantın oxu ətrafında fırlanır"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M18.4 5.6A9 9 0 0 1 21 12M5.6 18.4A9 9 0 0 1 3 12"/></svg><span>Mərkəz</span></button>
+        <button id="nvDel" style="display:none" title="Sinir xəttini sil" class="danger"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Sinir sil</span></button>
+      </div>
+      <div class="trow" id="nvRow" style="display:none"><button id="nvUndo" title="Son nöqtəni sil (Backspace)">↶ Geri</button><button id="nvDone" class="primary">✓ Bitir</button><button id="nvCancel" class="danger" title="Ləğv (Esc)">✕</button></div>
+      <div class="nvmsg" id="nvMsg"></div>
+      <div class="irow">
+        <label>Ø mm<select id="imD"><option>3.0</option><option>3.3</option><option>3.5</option><option>3.75</option><option selected>4.0</option><option>4.3</option><option>4.5</option><option>5.0</option><option>5.5</option><option>6.0</option></select></label>
+        <label>Uzunluq<select id="imL"><option>6</option><option>7</option><option>8</option><option>8.5</option><option selected>10</option><option>11.5</option><option>12</option><option>13</option><option>14</option><option>16</option></select></label>
+      </div>
+      <div class="prow"><span>Kəsik sayı</span><select id="csCount" title="Yan-yana göstərilən kəsiklərin sayı"><option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option><option value="9">9</option></select></div>
+      <div class="prow"><span>Kəsik eni</span><select id="csWidth" title="Bir kəsikdə görünən sahənin eni — kəsiklər və panoramik eyni miqyasda göstərilir"><option value="0" selected>Panoramik kimi</option><option value="15">15 mm</option><option value="20">20 mm</option><option value="25">25 mm</option><option value="30">30 mm</option><option value="40">40 mm</option></select></div>
+      <div class="prow"><span>Kəsik aralığı</span><select id="csStepSel" title="Kəsiklər arası məsafə"><option value="0.5">0.5 mm</option><option value="1">1 mm</option><option value="2" selected>2 mm</option><option value="3">3 mm</option></select></div>
+      <div class="prow"><span>İrəliləmə addımı</span><select id="csMoveSel" title="◀ ▶, təkər və oxlarla kəsiyin bir dəfəyə nə qədər irəliləyəcəyi"><option value="0" selected>Aralıq qədər</option><option value="0.1">0.1 mm</option><option value="0.25">0.25 mm</option><option value="0.5">0.5 mm</option><option value="1">1 mm</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="5">5 mm</option></select></div>
+      <div class="prow"><span>Sinir zonası</span><select id="nvZone" title="İmplant ilə sinir arasında minimum məsafə"><option value="1">1 mm</option><option value="1.5">1.5 mm</option><option value="2" selected>2 mm</option><option value="3">3 mm</option></select></div>
+      <div class="trow csrow"><button id="csPrev" title="Əvvəlki kəsik (← oxu)">◀</button><span id="csInfo">—</span><button id="csNext" title="Növbəti kəsik (→ oxu)">▶</button></div>
+      <div id="imList"></div>
+      <div id="imActions" class="imact">
+        <label class="tooth">Diş №<input id="imTooth" maxlength="3" placeholder="36"></label>
+        <button id="imAlign" class="wide">🎯 Kəsikləri implanta yönəlt</button>
+        <div class="cslab">İmplant ətrafında fırlat <b id="imRotVal">0°</b></div>
+        <input id="imRot" type="range" min="0" max="359" value="0" class="rotr">
+        <div class="trow"><button id="imFlip" title="Baş / apeks istiqamətini çevir">⇅ Çevir</button><button id="imDel" class="danger">🗑 Sil</button></div>
+        <div class="iminfo" id="imInfo"></div>
+      </div>
+    </div></div>
+    <div class="sec on" data-sec="view"><div class="psec">
+      <h4>GÖRÜNTÜ</h4>
+      <div class="sl"><span>◐ Kontrast</span><input id="rW" type="range"><b id="tW">—</b></div>
+      <div class="sl"><span>☀ Parlaqlıq</span><input id="rC" type="range"><b id="tC">—</b></div>
+      <div class="seg" id="presetSeg"><button data-p="auto" class="on">Avto</button><button data-p="700,3000">Sümük</button><button data-p="1500,4000">Diş</button><button data-p="40,400">Yumşaq</button><button id="btnInv" title="Tərs rənglər">◑ Tərs</button></div>
+      <select id="preset" hidden><option value="auto">Avto</option><option value="file">Fayl</option><option value="700,3000">Sümük</option><option value="1500,4000">Diş</option><option value="40,400">Yumşaq</option></select>
+    </div></div>
+    <div class="sec sec-tools" data-sec="tools"><div class="psec">
+      <h4>ALƏTLƏR</h4>
+      <div class="igrid tgrid">
+        <button data-tool="cross" title="Kursor: kəsişmə nöqtəsini seç, implantı tut" class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg><span>Kursor</span></button>
+        <button data-tool="pan" title="Görüntünü sürüşdür"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/></svg><span>Sürüşdür</span></button>
+        <button data-tool="zoom" title="Yuxarı/aşağı sürüşdürərək böyüt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg><span>Zoom</span></button>
+        <button data-tool="rot" title="Kəsiklərin bucağını fırlat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Fırlat</span></button>
+        <button data-tool="wl" title="Parlaqlıq / kontrast (Shift + sürüşdür)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Kontrast</span></button>
+        <button data-tool="slice" title="Kəsiklər arasında keç (və ya təkər)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Kəsik</span></button>
+      </div>
+      <div class="trow zrow"><button id="btnZoomIn" title="Aktiv görüntünü böyüt">＋</button><button id="btnZoomOut" title="Aktiv görüntünü kiçilt">－</button><button id="btnFit" title="Zoom və sürüşməni sıfırla">Sığdır</button></div>
+    </div></div>
+    <div class="sec" data-sec="view"><div class="psec">
+      <h4>ÖLÇÜ VƏ QEYD</h4>
+      <div class="igrid">
+        <button data-tool="measure" title="İki nöqtə arası məsafə (mm)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M7 14l3 3M10 11l2 2M13 8l3 3"/></svg><span>Məsafə</span></button>
+        <button id="btnLines" title="Kəsik xətlərini gizlət / göstər"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Xətlər</span></button>
+        <button id="btnReset" title="Bucaq və mövqeyi sıfırla"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Sıfırla</span></button>
+        <button id="btnClear" title="Ölçüləri sil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Sil</span></button>
+      </div>
+    </div></div>
+    <div class="sec" data-sec="view"><div class="psec p3d">
+      <h4>3D GÖRÜNÜŞ</h4>
+      <div class="seg"><button id="v3mip" class="on">Rentgen</button><button id="v3surf">Səth (sümük)</button></div>
+      <div class="sl"><span>Sərhəd</span><input id="v3thr" type="range" min="1" max="254" value="120"><b id="v3thrV"></b></div>
+      <div class="sl"><span>Şəffaflıq</span><input id="v3op" type="range" min="10" max="100" value="100"><b id="v3opV">100</b></div>
+    </div></div>
+    <div class="sec" data-sec="xray"><div class="psec">
+      <h4>2D RENTGEN</h4>
+      <button id="btnXray" class="wide">☢ Sensoru yerləşdir → 2D rentgen</button>
+      <p class="tip" style="margin:0">Kəsikdə dişin üzərinə klikləyin və ya sahə çəkin — sensor ölçüsündə periapikal şəkil alınır.</p>
+    </div></div>
   </aside>
   <div class="sheet-bg" id="sheetBg"></div>
+  <div class="shm hidden" id="shModal">
+    <div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shT">
+      <div class="shhead"><div><div class="sheb">HƏKİMƏ GÖNDƏR</div><h2 id="shT">Kolleqanızla paylaşın</h2><div class="shsub" id="shSub"></div></div><button type="button" class="shx" data-shclose aria-label="Bağla">×</button></div>
+      <div class="shbody" id="shBody">
+        <label class="shf">Həkimi axtarın<input id="shQ" placeholder="Ad, klinika və ya şəhər…" autocomplete="off"></label>
+        <div class="shres" id="shRes"></div>
+        <label class="shf">Qeyd <small>istəyə görə</small><textarea id="shNote" rows="2" maxlength="500" placeholder="məs. 36 nahiyəsində implant planı — fikrin nədir?"></textarea></label>
+        <label class="shok"><input type="checkbox" id="shOk"><span><b>Pasiyentin razılığı var.</b> Görüntünü yalnız müalicə məqsədi ilə paylaşıram.</span></label>
+        <div class="shinfo">Fayl kopyalanmır. Kolleqa görüntüyə <b id="shLeft"></b> baxa bilər — sonra serverdən silinir.</div>
+        <div class="shmsg" id="shMsg"></div>
+      </div>
+      <div class="shbody" id="shLocal" hidden>
+        <div class="shinfo">Bu görüntü <b>kompüterinizdən</b> açılıb, ona görə buradan göndərmək olmur. Paylaşmaq üçün rentgen mərkəzinin platforma ilə göndərdiyi CBCT-ni <a href="hekim.html">Həkim kabinetindən</a> açın və burada <b>↗ Paylaş</b> düyməsini basın.</div>
+      </div>
+      <div class="shfoot"><button type="button" class="btn" data-shclose>Bağla</button><button type="button" class="btn primary" id="shGo" disabled>↗ Göndər</button></div>
+    </div>
+  </div>
   <nav class="mbar" id="mbar">
     <button data-mtool="cross" class="on"><i>👆</i><span>Gəz</span></button>
     <button data-mtool="wl"><i>☀️</i><span>Kontrast</span></button>
@@ -503,10 +678,10 @@ const S = {
   invert: false, measure: false, lut: new Uint8Array(65536), min: -1000, max: 3000,
   pano: { pts: [], drawing: false, data: null, thick: 10, offset: 0, sel: -1, hover: null },
   tool: 'cross', showLines: true, implants: [], sel: null, active: 'axial',
-  cs: false, csStep: 1   // cross-section linked to the panoramic curve; step in mm
+  cs: false, csStep: 2   // cross-section linked to the panoramic curve; step in mm
 };
 const dpr = () => window.devicePixelRatio || 1;
-const COL = { axial: '#2DD4EC', coronal: '#f5b94a', sagittal: '#c084fc', pano: '#3fe0a0' };
+const COL = { axial: '#4D7CFF', coronal: '#3FE07A', sagittal: '#FF4D5E', pano: '#2DD4EC' };
 const NAMES = ['axial', 'coronal', 'sagittal'];
 
 /* ---------------- vector helpers ---------------- */
@@ -534,12 +709,11 @@ function makeView(name) {
   new ResizeObserver(() => { v.needSample = true; schedule(); }).observe(el);
   el.querySelector('.maxbtn').onclick = () => {
     const g = $('#grid');
-    const target = name === 'pano' ? $('#quad4') : el;
+    const target = el;
     const isMax = !target.classList.contains('max');
     g.querySelectorAll('.max').forEach(x => x.classList.remove('max'));
     if (isMax) target.classList.add('max');
     g.classList.toggle('single', isMax);
-    if (name === 'pano' && isMax) showTab('pano');
     markAll(true);
   };
   VIEWS[name] = v;
@@ -725,7 +899,7 @@ function panoNavigate(u, w) {
 // step the cross-section along the curve, keeping the current height
 function csStep(dir) {
   const d = S.pano.data; if (!S.cs || !d || S.pano.sel < 0) return false;
-  const k = Math.max(1, Math.round(S.csStep / d.pm));
+  const k = Math.max(1, Math.round((S.csMove || S.csStep) / d.pm));
   const r = (dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm;
   panoNavigate(clamp(S.pano.sel + dir * k, 0, d.W - 1), r);
   return true;
@@ -982,6 +1156,7 @@ function panoProject(w, g) {
 function drawImplants(v, ctx, proj, n) {
   v.hulls = [];
   for (const im of S.implants) {
+    if (im.hidden) continue;
     const G = implantGeom(im);
     let alpha = 1;
     if (n) { // on an MPR plane: bright if the plane cuts the implant
@@ -1107,7 +1282,7 @@ function setTool(t) {
   S.tool = t;
   document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
   $('#btnAddImplant').classList.toggle('draw', t === 'implant');
-  document.body.className = 'tool-' + t;
+  document.body.classList.forEach(c => { if (c.startsWith('tool-')) document.body.classList.remove(c); }); document.body.classList.add('tool-' + t);
   for (const n of NAMES) { VIEWS[n].pending = null; VIEWS[n].needDraw = true; }
   if (t === 'implant') NAMES.forEach(n => hint(VIEWS[n], 'İmplantın mərkəzinə klikləyin · Esc — ləğv'));
   if (t === 'xray') NAMES.forEach(n => hint(VIEWS[n], 'Sensorun mərkəzinə klikləyin və ya sahəni çəkin · Esc — ləğv'));
@@ -1125,7 +1300,7 @@ function setPanoDrawing(on) {
   $('#panoDelete').style.display = !on && S.pano.data ? '' : 'none';
   const b = $('#btnPano');
   b.classList.toggle('draw', on);
-  b.textContent = on ? '✓ Bitir' : (S.pano.data ? '〰 Yenidən çək' : '〰 Panoramik çək');
+  b.querySelector('span').textContent = on ? '✓ Bitir' : (S.pano.data ? 'Yenidən çək' : 'Qövs çək');
   hint(VIEWS.axial, on ? `Diş qövsü boyunca nöqtələr qoyun (${S.pano.pts.length}) · iki dəfə klik / Enter — bitir · Esc — ləğv` : '');
   VIEWS.axial.needDraw = true; schedule();
 }
@@ -1153,8 +1328,9 @@ function finishPano() {
   schedule();
 }
 function showTab(t) {
-  $('#tabPano').classList.toggle('on', t === 'pano'); $('#tabInfo').classList.toggle('on', t === 'info'); $('#tab3d').classList.toggle('on', t === '3d');
-  PV.el.style.display = t === 'pano' ? '' : 'none'; $('#panel').style.display = t === 'info' ? '' : 'none';
+  if (t !== 'pano') $('#tabPano').classList.remove('on'); $('#tabInfo').classList.toggle('on', t === 'info'); $('#tab3d').classList.toggle('on', t === '3d');
+  if (t === 'pano') { PV.needMap = true; schedule(); return; }
+  $('#panel').style.display = t === 'info' ? '' : 'none';
   $('#v-3d').style.display = t === '3d' ? '' : 'none';
   if (t === '3d' && typeof r3dShow === 'function') r3dShow();
   PV.needMap = true; schedule();
@@ -1356,9 +1532,10 @@ $('#btnFit').onclick = () => {
 $('#btnLines').onclick = e => {
   S.showLines = !S.showLines;
   e.currentTarget.classList.toggle('on', !S.showLines);
-  e.currentTarget.textContent = S.showLines ? '👁 Kəsik xətlərini gizlət' : '👁 Kəsik xətlərini göstər';
+
   redrawAll(); PV.needDraw = true; schedule();
 };
+$('#btnPano').addEventListener('click', () => { if (APP_MODE === 'imp' && !S.pano.drawing) setMode('pano'); }, true);
 $('#btnPano').onclick = () => {
   if (!S.vol) return;
   if (S.pano.drawing) { if (S.pano.pts.length < 3) cancelPano(); else finishPano(); return; }
@@ -1374,11 +1551,15 @@ $('#preset').onchange = e => {
   else if (val === 'file' && S.fileWL) setWL(...S.fileWL);
   else if (val.includes(',')) setWL(...val.split(',').map(Number));
 };
+document.querySelectorAll('#presetSeg [data-p]').forEach(b => b.onclick = () => {
+  $('#preset').value = b.dataset.p; $('#preset').onchange({ target: $('#preset') });
+  document.querySelectorAll('#presetSeg [data-p]').forEach(x => x.classList.toggle('on', x === b));
+});
 $('#btnInv').onclick = e => { S.invert = !S.invert; e.currentTarget.classList.toggle('on', S.invert); buildLut(); remapAll(); };
 $('#btnClear').onclick = () => { for (const n of NAMES) { const v = VIEWS[n]; v.meas = []; v.pending = null; v.needDraw = true; } schedule(); };
 $('#btnReset').onclick = () => { if (S.vol) resetAll(); };
-$('#rC').oninput = e => setWL(+e.target.value, S.ww);
-$('#rW').oninput = e => setWL(S.wc, +e.target.value);
+$('#rC').oninput = e => { setWL(+e.target.value, S.ww); document.querySelectorAll('#presetSeg [data-p]').forEach(x => x.classList.remove('on')); };
+$('#rW').oninput = e => { setWL(S.wc, +e.target.value); document.querySelectorAll('#presetSeg [data-p]').forEach(x => x.classList.remove('on')); };
 
 // implant panel
 $('#btnAddImplant').onclick = () => {
@@ -1391,14 +1572,15 @@ $('#imL').onchange = e => { if (S.sel) { S.sel.len = +e.target.value; renderImpl
 $('#imTooth').oninput = e => { if (S.sel) { S.sel.tooth = e.target.value.trim(); redrawAll(); PV.needDraw = true; const pos = e.target.selectionStart; renderImplantList(); e.target.focus(); e.target.setSelectionRange(pos, pos); } };
 $('#imFlip').onclick = () => { if (S.sel) { S.sel.axis = mul(S.sel.axis, -1); S.rotBase = null; renderImplantList(); redrawAll(); PV.needDraw = true; } };
 $('#imDel').onclick = () => { if (S.sel) deleteImplant(S.sel); };
-$('#imAlign').onclick = () => { if (S.sel) alignToImplant(S.sel, true); };
+$('#imAlign').onclick = () => { if (S.sel) alignToImplant(S.sel, true); };  // replaced below (implant view in one big window)
 setActive('axial');
 
 
 // cross-section stepping along the curve
 $('#csPrev').onclick = () => { if (!S.cs) startCs(); else csStep(-1); };
 $('#csNext').onclick = () => { if (!S.cs) startCs(); else csStep(1); };
-$('#csStepSel').onchange = e => { S.csStep = +e.target.value; };
+$('#csMoveSel').onchange = e => { S.csMove = +e.target.value; };
+$('#csStepSel').onchange = e => { S.csStep = +e.target.value; VIEWS.sagittal.needDraw = true; PV.needDraw = true; schedule(); };
 function startCs() {
   const d = S.pano.data; if (!d) { hint(VIEWS.axial, 'Əvvəlcə panoramik qövsü çəkin'); setTimeout(() => hint(VIEWS.axial, ''), 2000); return; }
   const r = clamp((dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm, 0, d.H - 1);
@@ -1908,6 +2090,7 @@ function xrBurnImplants(R, d, W, H, pm) {
   const acc = XR.data.acc, metal = (XR.data.A1 - XR.data.A0) * 0.4;  // per mm of titanium: ~3 mm saturates
   // ray-cast each detector pixel against each implant cylinder (analytic chord length)
   for (const im of S.implants) {
+    if (im.hidden) continue;
     const r = im.d / 2, a = im.axis, c = im.c, hl = im.len / 2;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const p = add(add(R.o, mul(R.U, (x + 0.5) * pm)), mul(R.V, (y + 0.5) * pm));
@@ -2054,9 +2237,9 @@ let mView = 'axial';
 function setMobileView(name) {
   mView = name;
   document.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('on', b.dataset.mv === name));
-  const map = { axial: 'v-axial', coronal: 'v-coronal', sagittal: 'v-sagittal', pano: 'quad4', info: 'quad4', '3d': 'quad4' };
-  ['v-axial', 'v-coronal', 'v-sagittal', 'quad4'].forEach(id => document.getElementById(id).classList.toggle('mshow', map[name] === id));
-  if (name === 'pano' || name === 'info' || name === '3d') { _showTab(name); setActive(name === 'pano' ? 'pano' : S.active); }
+  const map = { axial: 'v-axial', coronal: 'v-coronal', sagittal: 'v-sagittal', pano: 'v-pano', info: 'quad4', '3d': 'quad4' };
+  ['v-axial', 'v-coronal', 'v-sagittal', 'v-pano', 'quad4'].forEach(id => document.getElementById(id).classList.toggle('mshow', map[name] === id));
+  if (name === 'info' || name === '3d') { _showTab(name); } if (name === 'pano' || name === 'info' || name === '3d') { setActive(name === 'pano' ? 'pano' : S.active); }
   else setActive(name);
   markAll(true);
 }
@@ -2189,27 +2372,588 @@ document.querySelectorAll('label.btn').forEach(l => {
   l.addEventListener('click', e => { if (e.target === inp) return; e.preventDefault(); try { inp.click(); } catch (_) {} });
 });
 
+/* ---------------- sinir kanalı (İmplant rejimi) ---------------- */
+const NV = { list: [], cur: null, r: 1.25, zone: 2, justDone: 0, last: null };
+// own double-click detection (pointerdown.detail is 0 in Chromium)
+function nvDbl(e) { const t = Date.now(), l = NV.last; NV.last = { t, x: e.clientX, y: e.clientY }; return !!l && t - l.t < 380 && Math.hypot(e.clientX - l.x, e.clientY - l.y) < 10; }
+function panoU(w) {
+  const d = S.pano.data; if (!d) return 0;
+  const axis = S.pano.axis, wf = sub(w, mul(axis, dot(sub(w, d.p0), axis)));
+  let best = 0, bd = Infinity;
+  for (let i = 0; i < d.W; i++) { const q = sub(wf, d.cols[i]), dd = dot(q, q); if (dd < bd) { bd = dd; best = i; } }
+  return best + dot(sub(wf, d.cols[best]), d.tan[best]) / d.pm;
+}
+function panoWorld(u, r) {
+  const d = S.pano.data; if (!d) return null;
+  u = clamp(u, 0, d.W - 1); const i = Math.min(d.W - 2, Math.floor(u)), t = u - i;
+  const c = add(mul(d.cols[i], 1 - t), mul(d.cols[i + 1], t)), N = norm(add(mul(d.N[i], 1 - t), mul(d.N[i + 1], t)));
+  return add(add(c, mul(N, S.pano.offset)), mul(d.down, d.hmin + clamp(r, 0, d.H - 1) * d.pm));
+}
+function nerveDense(pts) { return pts.length < 3 ? pts.slice() : splineDense(pts); }
+function nerveAdd(p) {
+  const pts = NV.cur; p.u = panoU(p);
+  let k = pts.findIndex(q => q.u > p.u); if (k < 0) k = pts.length;
+  pts.splice(k, 0, p); nerveUI(); markAll(false); redrawAll(); PV.needDraw = true; schedule();
+}
+function nerveStart() {
+  if (!S.pano.data) { $('#nvMsg').textContent = 'Əvvəlcə panoramik qövsü çəkin: yuxarıda “Qövs çək”.'; return; }
+  if (S.pano.drawing) cancelPano();
+  setTool('cross'); NV.cur = []; NV.last = null; nerveUI(); schedule();
+}
+function nerveFinish() {
+  if (NV.cur && NV.cur.length >= 2) NV.list.push({ pts: NV.cur, dense: nerveDense(NV.cur) });
+  NV.cur = null; NV.justDone = Date.now(); nerveUI(); renderImplantList(); redrawAll(); PV.needDraw = true; schedule();
+}
+function nerveCancel() { NV.cur = null; nerveUI(); redrawAll(); PV.needDraw = true; schedule(); }
+function nerveUI() {
+  const on = !!NV.cur;
+  $('#nvDraw').classList.toggle('draw', on); $('#nvDraw').querySelector('span').textContent = on ? 'Çəkilir…' : 'Sinir';
+  $('#nvRow').style.display = on ? '' : 'none';
+  $('#nvDel').style.display = NV.list.length && !on ? '' : 'none';
+  $('#nvMsg').textContent = on ? `Panoramikdə (və ya kəsikdə) kanal boyunca nöqtələr qoyun — ${NV.cur.length} nöqtə. Bitirmək: iki dəfə klik / Enter.` :
+    NV.list.length ? `${NV.list.length} sinir kanalı işarələnib.` : '';
+  document.body.classList.toggle('nv-drawing', on);
+}
+function segDist(p, a, b) {
+  const ab = sub(b, a), t = clamp(dot(sub(p, a), ab) / Math.max(1e-9, dot(ab, ab)), 0, 1);
+  return len(sub(p, add(a, mul(ab, t))));
+}
+function nerveDist(im) {
+  if (!NV.list.length) return null;
+  const G = implantGeom(im); let best = Infinity;
+  for (const nv of NV.list) for (const p of nv.dense) best = Math.min(best, segDist(p, G.apex, G.head));
+  return best - im.d / 2 - NV.r;
+}
+function nerveTag(im) {
+  const d = nerveDist(im); if (d === null) return null;
+  const ok = d >= NV.zone;
+  return { d, ok, txt: d <= 0 ? 'sinirə toxunur ⚠' : `sinirə ${d.toFixed(1)} mm ${ok ? '✓' : '⚠'}`, col: d <= 0 ? '#FF4D5E' : ok ? '#3FE07A' : '#FFB020' };
+}
+function drawNervePath(ctx, pts, proj, wpx) {
+  const s = pts.map(proj).filter(Boolean); if (s.length < 2) return;
+  ctx.save(); ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(255,210,63,.22)'; ctx.lineWidth = Math.max(4 * dpr(), wpx);
+  ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+  ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 2 * dpr(); ctx.stroke(); ctx.restore();
+}
+const _drawPano = drawPano;
+drawPano = function () {
+  _drawPano();
+  const d = S.pano.data; if (!d || APP_MODE !== 'imp') return;
+  const ctx = PV.ctx, g = panoGeom(), proj = w => panoProject(w, g), wpx = 2 * NV.r / d.pm * g.f;
+  for (const nv of NV.list) drawNervePath(ctx, nv.dense, proj, wpx);
+  if (NV.cur) {
+    drawNervePath(ctx, nerveDense(NV.cur), proj, wpx);
+    ctx.fillStyle = '#FFD23F'; NV.cur.forEach(p => { const q = proj(p); ctx.beginPath(); ctx.arc(q[0], q[1], 4 * dpr(), 0, 7); ctx.fill(); });
+  }
+  ctx.font = `700 ${11 * dpr()}px Inter, sans-serif`;
+  for (const im of S.implants) {
+    if (im.hidden) continue;
+    const t = nerveTag(im); if (!t) continue;
+    const a = proj(implantGeom(im).apex); if (!a || a[2] > S.pano.thick / 2 + 12) continue;
+    const tw = ctx.measureText(t.txt).width, x = a[0] - tw / 2, y = a[1] + 18 * dpr();
+    ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.fillRect(x - 5 * dpr(), y - 12 * dpr(), tw + 10 * dpr(), 17 * dpr());
+    ctx.fillStyle = t.col; ctx.fillText(t.txt, x, y);
+  }
+  updateNerveList();
+};
+const _drawView = drawView;
+drawView = function (v) {
+  _drawView(v);
+  if (!S.vol || !v.W || APP_MODE !== 'imp') return;
+  nerveOnView(v, basis(v));
+};
+function nerveOnView(v, B) {
+  const all = NV.list.map(n => n.dense); if (NV.cur && NV.cur.length) all.push(nerveDense(NV.cur));
+  if (!all.length) return;
+  const ctx = v.ctx, rp = NV.r / scaleOf(v);
+  for (const pts of all) {
+    // faint projection of the part close to this plane
+    ctx.save(); ctx.strokeStyle = 'rgba(255,210,63,.35)'; ctx.lineWidth = 1.5 * dpr(); ctx.setLineDash([4 * dpr(), 4 * dpr()]);
+    ctx.beginPath(); let on = false;
+    for (const p of pts) {
+      const dd = Math.abs(dot(sub(p, S.P), B.n));
+      if (dd < 3) { const s = worldToScreen(v, p, B); on ? ctx.lineTo(...s) : ctx.moveTo(...s); on = true; } else on = false;
+    }
+    ctx.stroke(); ctx.restore();
+    // where the canal crosses this plane
+    for (let i = 1; i < pts.length; i++) {
+      const da = dot(sub(pts[i - 1], S.P), B.n), db = dot(sub(pts[i], S.P), B.n);
+      if (da * db > 0 || da === db) continue;
+      const t = da / (da - db), p = add(pts[i - 1], mul(sub(pts[i], pts[i - 1]), t)), s = worldToScreen(v, p, B);
+      ctx.save(); ctx.fillStyle = 'rgba(255,210,63,.25)'; ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 2 * dpr();
+      ctx.beginPath(); ctx.arc(s[0], s[1], Math.max(4 * dpr(), rp), 0, 7); ctx.fill(); ctx.stroke();
+      ctx.setLineDash([3 * dpr(), 3 * dpr()]); ctx.strokeStyle = 'rgba(255,176,32,.7)'; ctx.lineWidth = 1 * dpr();
+      ctx.beginPath(); ctx.arc(s[0], s[1], (NV.r + NV.zone) / scaleOf(v), 0, 7); ctx.stroke(); ctx.restore();
+    }
+  }
+  if (NV.cur) { ctx.fillStyle = '#FFD23F'; for (const p of NV.cur) if (Math.abs(dot(sub(p, S.P), B.n)) < 1.5) { const s = worldToScreen(v, p, B); ctx.beginPath(); ctx.arc(s[0], s[1], 4 * dpr(), 0, 7); ctx.fill(); } }
+};
+function updateNerveList() {
+  document.querySelectorAll('#imList .imitem').forEach((el, i) => {
+    const im = S.implants[i]; if (!im) return;
+    let sp = el.querySelector('.nd'); const t = nerveTag(im);
+    if (!t) { if (sp) sp.remove(); return; }
+    if (!sp) { sp = document.createElement('em'); sp.className = 'nd'; el.appendChild(sp); }
+    if (sp.textContent !== t.txt) sp.textContent = t.txt; sp.style.color = t.col;
+  });
+}
+const _renderImplantList = renderImplantList;
+renderImplantList = function () { _renderImplantList(); updateNerveList(); };
+const _implantInfo = implantInfo;
+implantInfo = function (im) { const t = nerveTag(im); return _implantInfo(im) + (t ? `<br>Sinir kanalına məsafə: <b style="color:${t.col}">${t.d.toFixed(1)} mm</b>` : ''); };
+// pointer input while drawing the nerve (capture phase, before the normal handlers)
+PV.canvas.addEventListener('pointerdown', e => {
+  if (!NV.cur || !S.pano.data) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if (e.button === 2 || nvDbl(e)) { nerveFinish(); return; }
+  if (e.button === 0) { const p = panoWorld(...panoFromEvent(e)); if (p) nerveAdd(p); }
+}, true);
+PV.canvas.addEventListener('pointermove', e => { if (NV.cur) e.stopImmediatePropagation(); }, true);
+for (const n of NAMES) {
+  const v = VIEWS[n];
+  v.canvas.addEventListener('pointerdown', e => {
+    if (!NV.cur || !S.vol) return;
+    e.stopImmediatePropagation(); e.preventDefault(); setActive(n);
+    if (e.button === 2 || nvDbl(e)) { nerveFinish(); return; }
+    if (e.button === 0) nerveAdd(screenToWorld(v, e));
+  }, true);
+  v.canvas.addEventListener('dblclick', e => { if (NV.cur || Date.now() - NV.justDone < 600) e.stopImmediatePropagation(); }, true);
+}
+PV.canvas.addEventListener('dblclick', e => { if (NV.cur || Date.now() - NV.justDone < 600) e.stopImmediatePropagation(); }, true);
+window.addEventListener('keydown', e => {
+  if (!NV.cur || e.target.tagName === 'INPUT') return;
+  if (e.key === 'Enter') { nerveFinish(); e.stopImmediatePropagation(); }
+  else if (e.key === 'Escape') { nerveCancel(); e.stopImmediatePropagation(); }
+  else if (e.key === 'Backspace') { NV.cur.pop(); nerveUI(); redrawAll(); PV.needDraw = true; schedule(); e.stopImmediatePropagation(); e.preventDefault(); }
+}, true);
+['#btnAddImplant', '#btnPano', '#btnXray'].forEach(id => $(id).addEventListener('click', () => { if (NV.cur) nerveFinish(); }, true));
+$('#nvDraw').onclick = () => NV.cur ? nerveFinish() : nerveStart();
+$('#nvDone').onclick = nerveFinish;
+$('#nvCancel').onclick = nerveCancel;
+$('#nvUndo').onclick = () => { if (NV.cur) { NV.cur.pop(); nerveUI(); redrawAll(); PV.needDraw = true; schedule(); } };
+$('#nvDel').onclick = () => { NV.list = []; nerveUI(); renderImplantList(); redrawAll(); PV.needDraw = true; schedule(); };
+$('#nvZone').onchange = () => { NV.zone = +$('#nvZone').value; renderImplantList(); redrawAll(); PV.needDraw = true; schedule(); };
+function renderNerve() { if (NV.cur && APP_MODE !== 'imp') nerveCancel(); }
+
+/* ---------------- görüntü bəzəkləri: alət düymələri, R/L/A/P, mm cədvəli ---------------- */
+const ORI = { axial: { l: 'R', r: 'L', t: 'A', b: 'P' }, coronal: { l: 'R', r: 'L' }, sagittal: { l: 'A', r: 'P' }, pano: { l: 'R', r: 'L' } };
+function snapView(v) {
+  const a = document.createElement('a'); a.download = `digipex-${v.name}.png`; a.href = v.canvas.toDataURL('image/png'); a.click();
+}
+for (const v of [...NAMES.map(n => VIEWS[n]), PV]) {
+  const el = v.el, mb = el.querySelector('.maxbtn'), box = document.createElement('div');
+  box.className = 'vtools';
+  mb.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'; mb.title = 'Böyüt / kiçilt';
+  const fit = document.createElement('button'); fit.title = 'Zoom və sürüşməni sıfırla'; fit.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 12h6"/></svg>';
+  fit.onclick = () => { v.zoom = 1; v.panx = v.pany = 0; v.needSample = true; v.needDraw = true; schedule(); };
+  const cam = document.createElement('button'); cam.title = 'Şəkil kimi saxla (PNG)'; cam.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  cam.onclick = () => snapView(v);
+  box.append(mb, fit, cam); el.appendChild(box);
+  const o = ORI[v.name] || {};
+  for (const k of ['l', 'r', 't', 'b']) if (o[k]) { const sp = document.createElement('span'); sp.className = 'ori ' + k; sp.textContent = o[k]; el.appendChild(sp); }
+}
+// mm ruler along the left edge (5 mm ticks, long every 10 mm)
+function drawRuler(ctx, ch, pxPerMm, col) {
+  if (!(pxPerMm > 0)) return;
+  let step = 5; while (step * pxPerMm < 6 * dpr()) step *= 2;
+  const y0 = 36 * dpr(), y1 = ch - 36 * dpr();
+  ctx.save(); ctx.fillStyle = col; ctx.globalAlpha = .8;
+  for (let k = 0, y = y0; y <= y1; k++, y += step * pxPerMm) ctx.fillRect(4 * dpr(), y, ((k * step) % 10 === 0 ? 10 : 5) * dpr(), 1 * dpr());
+  ctx.restore();
+}
+const _drawViewR = drawView;
+drawView = function (v) {
+  _drawViewR(v);
+  if (!S.vol || !v.W) return;
+  if (!(APP_MODE === 'imp' && v.name === 'sagittal' && !v.el.classList.contains('max'))) drawRuler(v.ctx, v.canvas.height, 1 / scaleOf(v), COL[v.name]);
+  if (v.info) { const t = `Miqyas ${scaleOf(v).toFixed(2)} mm/px · ×${v.zoom.toFixed(1)}`; if (v.info.textContent !== t) v.info.textContent = t; }
+  if (v.name === 'sagittal' && APP_MODE === 'imp') { if (S.cs && !IC.im) drawBL(v, v.ctx, basis(v), S.pano.sel); syncScroll(); drawStripLabel(v.ctx, v.canvas.width, true, S.pano.data && S.cs ? S.pano.sel * S.pano.data.pm : null, IC.im ? IC.ang + '°' : null); renderStrip(); }
+};
+const _drawPanoR = drawPano;
+drawPano = function () {
+  _drawPanoR();
+  const d = S.pano.data; if (!d) return;
+  const g = panoGeom(); drawRuler(PV.ctx, PV.canvas.height, g.f / d.pm, COL.pano);
+  if (APP_MODE === 'imp' && S.showLines) {
+    const ctx = PV.ctx; ctx.save(); ctx.font = `700 ${10 * dpr()}px Inter, sans-serif`; ctx.textAlign = 'center';
+    let lastX = -1e9; const yb = Math.min(g.oy + g.dh, PV.canvas.height) - 16 * dpr();
+    for (const i of stripIdx()) {
+      const x = g.ox + (i + 0.5) * g.f, sel = i === S.pano.sel;
+      ctx.strokeStyle = sel ? '#1E7BFF' : 'rgba(255,77,94,.85)'; ctx.lineWidth = (sel ? 2 : 1.2) * dpr();
+      ctx.beginPath(); ctx.moveTo(x, g.oy); ctx.lineTo(x, g.oy + g.dh); ctx.stroke();
+      const t = (i * d.pm).toFixed(1), tw = ctx.measureText(t).width + 8 * dpr();
+      if (x - lastX < tw + 2 * dpr() && !sel) continue; lastX = x;
+      ctx.fillStyle = sel ? '#1E7BFF' : '#C0262F'; ctx.fillRect(x - tw / 2, yb, tw, 14 * dpr());
+      ctx.fillStyle = '#fff'; ctx.fillText(t, x, yb + 11 * dpr());
+    }
+    ctx.restore();
+  }
+  const t = `Miqyas ${(d.pm / g.f).toFixed(2)} mm/px · qat ${S.pano.thick} mm`; if (PV.info.textContent !== t) PV.info.textContent = t;
+};
+
+/* ---------------- İmplant rejimi: 5 kəsik yan-yana ---------------- */
+const STRIP = [-4, -3, -2, -1, 1, 2, 3, 4].map(k => {
+  const el = document.createElement('div'); el.className = 'csx'; el.id = 'csx' + (k < 0 ? 'm' : 'p') + Math.abs(k); el.dataset.k = Math.abs(k);
+  el.style.gridArea = 'c' + (k < 0 ? 'm' : 'p') + Math.abs(k);
+  const canvas = document.createElement('canvas'); el.appendChild(canvas); $('#grid').appendChild(el);
+  const off = document.createElement('canvas');
+  const o = { k, el, canvas, ctx: canvas.getContext('2d'), off, offCtx: off.getContext('2d'), name: 'sagittal', raw: null, W: 0, H: 0, img: null,
+    C: [0, 0, 0], zoom: 1, panx: 0, pany: 0, base: 1, key: '', meas: [], idx: -1 };
+  el.onclick = () => { const d = S.pano.data; if (!d || o.idx < 0) return; const r = (dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm; panoNavigate(o.idx, r); };
+  el.addEventListener('wheel', e => { e.preventDefault(); csStep(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  return o;
+});
+let CS_N = 5;
+const csScroll = document.createElement('div'); csScroll.id = 'csScroll';
+csScroll.innerHTML = '<button data-d="-1" title="Əvvəlki kəsik">◀</button><input type="range" min="0" max="1" value="0" step="1" title="Qövs boyunca kəsiklər"><button data-d="1" title="Növbəti kəsik">▶</button>';
+$('#grid').appendChild(csScroll);
+const csRange = csScroll.querySelector('input');
+csRange.oninput = () => {
+  const d = S.pano.data; if (!d) return;
+  if (IC.im) { IC.im = null; IC.on = false; icUI(); }
+  const r = (dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm;
+  panoNavigate(+csRange.value, r);
+};
+csScroll.querySelectorAll('button').forEach(b => b.onclick = () => { if (!S.cs) return; csStep(+b.dataset.d); });
+function syncScroll() {
+  const d = S.pano.data, on = !!d && S.cs && !IC.im;
+  csRange.disabled = !on;
+  if (!d) return;
+  if (+csRange.max !== d.W - 1) csRange.max = d.W - 1;
+  if (on && +csRange.value !== S.pano.sel) csRange.value = S.pano.sel;
+}
+function setCsCount(n) {
+  CS_N = n; const h = (n - 1) / 2, cols = [];
+  for (let k = -h; k <= h; k++) cols.push(k === 0 ? 'sa' : 'c' + (k < 0 ? 'm' : 'p') + Math.abs(k));
+  const pn = Array(n + 1).fill('pn').join(' ');
+  let st = document.getElementById('csStyle'); if (!st) { st = document.createElement('style'); st.id = 'csStyle'; document.head.appendChild(st); }
+  st.textContent = `@media (min-width:1001px), (pointer:fine) and (min-width:801px){
+    body.mode-imp .grid{grid-template-areas:"${pn}" "${Array(n).fill('sc').join(' ')} q4" "${cols.join(' ')} q4";grid-template-columns:repeat(${n},minmax(0,1fr)) minmax(0,${Math.max(n, 3)}fr);grid-template-rows:1fr 20px 1.05fr}
+    body.mode-imp #csScroll{display:flex}
+    ${STRIP.filter(o => Math.abs(o.k) <= h).map(o => 'body.mode-imp #' + o.el.id).join(',') || '#none'}{display:block}}`;
+  STRIP.forEach(o => o.key = '');
+  VIEWS.sagittal.needSample = true; PV.needDraw = true; schedule();
+}
+function stripIdx() {
+  const d = S.pano.data; if (!d || !S.cs || S.pano.sel < 0) return [];
+  const k = Math.max(1, Math.round(S.csStep / d.pm)), h = (CS_N - 1) / 2, out = [];
+  for (let j = -h; j <= h; j++) { const i = S.pano.sel + j * k; if (i >= 0 && i < d.W) out.push(i); }
+  return out;
+}
+function drawBL(v, ctx, B, i) {
+  const d = S.pano.data; if (!d || i < 0) return;
+  const right = dot(d.N[clamp(i, 0, d.W - 1)], B.U) > 0 ? 'B' : 'L';
+  ctx.save(); ctx.font = `700 ${14 * dpr()}px Inter, sans-serif`; ctx.fillStyle = '#E8EDF5'; ctx.shadowColor = '#000'; ctx.shadowBlur = 3 * dpr();
+  const y = v.canvas.height / 2;
+  ctx.textAlign = 'left'; ctx.fillText(right === 'B' ? 'L' : 'B', 6 * dpr(), y);
+  ctx.textAlign = 'right'; ctx.fillText(right, v.canvas.width - 6 * dpr(), y);
+  ctx.restore();
+}
+function drawStripLabel(ctx, cw, sel, mm, txt) {
+  if ((mm === null || mm === undefined) && !txt) return;
+  const t = txt || mm.toFixed(1); ctx.save(); ctx.font = `700 ${12 * dpr()}px Inter, sans-serif`;
+  const w = ctx.measureText(t).width + 14 * dpr(), x = cw - w - (cw > 600 * dpr() ? 44 : 6) * dpr(), y = 6 * dpr();
+  ctx.fillStyle = sel ? '#1E7BFF' : '#C0262F'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, 19 * dpr(), 5 * dpr()) : ctx.rect(x, y, w, 19 * dpr()); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(t, x + 7 * dpr(), y + 14 * dpr()); ctx.restore();
+}
+let stripBusy = false;
+function renderStrip() {
+  if (stripBusy || APP_MODE !== 'imp' || isMobile()) return;
+  const d = S.pano.data, M = VIEWS.sagittal;
+  stripBusy = true;
+  try {
+    const k = d ? Math.max(1, Math.round(S.csStep / d.pm)) : 0;
+    const sMain = scaleOf(M), Bm = basis(M);
+    const ctrW = sub(sub(M.C, mul(Bm.U, M.panx * dpr() * sMain)), mul(Bm.V, M.pany * dpr() * sMain));
+    const a = dot(sub(ctrW, S.P), Bm.U), b = dot(sub(ctrW, S.P), Bm.V);
+    const P0 = S.P, n0 = S.n.sagittal, c0 = S.n.coronal, ax0 = S.n.axial;
+    const a2 = a, b2 = b;
+    for (const o of STRIP) {
+      if (Math.abs(o.k) > (CS_N - 1) / 2) { o.idx = -1; continue; }
+      fitCanvas(o);
+      const ctx = o.ctx, cw = o.canvas.width, ch = o.canvas.height;
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cw, ch);
+      if (IC.im && S.vol) {
+        const step = 180 / CS_N, ang = o.k * step, a = IC.im.axis;
+        o.idx = -2; S.P = IC.im.c.slice(); S.n.axial = a.slice(); S.n.sagittal = norm(rot(n0, a, ang * Math.PI / 180)); S.n.coronal = norm(cross(a, S.n.sagittal));
+        const B = basis(o); o.C = add(add(S.P, mul(B.U, a2)), mul(B.V, b2));
+        o.base = sMain * M.zoom; o.zoom = M.zoom; o.panx = o.pany = 0;
+        const key = ['ic', IC.im.id, IC.ang, ang, IC.im.c.join(), a.join(), a2.toFixed(2), b2.toFixed(2), o.base.toFixed(4), cw, ch].join('|');
+        if (key !== o.key) { sampleView(o); o.key = key; o.mapKey = ''; }
+        const mk = S.wc + '|' + S.ww + '|' + S.invert; if (mk !== o.mapKey) { mapView(o); o.mapKey = mk; }
+        ctx.imageSmoothingEnabled = true; ctx.drawImage(o.off, 0, 0, cw, ch);
+        const Ps = worldToScreen(o, S.P, B); ctx.globalAlpha = .7; ctx.lineWidth = 1 * dpr();
+        ctx.strokeStyle = COL.axial; ctx.beginPath(); ctx.moveTo(0, Ps[1]); ctx.lineTo(cw, Ps[1]); ctx.stroke(); ctx.globalAlpha = 1;
+        drawImplants(o, ctx, p => worldToScreen(o, p, B), B.n); nerveOnView(o, B);
+        drawStripLabel(ctx, cw, false, null, `${(((IC.ang + ang) % 360) + 360) % 360}°`);
+        S.P = P0; S.n.sagittal = n0; S.n.coronal = c0; S.n.axial = ax0;
+        continue;
+      }
+      if (!d || !S.cs || S.pano.sel < 0 || !S.vol) { o.idx = -1; continue; }
+      const i = S.pano.sel + o.k * k; if (i < 0 || i >= d.W) { o.idx = -1; continue; }
+      o.idx = i;
+      const h = dot(sub(P0, d.p0), d.down);
+      const Pi = add(add(d.cols[i], mul(d.N[i], S.pano.offset)), mul(d.down, h));
+      S.P = Pi; S.n.sagittal = d.tan[i].slice(); S.n.coronal = norm(cross(S.n.axial, S.n.sagittal));
+      const B = basis(o);
+      o.C = add(add(Pi, mul(B.U, a)), mul(B.V, b));
+      if (!M.panx && !M.pany) o.C = csCenter(i);
+      o.base = sMain * M.zoom; o.zoom = M.zoom; o.panx = o.pany = 0;
+      const key = [i, h.toFixed(2), a.toFixed(2), b.toFixed(2), o.base.toFixed(4), o.zoom, cw, ch, S.pano.offset].join('|');
+      if (key !== o.key) { sampleView(o); o.key = key; o.mapKey = ''; }
+      const mk = S.wc + '|' + S.ww + '|' + S.invert;
+      if (mk !== o.mapKey) { mapView(o); o.mapKey = mk; }
+      ctx.imageSmoothingEnabled = true; ctx.drawImage(o.off, 0, 0, cw, ch);
+      // axial level and the arch-direction line
+      const Ps = worldToScreen(o, Pi, B);
+      ctx.lineWidth = 1 * dpr(); ctx.globalAlpha = .8;
+      ctx.strokeStyle = COL.axial; ctx.beginPath(); ctx.moveTo(0, Ps[1]); ctx.lineTo(cw, Ps[1]); ctx.stroke();
+      ctx.strokeStyle = COL.coronal; ctx.beginPath(); ctx.moveTo(Ps[0], 0); ctx.lineTo(Ps[0], ch); ctx.stroke();
+      ctx.globalAlpha = 1;
+      drawImplants(o, ctx, p => worldToScreen(o, p, B), B.n);
+      nerveOnView(o, B);
+      drawBL(o, ctx, B, i);
+      drawStripLabel(ctx, cw, false, i * d.pm);
+    }
+    S.P = P0; S.n.sagittal = n0; S.n.coronal = c0; S.n.axial = ax0;
+  } finally { stripBusy = false; }
+}
+
+/* ---------------- İmplant rejimi: kəsiklər və panoramik eyni miqyasda ---------------- */
+let CS_W = 0; // 0 = panoramik görüntünün ekrana sığdığı miqyas
+function impBase(v) {
+  if (v.el && v.el.classList.contains('max')) return 35 / Math.max(1, Math.min(v.canvas.width, v.canvas.height)); // big window: ~35 mm visible
+  const d = S.pano.data;
+  if (!CS_W && d && PV.canvas.width > 1) return d.pm / Math.min(PV.canvas.width / d.W, PV.canvas.height / d.H);
+  return (CS_W || 25) / Math.max(1, v.canvas.width);
+}
+const impScale = () => APP_MODE === 'imp' && !isMobile();
+const _updateBase = updateBase;
+updateBase = function (v) {
+  if (v.name === 'sagittal' && impScale()) v.base = impBase(v);
+  else _updateBase(v);
+};
+// centre of a cross-section: on the arch curve, half way up the volume (like Romexis)
+function csCenter(i) {
+  const d = S.pano.data; if (!d || i < 0) return S.P.slice();
+  i = clamp(i, 0, d.W - 1);
+  return add(add(d.cols[i], mul(d.N[i], S.pano.offset)), mul(d.down, d.hmin + d.H * d.pm / 2));
+}
+function impCenterPano(force) {
+  const d = S.pano.data; if (!d) return;
+  const sel = S.pano.sel >= 0 ? S.pano.sel : d.W / 2;
+  if (force || PV.icx == null) { PV.icx = sel + 0.5; PV.panx = 0; }
+  if (force || PV.icy == null) { PV.icy = (dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm + 0.5; PV.pany = 0; }
+}
+const _panoGeom = panoGeom;
+panoGeom = function () {
+  const d = S.pano.data;
+  if (!impScale() || !d) return _panoGeom();
+  impCenterPano(false);
+  const M = VIEWS.sagittal, nb = impBase(M);
+  if (Math.abs(nb - M.base) > 1e-6 * nb) { M.base = nb; M.needSample = true; schedule(); }
+  const cw = PV.canvas.width, ch = PV.canvas.height, f = d.pm / scaleOf(VIEWS.sagittal);
+  return { f, dw: d.W * f, dh: d.H * f, ox: cw / 2 - PV.icx * f + PV.panx * dpr(), oy: ch / 2 - PV.icy * f + PV.pany * dpr() };
+};
+const _zoomView = zoomView;
+zoomView = function (v, k) { _zoomView(v === PV && impScale() ? VIEWS.sagittal : v, k); PV.needDraw = true; };
+const _panoNavigate = panoNavigate;
+panoNavigate = function (u, w) {
+  _panoNavigate(u, w);
+  if (!impScale() || !S.pano.data) return;
+  const M = VIEWS.sagittal; M.C = csCenter(S.pano.sel); M.panx = M.pany = 0; M.needSample = true;
+  // keep the selected cross-section line visible on the panoramic
+  const g = panoGeom(), x = g.ox + (S.pano.sel + 0.5) * g.f, cw = PV.canvas.width;
+  if (x < cw * 0.12 || x > cw * 0.88) { PV.icx = S.pano.sel + 0.5; PV.panx = 0; }
+  schedule();
+};
+function impApplyScale(entering) {
+  const M = VIEWS.sagittal;
+  updateBase(M); M.zoom = 1; M.panx = M.pany = 0;
+  if (entering && S.pano.data) { M.C = S.pano.sel >= 0 ? csCenter(S.pano.sel) : S.P.slice(); impCenterPano(true); }
+  M.needSample = true; PV.needDraw = true; schedule();
+}
+$('#csWidth').onchange = e => { CS_W = +e.target.value; impApplyScale(false); };
+
+/* ---------------- implant mərkəzli görüntü + implantı gizlət ---------------- */
+const IC = { on: false, im: null, ang: 0, drag: false };
+function icUI() {
+  $('#icBtn').classList.toggle('on', IC.on);
+  document.body.classList.toggle('ic-on', IC.on);
+  if (IC.on) $('#nvMsg').textContent = IC.im ? `İmplant mərkəzli görüntü · ${IC.ang}° — kəsikdə təkərlə və ya “İmplant ətrafında fırlat” ilə fırladın.` : 'İmplantın üzərinə klikləyin (panoramikdə, kəsikdə və ya siyahıda).';
+  else if (typeof nerveUI === 'function') nerveUI();
+}
+function icRotate(deg, keepView) {
+  if (!IC.im) return;
+  IC.ang = ((Math.round(deg) % 360) + 360) % 360;
+  rotateAroundImplant(IC.im, IC.ang);
+  const M = VIEWS.sagittal;
+  if (!keepView) { M.C = IC.im.c.slice(); M.panx = M.pany = 0; }
+  M.needSample = true;
+  $('#imRot').value = IC.ang; $('#imRotVal').textContent = IC.ang + '°';
+  icUI(); schedule();
+}
+function icStart(im) {
+  if (S.sel !== im) selectImplant(im);
+  IC.on = true; IC.im = im; IC.ang = 0; S.rotBase = null;
+  icRotate(0);
+}
+function icStop() {
+  IC.on = false; IC.im = null; icUI();
+  if (S.pano.data) { csSnap(S.P); S.cs = true; const d = S.pano.data; panoNavigate(S.pano.sel, (dot(sub(S.P, d.p0), d.down) - d.hmin) / d.pm); }
+}
+$('#icBtn').onclick = () => {
+  if (IC.on) { icStop(); return; }
+  if (NV.cur) nerveFinish();
+  if (S.tool === 'implant') setTool('cross');
+  IC.on = true; IC.im = null; icUI();
+  if (S.sel) icStart(S.sel);
+};
+$('#imRot').addEventListener('input', e => { if (IC.im === S.sel && IC.on) { e.stopImmediatePropagation(); icRotate(+e.target.value); } }, true);
+// leaving the implant view when the user navigates the panoramic
+{ const _pn = panoNavigate; panoNavigate = function (u, w) { if (IC.im) { IC.im = null; icUI(); } _pn(u, w); }; }
+// click on an implant while the mode is on
+function icHit(hulls, X, Y) { const h = (hulls || []).slice().reverse().find(h => inPoly([X, Y], h.poly)); return h && h.im; }
+PV.canvas.addEventListener('pointerdown', e => {
+  if (!IC.on || NV.cur || e.button !== 0) return;
+  const [X, Y] = evXY(PV.canvas, e), im = icHit(PV.hulls, X, Y);
+  if (im) { e.stopImmediatePropagation(); e.preventDefault(); icStart(im); }
+}, true);
+for (const n of NAMES) {
+  const v = VIEWS[n];
+  v.canvas.addEventListener('pointerdown', e => {
+    if (!IC.on || NV.cur || e.button !== 0) return;
+    const [X, Y] = evXY(v.canvas, e), im = icHit(v.hulls, X, Y);
+    if (im && im === IC.im) { IC.drag = true; return; }   // same implant: let the normal handler move / tilt it
+    if (im) { e.stopImmediatePropagation(); e.preventDefault(); setActive(n); icStart(im); }
+  }, true);
+  // after moving or tilting the implant, keep the cross-section through its new axis
+  v.canvas.addEventListener('pointerup', () => { if (IC.drag) { IC.drag = false; if (IC.im) { S.rotBase = null; icRotate(IC.ang, true); renderImplantList(); } } });
+  v.canvas.addEventListener('wheel', e => {
+    if (!IC.im || e.ctrlKey || e.metaKey) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    icRotate(IC.ang + (e.deltaY > 0 ? 5 : -5) * (e.shiftKey ? 3 : 1));
+  }, { capture: true, passive: false });
+}
+for (const o of STRIP) {
+  o.el.addEventListener('click', e => { if (IC.im) { e.stopImmediatePropagation(); icRotate(IC.ang + o.k * 180 / CS_N); } }, true);
+  o.el.addEventListener('wheel', e => { if (IC.im) { e.stopImmediatePropagation(); e.preventDefault(); icRotate(IC.ang + (e.deltaY > 0 ? 5 : -5)); } }, { capture: true, passive: false });
+}
+// implant list: eye icon to hide/show, click opens the implant view when the mode is on
+{ const _r = renderImplantList; renderImplantList = function () {
+  _r();
+  document.querySelectorAll('#imList .imitem').forEach((el, i) => {
+    const im = S.implants[i]; if (!im) return;
+    el.classList.toggle('hid', !!im.hidden);
+    el.onclick = () => { selectImplant(im); if (IC.on) icStart(im); else alignToImplant(im, false); };
+    const b = document.createElement('button'); b.className = 'imeye'; b.title = im.hidden ? 'İmplantı göstər' : 'İmplantı gizlət';
+    b.innerHTML = im.hidden ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    b.onclick = ev => { ev.stopPropagation(); im.hidden = !im.hidden; renderImplantList(); redrawAll(); PV.needDraw = true; if (typeof r3dDraw === 'function') r3dDraw(); schedule(); };
+    el.insertBefore(b, el.querySelector('span'));
+  });
+}; }
+
+function bigView(name, on) {
+  const g = $('#grid'), el = VIEWS[name].el;
+  g.querySelectorAll('.max').forEach(x => x.classList.remove('max'));
+  if (on) el.classList.add('max'); else hint(VIEWS[name], '');
+  g.classList.toggle('single', on);
+  requestAnimationFrame(() => { fitCanvas(VIEWS[name]); updateBase(VIEWS[name]); VIEWS[name].needSample = true; markAll(true); });
+  markAll(true);
+}
+$('#imAlign').onclick = () => {
+  if (!S.sel) return;
+  if (isMobile()) { alignToImplant(S.sel, true); setMobileView('sagittal'); return; }
+  if (APP_MODE === 'imp') icStart(S.sel); else alignToImplant(S.sel, true);
+  bigView('sagittal', true);
+  const M = VIEWS.sagittal; M.C = S.sel.c.slice(); M.panx = M.pany = 0; M.zoom = 1; updateBase(M);
+  hint(M, 'Təkər — implant ətrafında fırlat · Ctrl + təkər — zoom · Esc və ya ⤢ — bağla');
+  setTimeout(() => hint(M, ''), 4000);
+};
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#grid').classList.contains('single') && e.target.tagName !== 'INPUT') bigView('sagittal', false);
+});
+/* ---------------- paylaş: CBCT-ni başqa həkimə göndər ---------------- */
+let shTarget = null, shTimer = 0;
+function shLeftText(iso) {
+  if (!iso) return '3 gün ərzində';
+  const ms = new Date(iso) - new Date(); if (ms <= 0) return 'artıq';
+  const h = Math.round(ms / 36e5); return h >= 24 ? `${Math.floor(h / 24)} gün ${h % 24} saat ərzində` : `${h} saat ərzində`;
+}
+function shUpd() { const b = $('#shGo'); b.disabled = !(shTarget && $('#shOk').checked); b.textContent = shTarget ? `↗ Göndər: ${shTarget.full_name}` : '↗ Göndər'; }
+function openShare() {
+  const P = window.DPX, local = !P;
+  $('#shBody').hidden = local; $('#shLocal').hidden = !local; $('#shGo').hidden = local;
+  $('#shSub').textContent = local ? '' : [P.st.patient_name, P.st.center_label].filter(Boolean).join(' · ');
+  if (!local) {
+    shTarget = null; $('#shQ').value = ''; $('#shNote').value = ''; $('#shOk').checked = false; $('#shMsg').textContent = '';
+    $('#shRes').innerHTML = '<div class="muted">Həkimin adını, klinikasını və ya şəhərini yazın.</div>';
+    $('#shLeft').textContent = shLeftText(P.st.expires_at); shUpd();
+    setTimeout(() => $('#shQ').focus(), 50);
+  }
+  $('#shModal').classList.remove('hidden');
+}
+function closeShare() { $('#shModal').classList.add('hidden'); }
+async function shSearch() {
+  const q = $('#shQ').value.trim(), box = $('#shRes');
+  if (q.length < 2) { box.innerHTML = '<div class="muted">Ən azı 2 hərf yazın.</div>'; return; }
+  const { data, error } = await window.DPX.sbc.rpc('search_colleagues', { q });
+  if (error) { box.innerHTML = `<div class="shmsg">${esc(error.message || 'Axtarış alınmadı')}</div>`; return; }
+  const ini = n => (n || '?').replace(/^dr\.?\s*/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const paint = () => box.querySelectorAll('[data-doc]').forEach(b => { const on = shTarget && b.dataset.doc === shTarget.id; b.classList.toggle('on', !!on); b.querySelector('.pk').textContent = on ? 'Seçildi ✓' : 'Seç'; });
+  box.innerHTML = data && data.length ? data.map(d => `<button type="button" class="shdoc" data-doc="${esc(d.id)}"><span class="av">${esc(ini(d.full_name))}</span><span class="t"><b>${esc(d.full_name || '')}</b><small>${esc([d.specialty, d.org_name, d.city].filter(Boolean).join(' · '))}</small></span><span class="pk">Seç</span></button>`).join('')
+    : '<div class="muted">Uyğun həkim tapılmadı. Həkim platformada qeydiyyatdan keçməli və təsdiqlənməlidir.</div>';
+  box.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { shTarget = data.find(d => d.id === b.dataset.doc); paint(); shUpd(); });
+  paint();
+}
+async function doShare() {
+  const P = window.DPX; if (!P || !shTarget || !$('#shOk').checked) return;
+  const b = $('#shGo'); b.disabled = true; b.textContent = 'Göndərilir…';
+  const { error } = await P.sbc.rpc('share_study', { sid: P.st.id, target: shTarget.id, note: $('#shNote').value, consent: true });
+  if (error) { $('#shMsg').textContent = error.message || 'Göndərmək alınmadı.'; shUpd(); return; }
+  closeShare();
+  if (window.digiPeek) digiPeek({ tag: 'Göndərildi', title: shTarget.full_name, text: 'indi bu görüntüyə baxa bilər.' });
+  else { const t = document.createElement('div'); t.className = 'shtoast'; t.innerHTML = `✓ Göndərildi: <b>${esc(shTarget.full_name)}</b> indi bu görüntüyə baxa bilər.`; document.body.appendChild(t); setTimeout(() => t.remove(), 4500); }
+}
+$('#btnShare').onclick = openShare;
+$('#shQ').oninput = () => { clearTimeout(shTimer); shTimer = setTimeout(shSearch, 300); };
+$('#shOk').onchange = shUpd;
+$('#shGo').onclick = doShare;
+document.querySelectorAll('[data-shclose]').forEach(b => b.onclick = closeShare);
+$('#shModal').addEventListener('click', e => { if (e.target.id === 'shModal') closeShare(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#shModal').classList.contains('hidden')) { closeShare(); e.stopImmediatePropagation(); } }, true);
+setCsCount(5);
+$('#csCount').onchange = e => setCsCount(+e.target.value);
 /* ---------------- rejimlər + 3D sümük modeli (WebGL2 ray-marching) ---------------- */
 let APP_MODE = 'free';
 function setMode(m) {
   APP_MODE = m;
-  document.body.classList.toggle('mode-free', m === 'free'); document.body.classList.toggle('mode-imp', m === 'imp');
+  ['free', 'pano', 'imp', '3d'].forEach(k => document.body.classList.toggle('mode-' + k, m === k));
   document.querySelectorAll('#modesw button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-  if (m === 'free') {
-    if (S.pano.drawing) cancelPano();
-    if (S.tool === 'implant') setTool('cross');
-    showTab('3d'); if (isMobile() && mView === 'pano') setMobileView('3d');
-  } else {
-    showTab('pano'); if (isMobile() && mView === '3d') setMobileView('pano');
+  const g = $('#grid'); g.querySelectorAll('.max').forEach(x => x.classList.remove('max')); g.classList.remove('single');
+  if (m !== 'pano' && m !== 'imp' && S.pano.drawing) cancelPano();
+  if (m !== 'imp' && S.tool === 'implant') setTool('cross');
+  if (m === 'pano' || m === 'imp') { if (!S.pano.drawing) setActive(S.pano.pts && S.pano.pts.length ? 'pano' : (m === 'pano' ? 'axial' : 'sagittal')); }
+  showTab('3d');
+  if (isMobile()) {
+    if (m === '3d') setMobileView('3d');
+    else if (m === 'pano' || m === 'imp') { if (mView === '3d' || mView === 'coronal' || mView === 'info') setMobileView('pano'); }
+    else if (mView === 'pano') setMobileView('axial');
   }
-  // mobile sheet: fall back to "view" section if a hidden one is open
-  if (m === 'free' && typeof sheetSec !== 'undefined' && (sheetSec === 'pano' || sheetSec === 'implant')) openSheet(false, 'view');
+  if (typeof sheetSec !== 'undefined') {
+    const ok = { free: ['view', 'xray'], '3d': ['view'], pano: ['view', 'pano', 'xray'], imp: ['view', 'pano', 'implant', 'xray'] }[m];
+    if (!ok.includes(sheetSec)) openSheet(false, 'view');
+  }
+  if (typeof renderNerve === 'function') renderNerve();
+  if (typeof impApplyScale === 'function' && S.vol) impApplyScale(m === 'imp');
   markAll(true);
 }
 document.querySelectorAll('#modesw button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 
 const R3 = { el: $('#v-3d'), canvas: $('#v-3d canvas'), gl: null, prog: null, tex: null, ready: false, dirty: true, raf: 0,
-  yaw: 0, pitch: 0, dist: 3.2, panx: 0, pany: 0, mode: 0, thr: 120, op: 1, clip: false, dims: null, ext: null, map: null, failed: '' };
+  yaw: 0, pitch: 0, dist: 3.2, panx: 0, pany: 0, mode: 1, thr: 120, op: 1, clip: false, dims: null, ext: null, map: null, failed: '' };
 
 function r3dMsg(t) { $('#v3msg').innerHTML = t || ''; }
 function r3dInitGL() {
@@ -2387,7 +3131,7 @@ function r3dFrame() {
   gl.uniform1i(R3.U('mode'), R3.mode);
   gl.uniform1i(R3.U('clipOn'), R3.clip ? 1 : 0); gl.uniform1f(R3.U('clipZ'), S.P[2]);
   gl.uniform2f(R3.U('wl'), R3.thr / 255 * 0.6, 1.0);
-  const ims = (S.implants || []).slice(0, 16), A = [], B = [], Rr = [], C = [];
+  const ims = (S.implants || []).filter(im => !im.hidden).slice(0, 16), A = [], B = [], Rr = [], C = [];
   let sel = -1;
   ims.forEach((im, i) => {
     const a = norm(im.axis), L = im.len;
@@ -2436,9 +3180,12 @@ async function r3dShow() {
   new ResizeObserver(() => r3dDraw()).observe(R3.el);
 }
 document.querySelectorAll('[data-v3]').forEach(b => b.onclick = () => r3dViewPreset(b.dataset.v3));
-$('#v3mode').onclick = () => { R3.mode = R3.mode ? 0 : 1; $('#v3mode').textContent = R3.mode ? 'Rentgen' : 'Səth'; $('#v3mode').classList.toggle('on', !!R3.mode); r3dDraw(); };
+function setR3Mode(m) { R3.mode = m; document.querySelectorAll('[data-v3m]').forEach(b => b.classList.toggle('on', +b.dataset.v3m === m)); $('#v3mip').classList.toggle('on', m === 1); $('#v3surf').classList.toggle('on', m === 0); r3dDraw(); }
+$('#v3mode').onclick = () => setR3Mode(R3.mode ? 0 : 1);
+document.querySelectorAll('[data-v3m]').forEach(b => b.onclick = () => setR3Mode(+b.dataset.v3m));
+$('#v3mip').onclick = () => setR3Mode(1); $('#v3surf').onclick = () => setR3Mode(0);
 $('#v3thr').oninput = e => { R3.thr = +e.target.value; r3dDraw(); };
-$('#v3op').oninput = e => { R3.op = +e.target.value / 100; r3dDraw(); };
+$('#v3op').oninput = e => { R3.op = +e.target.value / 100; $('#v3opV').textContent = e.target.value; r3dDraw(); };
 $('#v3clip').onclick = () => { R3.clip = !R3.clip; $('#v3clip').classList.toggle('on', R3.clip); r3dDraw(); };
 $('#v3max').onclick = () => {
   const g = $('#grid'), q = $('#quad4'), isMax = !q.classList.contains('max');
@@ -2448,7 +3195,7 @@ $('#v3max').onclick = () => {
 // redraw 3D when crosshair / implants change (cheap: only if visible)
 { const _f = frame; frame = function () { _f(); if (R3.tex && (R3.clip || (S.implants && S.implants.length))) r3dDraw(); }; }
 // new volume → rebuild; open the tab that fits the mode
-{ const _o = onVolumeLoaded; onVolumeLoaded = function () { _o(); R3.dims = null; R3.src = null; showTab(APP_MODE === 'free' ? '3d' : 'info'); }; }
+{ const _o = onVolumeLoaded; onVolumeLoaded = function () { _o(); R3.dims = null; R3.src = null; showTab('3d'); }; }
 setMode('free');
 /* ---------------- loading ---------------- */
 function showProg(p, t) { $('#prog').style.display = 'block'; $('#progFill').style.width = (p * 100).toFixed(0) + '%'; $('#progText').textContent = t; }
@@ -2671,6 +3418,11 @@ async function loadFiles(rawFiles) {
     $('#meta').innerHTML = row('Pasiyent', m.patient) + row('Tarix', date) + row('Cihaz', [m.maker, m.model].filter(Boolean).join(' ')) +
       row('Ölçü', `${nx} × ${ny} × ${nz}`) + row('Voksel', `${ps[1].toFixed(3)} × ${ps[0].toFixed(3)} × ${sz.toFixed(3)} mm`) +
       row('Fayl', `${best.length}${groups.size > 1 ? ` (seriya: ${groups.size})` : ''}`);
+    const mm = v => (v || 0).toFixed(1);
+    $('#ibar').innerHTML = [date && `📅 ${esc(date)}`, m.patient && `Pasiyent: <b>${esc(m.patient)}</b>`,
+      `Sahə <b>${mm(nx * ps[1])} × ${mm(ny * ps[0])} × ${mm(nz * sz)} mm</b>`, `${nx} × ${ny} × ${nz}`,
+      `Voksel <b>${ps[1].toFixed(3)} mm</b>`, [m.maker, m.model].filter(Boolean).map(esc).join(' ')].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+    $('#barPat').innerHTML = m.patient ? `Pasiyent: <b>${esc(m.patient)}</b>` : '';
     showProg(1, 'Hazırdır');
     $('#drop').classList.add('hidden');
     resetAll();
@@ -2720,6 +3472,7 @@ markAll();
     if (st.status === 'uploading') return showErr('Bu göndəriş hələ tam yüklənməyib.');
     if (st.status === 'expired' || (st.expires_at && new Date(st.expires_at) < new Date()))
       return showErr('Bu görüntünün saxlama müddəti (3 gün) bitib və serverdən silinib. Lazımdırsa, rentgen mərkəzindən yenidən göndərməsini xahiş edin.');
+    window.DPX = { sbc, st };
     const parts = [];
     for (let i = 0; i < Math.max(1, st.parts); i++) {
       showProg(0.02 + 0.6 * i / Math.max(1, st.parts), `${st.patient_name} — yüklənir ${i + 1} / ${st.parts} (${(st.file_size / 1e6).toFixed(0)} MB)`);
@@ -2738,6 +3491,7 @@ markAll();
     const file = new File(parts, st.file_name || 'study.zip', { type: st.file_name && !/\.zip$/i.test(st.file_name) ? 'application/octet-stream' : 'application/zip' });
     await loadFiles([file]);
     const meta = $('#meta');
+    if (st.center_label) $('#ibar').insertAdjacentHTML('beforeend', `<span class="ictr">${esc(st.center_label)}</span>`);
     if (meta) meta.insertAdjacentHTML('afterbegin', `<span>Göndərən</span><b>${esc(st.center_label || '')}</b>${st.note ? `<span>Qeyd</span><b>${esc(st.note)}</b>` : ''}`);
   } catch (e) {
     showErr('Göndərişi açarkən xəta baş verdi: ' + esc(e.message || String(e)));
