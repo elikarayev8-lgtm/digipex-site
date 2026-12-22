@@ -133,7 +133,7 @@
         <div class="shinfo">Fayl kopyalanmır. Kolleqa da görüntüyə <b id="shLeft"></b> baxa bilər — sonra hər ikinizdən silinir.</div>
         <div class="msg" id="shMsg"></div>
       </div>
-      <div class="shfoot"><button type="button" class="btn" data-shclose>Ləğv et</button><button type="button" class="btn primary" id="shGo" disabled>↗ Ötür</button></div>
+      <div class="shfoot"><button type="button" class="btn" data-shclose>Ləğv et</button><button type="button" class="btn primary" id="shGo" disabled>↗ Göndər</button></div>
     </div>
   </div>
   <div class="kfoot"><span>© 2026 Digipex · digipexdental.com</span><a href="gizlilik.html">Gizlilik siyasəti</a></div>
@@ -172,7 +172,7 @@ document.querySelectorAll('.ktabs button').forEach(b => b.onclick = () => tab(b.
 document.querySelectorAll('.flt button').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.flt button').forEach(x => x.classList.toggle('on', x === b)); renderInbox(); });
 const live = s => s.status === 'sent' || s.status === 'viewed';
 const openBtn = s => live(s) ? `<a class="btn sm primary" href="cbct.html?study=${s.id}">🩻 Aç</a><button class="btn sm" type="button" data-dl="${s.id}" title="Faylı kompüterinizə yükləyin — 3 gündən sonra da sizdə qalsın">⬇ Yüklə</button>` : '<span class="st expired">Silinib</span>';
-const shareBtn = s => live(s) ? `<button class="btn sm dark" type="button" data-share="${s.id}" title="Bu görüntünü kolleqanızla paylaşın">↗ Ötür</button>` : '';
+const shareBtn = s => live(s) ? `<button class="btn sm dark" type="button" data-share="${s.id}" title="Bu görüntünü kolleqanızla paylaşın">↗ Paylaş</button>` : '';
 const leftTxt = s => live(s) ? `<div class="left${new Date(s.expires_at) - Date.now() < 864e5 ? ' soon' : ''}">⏳ ${timeLeft(s.expires_at)}</div>` : '<div class="left">müddəti bitib</div>';
 function renderStats() {
   const month = new Date(); month.setDate(1); month.setHours(0, 0, 0, 0);
@@ -320,7 +320,7 @@ function closeShare() { $('#shModal').classList.add('hidden'); document.body.sty
 function updShareBtn() {
   const b = $('#shGo');
   b.disabled = !(shTarget && $('#shOk').checked);
-  b.textContent = shTarget ? `↗ Ötür: ${shTarget.full_name}` : '↗ Ötür';
+  b.textContent = shTarget ? `↗ Göndər: ${shTarget.full_name}` : '↗ Göndər';
 }
 async function searchColleagues() {
   const q = $('#shQ').value.trim();
