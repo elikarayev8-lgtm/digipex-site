@@ -185,6 +185,13 @@
   #tools .seg button{justify-content:center;padding:7px 4px;font-size:12.5px;background:#0E1522;border:0;border-radius:8px;color:#C9D2E0}
   #tools .seg button.on{background:#1E7BFF;color:#fff}
   #tools .zrow{display:none}
+  #icBar{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(640px,80%);z-index:4;align-items:center;gap:10px;padding:9px 14px;background:rgba(10,15,24,.92);border:1px solid #263248;border-radius:14px;box-shadow:0 12px 30px -10px #000}
+  #v-sagittal.max.icbig #icBar{display:flex}
+  #icBar span{font-size:12.5px;color:#93A1B8;white-space:nowrap}
+  #icBar input{flex:1;accent-color:#FFB020}
+  #icBar button{padding:3px 9px;font-size:11px;border:0;border-radius:6px;background:#1A2233;color:#C9D2E0}
+  #icBar b{min-width:40px;text-align:right;color:#FFB020;font-size:14px}
+  #v-sagittal.max.icbig .vhint{bottom:auto;top:44px}
   .bar .shbtn{background:#1E7BFF;border-color:#1E7BFF;color:#fff}
   .bar .shbtn:hover{background:#3B8DFF}
   .shm{position:fixed;inset:0;z-index:50;background:rgba(2,4,8,.7);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -245,6 +252,13 @@
   body.mode-pano #mtabs [data-mv="pano"],body.mode-imp #mtabs [data-mv="pano"]{order:-1}
   body.mode-imp #mtabs [data-mv="sagittal"]{font-size:0}
   body.mode-imp #mtabs [data-mv="sagittal"]::after{content:'Kəsik';font-size:14px}
+  .mob-only{display:none!important}
+  @media (max-width:800px), (pointer:coarse) and (max-width:1000px){ #tools .igrid button.mob-only{display:flex!important} }
+  /* telefon, İmplant rejimi: menyuda yalnız İmplant bölməsi */
+  @media (max-width:800px), (pointer:coarse) and (max-width:1000px){
+    body.mode-imp #sheetTabs [data-sec="view"],body.mode-imp #sheetTabs [data-sec="pano"],body.mode-imp #sheetTabs [data-sec="xray"],
+    body.mode-imp .sec[data-sec="view"],body.mode-imp .sec[data-sec="pano"],body.mode-imp .sec[data-sec="xray"]{display:none!important}
+  }
   @media (max-width:800px), (pointer:coarse) and (max-width:1000px){ .view > .vinfo{left:12px;right:auto;transform:none;top:30px;font-size:10.5px;opacity:.8} .ibar{display:none} .barpat{display:none} #tools .psec{display:contents} #tools .igrid{grid-template-columns:repeat(3,1fr)} aside#tools{width:auto;padding:0 14px 16px;gap:9px} .vtools,.ori{display:none} .sbar{right:5px;width:14px;top:58px} .slbtns{display:flex} .bar{flex-wrap:wrap!important;row-gap:6px} .modesw{order:9;flex-basis:100%;display:flex;margin:0!important} .modesw button{flex:1;justify-content:center;padding:7px 4px;font-size:13px} }
   /* ---- 3D model ---- */
   #v-3d canvas{cursor:grab}
@@ -486,7 +500,7 @@
       </div>
     </div>
     <div class="view" id="v-pano"><canvas></canvas><div class="vlabel" style="color:#2DD4EC">PANORAMİK</div><div class="vinfo"></div>
-        <div class="pano-empty" id="panoEmpty"><div>Panoramik görüntü üçün sağdakı <b>〰 Panoramik çək</b> düyməsini basın və<br>aksial görüntüdə diş qövsü boyunca soldan sağa nöqtələr qoyun.<br>Bitirmək üçün <b>iki dəfə klikləyin</b> və ya <b>Enter</b> basın.</div></div>
+        <div class="pano-empty" id="panoEmpty"><div>Panoramik görüntü üçün <b>Qövs çək</b> düyməsini basın (telefonda: ☰ Menyu) və<br>aksial görüntüdə diş qövsü boyunca soldan sağa nöqtələr qoyun.<br>Bitirmək üçün <b>iki dəfə klikləyin</b> və ya <b>Enter</b> basın.</div></div>
         <button class="maxbtn">⤢</button></div>
   </div>
 
@@ -508,6 +522,7 @@
       <div class="igrid">
         <button id="btnAddImplant" title="Düyməni basın, sonra kəsikdə implantın mərkəzinə klikləyin" class="primary"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v3h4V3M9 8h6M9.5 11h5M10 14h4M10.5 17h3M12 21v-2"/><path d="M9 6l1 13h4l1-13"/></svg><span>+ İmplant</span></button>
         <button id="nvDraw" title="Panoramikdə sinir kanalı boyunca nöqtələr qoyun" class="nerve"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-6 6 2 9-2s6-6 9 0"/></svg><span>Sinir</span></button>
+        <button id="btnPanoImp" class="mob-only" title="Diş qövsünü çək (Panoramik rejiminə keçir)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18C4 9 8 5 12 5s8 4 8 13"/></svg><span>Qövs çək</span></button>
         <button id="icBtn" title="İmplant mərkəzli görüntü: düyməni basın, sonra implantın üzərinə klikləyin — kəsik implantın oxu ətrafında fırlanır"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M18.4 5.6A9 9 0 0 1 21 12M5.6 18.4A9 9 0 0 1 3 12"/></svg><span>Mərkəz</span></button>
         <button id="nvDel" style="display:none" title="Sinir xəttini sil" class="danger"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Sinir sil</span></button>
       </div>
@@ -558,7 +573,7 @@
         <button data-tool="measure" title="İki nöqtə arası məsafə (mm)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M7 14l3 3M10 11l2 2M13 8l3 3"/></svg><span>Məsafə</span></button>
         <button id="btnLines" title="Kəsik xətlərini gizlət / göstər"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Xətlər</span></button>
         <button id="btnReset" title="Bucaq və mövqeyi sıfırla"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Sıfırla</span></button>
-        <button id="btnClear" title="Ölçüləri sil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Sil</span></button>
+        <button id="btnClear" title="Ölçüləri sil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Hamısını sil</span></button>
       </div>
     </div></div>
     <div class="sec" data-sec="view"><div class="psec p3d">
@@ -717,7 +732,7 @@ function makeView(name) {
     const g = $('#grid');
     const target = el;
     const isMax = !target.classList.contains('max');
-    g.querySelectorAll('.max').forEach(x => x.classList.remove('max'));
+    g.querySelectorAll('.max').forEach(x => x.classList.remove('max', 'icbig'));
     if (isMax) target.classList.add('max');
     g.classList.toggle('single', isMax);
     markAll(true);
@@ -935,15 +950,23 @@ function fitCanvas(v) {
   return false;
 }
 function lineThrough(ctx, x, y, dx, dy, L) { ctx.beginPath(); ctx.moveTo(x - dx * L, y - dy * L); ctx.lineTo(x + dx * L, y + dy * L); ctx.stroke(); }
-function drawMeasure(ctx, a, b, mm) {
+function drawMeasure(ctx, a, b, mm, delBtn) {
   ctx.strokeStyle = '#3fe0a0'; ctx.fillStyle = '#3fe0a0'; ctx.lineWidth = 2 * dpr();
   ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
   for (const p of [a, b]) { ctx.beginPath(); ctx.arc(p[0], p[1], 3 * dpr(), 0, 7); ctx.fill(); }
   const txt = mm.toFixed(1) + ' mm', tx = (a[0] + b[0]) / 2 + 8 * dpr(), ty = (a[1] + b[1]) / 2 - 8 * dpr();
   ctx.font = `600 ${12 * dpr()}px Inter, sans-serif`;
   const tw = ctx.measureText(txt).width;
-  ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(tx - 4 * dpr(), ty - 13 * dpr(), tw + 8 * dpr(), 18 * dpr());
+  const k = dpr(), bw = delBtn ? 20 * k : 0;
+  ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(tx - 4 * k, ty - 13 * k, tw + 8 * k + bw, 18 * k);
   ctx.fillStyle = '#3fe0a0'; ctx.fillText(txt, tx, ty);
+  if (!delBtn) return null;
+  // small ✕ to delete this one measurement
+  const cx = tx + tw + 4 * k + bw / 2, cy = ty - 4 * k;
+  ctx.fillStyle = '#C0262F'; ctx.beginPath(); ctx.arc(cx, cy, 7 * k, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6 * k; ctx.beginPath();
+  ctx.moveTo(cx - 3 * k, cy - 3 * k); ctx.lineTo(cx + 3 * k, cy + 3 * k); ctx.moveTo(cx + 3 * k, cy - 3 * k); ctx.lineTo(cx - 3 * k, cy + 3 * k); ctx.stroke();
+  return { x: cx, y: cy };
 }
 function drawView(v) {
   const ctx = v.ctx, cw = v.canvas.width, ch = v.canvas.height;
@@ -996,8 +1019,9 @@ function drawView(v) {
   const tol = vmin() * 0.75;
   const onPlane = p => Math.abs(dot(sub(p, S.P), B.n)) < tol;
   const list = v.meas.filter(m => onPlane(m.a) && onPlane(m.b));
-  if (v.pending && v.hover && onPlane(v.pending)) list.push({ a: v.pending, b: v.hover });
-  for (const m of list) drawMeasure(ctx, worldToScreen(v, m.a, B), worldToScreen(v, m.b, B), len(sub(m.b, m.a)));
+  v.measHits = [];
+  for (const m of list) { const h = drawMeasure(ctx, worldToScreen(v, m.a, B), worldToScreen(v, m.b, B), len(sub(m.b, m.a)), true); if (h) v.measHits.push({ ...h, m }); }
+  if (v.pending && v.hover && onPlane(v.pending)) drawMeasure(ctx, worldToScreen(v, v.pending, B), worldToScreen(v, v.hover, B), len(sub(v.hover, v.pending)));
   if (v.name === 'sagittal') {
     const lab = v.el.querySelector('.vlabel');
     const t = S.cs && S.pano.data ? `KƏSİK · qövs ${(S.pano.sel * S.pano.data.pm).toFixed(1)} mm` : 'SAGİTTAL';
@@ -1302,6 +1326,7 @@ function setActive(name) {
 }
 function setPanoDrawing(on) {
   S.pano.drawing = on;
+  if (on && typeof isMobile === 'function' && isMobile() && typeof mView !== 'undefined' && mView !== 'axial') setMobileView('axial');
   $('#panoDrawRow').style.display = on ? 'flex' : 'none';
   $('#panoDelete').style.display = !on && S.pano.data ? '' : 'none';
   const b = $('#btnPano');
@@ -1367,6 +1392,11 @@ for (const n of NAMES) {
       if (e.button === 0 && e.detail < 2) { S.pano.pts.push(w); setPanoDrawing(true); }
       return;
     }
+    if (e.button === 0 && v.measHits && v.measHits.length) {
+      const r = (e.pointerType === 'touch' ? 22 : 11) * dpr();
+      const h = v.measHits.find(h => Math.hypot(h.x - X, h.y - Y) < r);
+      if (h) { v.meas = v.meas.filter(m => m !== h.m); v.needDraw = true; schedule(); e.preventDefault(); return; }
+    }
     const startRot = () => {
       S.cs = false;
       const Ps = worldToScreen(v, S.P);
@@ -1400,7 +1430,32 @@ for (const n of NAMES) {
         const idx = S.pano.pts.findIndex(p => { const s = worldToScreen(v, p, B); return Math.hypot(s[0] - X, s[1] - Y) < hitR; });
         if (idx >= 0) { drag = { t: 'pt', idx }; return; }
       }
-      if (e.pointerType === 'touch') { drag = { t: 'touchnav', x0: e.clientX, y0: e.clientY, y: e.clientY, w, moved: false }; return; }
+      if (e.pointerType === 'touch') {
+        drag = { t: 'touchnav', x0: e.clientX, y0: e.clientY, y: e.clientY, w, moved: false };
+        // long press: on the crosshair centre → move the slices, on a slice line → change the slice angle
+        clearTimeout(v._lp);
+        v._lp = setTimeout(() => {
+          if (!drag || drag.t !== 'touchnav' || drag.moved || v.gesture) return;
+          const Ps = worldToScreen(v, S.P), B = basis(v), k = dpr();
+          const dc = Math.hypot(X - Ps[0], Y - Ps[1]);
+          let dl = Infinity;
+          if (S.showLines !== false) for (const o of NAMES) {
+            if (o === n) continue;
+            const dir = cross(S.n[n], S.n[o]), sx = dot(dir, B.U), sy = dot(dir, B.V), L = Math.hypot(sx, sy) || 1;
+            dl = Math.min(dl, Math.abs((X - Ps[0]) * sy / L - (Y - Ps[1]) * sx / L));
+          }
+          if (dc < 44 * k) {
+            const w0 = drag.w; drag = { t: 'cross' }; setP(w0, n);
+            v.el.classList.add('lp-move'); hint(v, '✥ Kəsiklərin yeri — barmağı sürüşdürün');
+          } else if (dl < 30 * k) {
+            S.cs = false;
+            drag = { t: 'rot', a0: Math.atan2(Y - Ps[1], X - Ps[0]), Ps, n0: { ...S.n } };
+            v.el.classList.add('rotating'); v._lpRot = true; hint(v, '⟳ Kəsiklərin bucağı — barmağı fırladın');
+          } else return;
+          if (navigator.vibrate) navigator.vibrate(15);
+        }, 420);
+        return;
+      }
       if (S.sel) selectImplant(null);
       drag = { t: 'cross' }; setP(w, n);
     }
@@ -1414,7 +1469,7 @@ for (const n of NAMES) {
     if (S.tool === 'measure' && v.pending) { v.hover = w; v.needDraw = true; schedule(); }
     if (!drag) return;
     if (drag.t === 'touchnav') {
-      if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 10) { drag.moved = true; drag.y = e.clientY; }
+      if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 10) { drag.moved = true; drag.y = e.clientY; clearTimeout(v._lp); }
       if (drag.moved) { const st = 6; while (Math.abs(e.clientY - drag.y) >= st) { const d = e.clientY > drag.y ? 1 : -1; stepSlice(v, d); drag.y += d * st; } }
     }
     else if (drag.t === 'slice') { const st = 7; while (Math.abs(e.clientY - drag.y) >= st) { const d = e.clientY > drag.y ? 1 : -1; stepSlice(v, d); drag.y += d * st; } }
@@ -1458,7 +1513,8 @@ for (const n of NAMES) {
       if (v.lastTap && now - v.lastTap < 320) { v.zoom = 1; v.panx = v.pany = 0; v.needSample = true; schedule(); v.lastTap = 0; }
       else { v.lastTap = now; if (S.sel) selectImplant(null); setP(drag.w, n); }
     }
-    drag = null; v.el.classList.remove('rotating');
+    clearTimeout(v._lp); if (v.el.classList.contains('lp-move') || v._lpRot) { hint(v, ''); v._lpRot = false; }
+    drag = null; v.el.classList.remove('rotating', 'lp-move');
   };
   c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
   c.addEventListener('wheel', e => {
@@ -1577,6 +1633,12 @@ document.querySelectorAll('#presetSeg [data-p]').forEach(b => b.onclick = () => 
   document.querySelectorAll('#presetSeg [data-p]').forEach(x => x.classList.toggle('on', x === b));
 });
 $('#btnInv').onclick = e => { S.invert = !S.invert; e.currentTarget.classList.toggle('on', S.invert); buildLut(); remapAll(); };
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || NV.cur || S.pano.drawing) return;
+  const v = VIEWS[S.active] || null; if (!v || !v.meas) return;
+  if (e.key === 'Escape' && v.pending) { v.pending = null; v.needDraw = true; schedule(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && S.tool === 'measure' && v.meas.length) { v.meas.pop(); v.needDraw = true; schedule(); e.preventDefault(); }
+});
 $('#btnClear').onclick = () => { for (const n of NAMES) { const v = VIEWS[n]; v.meas = []; v.pending = null; v.needDraw = true; } schedule(); };
 $('#btnReset').onclick = () => { if (S.vol) resetAll(); };
 $('#rC').oninput = e => { setWL(+e.target.value, S.ww); document.querySelectorAll('#presetSeg [data-p]').forEach(x => x.classList.remove('on')); };
@@ -2581,6 +2643,7 @@ window.addEventListener('keydown', e => {
   else if (e.key === 'Backspace') { NV.cur.pop(); nerveUI(); redrawAll(); PV.needDraw = true; schedule(); e.stopImmediatePropagation(); e.preventDefault(); }
 }, true);
 ['#btnAddImplant', '#btnPano', '#btnXray'].forEach(id => $(id).addEventListener('click', () => { if (NV.cur) nerveFinish(); }, true));
+$('#btnPanoImp').onclick = () => { openSheet(false); setMode('pano'); if (!S.pano.drawing) $('#btnPano').click(); };
 $('#nvDraw').onclick = () => NV.cur ? nerveFinish() : nerveStart();
 $('#nvDone').onclick = nerveFinish;
 $('#nvCancel').onclick = nerveCancel;
@@ -2844,7 +2907,7 @@ function icRotate(deg, keepView) {
   const M = VIEWS.sagittal;
   if (!keepView) { M.C = IC.im.c.slice(); M.panx = M.pany = 0; }
   M.needSample = true;
-  $('#imRot').value = IC.ang; $('#imRotVal').textContent = IC.ang + '°';
+  $('#imRot').value = IC.ang; $('#imRotVal').textContent = IC.ang + '°'; if (typeof syncIcBar === 'function') syncIcBar();
   icUI(); schedule();
 }
 function icStart(im) {
@@ -2908,10 +2971,26 @@ for (const o of STRIP) {
   });
 }; }
 
+// rotation slider at the bottom of the big implant window
+const icBar = document.createElement('div'); icBar.id = 'icBar';
+icBar.innerHTML = '<span>İmplant ətrafında fırlat</span><button type="button" data-d="-15" title="−15°">◀</button><input type="range" min="0" max="359" step="1" value="0" aria-label="İmplant ətrafında fırlatma bucağı"><button type="button" data-d="15" title="+15°">▶</button><b>0°</b>';
+VIEWS.sagittal.el.appendChild(icBar);
+const icRange = icBar.querySelector('input');
+function icBarSet(deg) {
+  deg = ((Math.round(deg) % 360) + 360) % 360;
+  if (IC.im) icRotate(deg);
+  else if (S.sel) { rotateAroundImplant(S.sel, deg); $('#imRot').value = deg; $('#imRotVal').textContent = deg + '°'; schedule(); }
+  icRange.value = deg; icBar.querySelector('b').textContent = deg + '°';
+}
+icRange.addEventListener('input', () => icBarSet(+icRange.value));
+icBar.querySelectorAll('button').forEach(b => b.onclick = () => icBarSet(+icRange.value + +b.dataset.d));
+['pointerdown', 'wheel'].forEach(ev => icBar.addEventListener(ev, e => e.stopPropagation()));
+function syncIcBar() { const a = IC.im ? IC.ang : +$('#imRot').value || 0; if (+icRange.value !== a) { icRange.value = a; icBar.querySelector('b').textContent = a + '°'; } }
 function bigView(name, on) {
   const g = $('#grid'), el = VIEWS[name].el;
-  g.querySelectorAll('.max').forEach(x => x.classList.remove('max'));
-  if (on) el.classList.add('max'); else hint(VIEWS[name], '');
+  g.querySelectorAll('.max').forEach(x => x.classList.remove('max', 'icbig'));
+  if (on) { el.classList.add('max'); icRange.value = 0; icBar.querySelector('b').textContent = '0°'; } else hint(VIEWS[name], '');
+  el.classList.toggle('icbig', !!on && name === 'sagittal');
   g.classList.toggle('single', on);
   requestAnimationFrame(() => { fitCanvas(VIEWS[name]); updateBase(VIEWS[name]); VIEWS[name].needSample = true; markAll(true); });
   markAll(true);
@@ -2922,7 +3001,7 @@ $('#imAlign').onclick = () => {
   if (APP_MODE === 'imp') icStart(S.sel); else alignToImplant(S.sel, true);
   bigView('sagittal', true);
   const M = VIEWS.sagittal; M.C = S.sel.c.slice(); M.panx = M.pany = 0; M.zoom = 1; updateBase(M);
-  hint(M, 'Təkər — implant ətrafında fırlat · Ctrl + təkər — zoom · Esc və ya ⤢ — bağla');
+  hint(M, 'Aşağıdakı zolaq və ya təkər — implant ətrafında fırlat · Ctrl + təkər — zoom · Esc — bağla');
   setTimeout(() => hint(M, ''), 4000);
 };
 window.addEventListener('keydown', e => {
@@ -2985,7 +3064,7 @@ function setMode(m) {
   APP_MODE = m;
   ['free', 'pano', 'imp', '3d'].forEach(k => document.body.classList.toggle('mode-' + k, m === k));
   document.querySelectorAll('#modesw button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
-  const g = $('#grid'); g.querySelectorAll('.max').forEach(x => x.classList.remove('max')); g.classList.remove('single');
+  const g = $('#grid'); g.querySelectorAll('.max').forEach(x => x.classList.remove('max', 'icbig')); g.classList.remove('single');
   if (m !== 'pano' && m !== 'imp' && S.pano.drawing) cancelPano();
   if (m !== 'imp' && S.tool === 'implant') setTool('cross');
   if (m === 'pano' || m === 'imp') { if (!S.pano.drawing) setActive(S.pano.pts && S.pano.pts.length ? 'pano' : (m === 'pano' ? 'axial' : 'sagittal')); }
@@ -2997,8 +3076,8 @@ function setMode(m) {
     else if (mView === 'pano') setMobileView('axial');
   }
   if (typeof sheetSec !== 'undefined') {
-    const ok = { free: ['view', 'xray'], '3d': ['view'], pano: ['view', 'pano', 'xray'], imp: ['view', 'pano', 'implant', 'xray'] }[m];
-    if (!ok.includes(sheetSec)) openSheet(false, 'view');
+    const ok = { free: ['view', 'xray'], '3d': ['view'], pano: ['pano', 'view', 'xray'], imp: ['implant'] }[m];
+    openSheet(false, ok[0]);
   }
   if (typeof renderNerve === 'function') renderNerve();
   if (typeof impApplyScale === 'function' && S.vol) impApplyScale(m === 'imp');
@@ -3243,7 +3322,7 @@ $('#v3op').oninput = e => { R3.op = +e.target.value / 100; $('#v3opV').textConte
 $('#v3clip').onclick = () => { R3.clip = !R3.clip; $('#v3clip').classList.toggle('on', R3.clip); r3dDraw(); };
 $('#v3max').onclick = () => {
   const g = $('#grid'), q = $('#quad4'), isMax = !q.classList.contains('max');
-  g.querySelectorAll('.max').forEach(x => x.classList.remove('max'));
+  g.querySelectorAll('.max').forEach(x => x.classList.remove('max', 'icbig'));
   if (isMax) q.classList.add('max'); g.classList.toggle('single', isMax); markAll(true); r3dDraw();
 };
 // redraw 3D when crosshair / implants change (cheap: only if visible)
