@@ -192,6 +192,13 @@
   #icBar button{padding:3px 9px;font-size:11px;border:0;border-radius:6px;background:#1A2233;color:#C9D2E0}
   #icBar b{min-width:40px;text-align:right;color:#FFB020;font-size:14px}
   #v-sagittal.max.icbig .vhint{bottom:auto;top:44px}
+  @media (max-width:800px), (pointer:coarse) and (max-width:1000px){
+    body.has-sel #icBar{display:flex;top:40px;bottom:auto;left:8px;right:8px;width:auto;transform:none;padding:8px 10px;gap:8px;border-radius:12px}
+    body.has-sel #icBar span{display:none}
+    body.has-sel #icBar button{padding:8px 12px;font-size:14px}
+    body.has-sel #icBar input{height:28px}
+    body.has-sel #v-sagittal .vhint{top:96px}
+  }
   .bar .shbtn{background:#1E7BFF;border-color:#1E7BFF;color:#fff}
   .bar .shbtn:hover{background:#3B8DFF}
   .shm{position:fixed;inset:0;z-index:50;background:rgba(2,4,8,.7);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -2683,6 +2690,7 @@ drawView = function (v) {
   _drawViewR(v);
   if (!S.vol || !v.W) return;
   if (!(APP_MODE === 'imp' && v.name === 'sagittal' && !v.el.classList.contains('max'))) drawRuler(v.ctx, v.canvas.height, 1 / scaleOf(v), COL[v.name]);
+  if (v.name === 'sagittal') { const hs = !!S.sel; if (document.body.classList.contains('has-sel') !== hs) document.body.classList.toggle('has-sel', hs); if (hs && typeof syncIcBar === 'function') syncIcBar(); }
   if (v.info) { const t = `Miqyas ${scaleOf(v).toFixed(2)} mm/px · ×${v.zoom.toFixed(1)}`; if (v.info.textContent !== t) v.info.textContent = t; }
   if (v.name === 'sagittal' && APP_MODE === 'imp') { if (S.cs && !IC.im) drawBL(v, v.ctx, basis(v), S.pano.sel); syncScroll(); drawStripLabel(v.ctx, v.canvas.width, true, S.pano.data && S.cs ? S.pano.sel * S.pano.data.pm : null, IC.im ? IC.ang + '°' : null); renderStrip(); }
 };
@@ -2997,7 +3005,7 @@ function bigView(name, on) {
 }
 $('#imAlign').onclick = () => {
   if (!S.sel) return;
-  if (isMobile()) { alignToImplant(S.sel, true); setMobileView('sagittal'); return; }
+  if (isMobile()) { openSheet(false); if (APP_MODE === 'imp') icStart(S.sel); else alignToImplant(S.sel, true); setMobileView('sagittal'); syncIcBar(); return; }
   if (APP_MODE === 'imp') icStart(S.sel); else alignToImplant(S.sel, true);
   bigView('sagittal', true);
   const M = VIEWS.sagittal; M.C = S.sel.c.slice(); M.panx = M.pany = 0; M.zoom = 1; updateBase(M);
