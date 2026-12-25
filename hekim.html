@@ -221,6 +221,33 @@ function dlName(s) {
   const d = (s.study_date || s.sent_at || s.created_at || '').slice(0, 10);
   return [safeName(s.patient_name), safeName(MOD(s.modality)), d].filter(Boolean).join('_') + ext;
 }
+async function getPart(c, path) {
+  // Signed URL + 4 MB range requests, each retried — large single downloads were being cut off mid-transfer.
+  const CH = 4 * 1024 * 1024;
+  let url = null;
+  try { const s = await c.storage.from('studies').createSignedUrl(path, 3600); url = s.data && s.data.signedUrl; } catch (e) { console.warn('sign', e); }
+  if (url) {
+    const chunks = []; let off = 0;
+    for (;;) {
+      let buf = null, whole = false, lastErr = null;
+      for (let a = 0; a < 6 && !buf; a++) {
+        try {
+          const r = await fetch(url, { headers: { Range: `bytes=${off}-${off + CH - 1}` }, cache: 'no-store' });
+          if (r.status === 416) { buf = new ArrayBuffer(0); break; }
+          if (r.status !== 206 && r.status !== 200) throw new Error('HTTP ' + r.status);
+          whole = r.status === 200; buf = await r.arrayBuffer();
+        } catch (e) { lastErr = e; await new Promise(z => setTimeout(z, 600 * (a + 1))); }
+      }
+      if (!buf) { console.warn('range', lastErr); break; }
+      if (whole) return new Blob([buf]);
+      if (buf.byteLength) chunks.push(buf);
+      off += buf.byteLength;
+      if (buf.byteLength < CH) return new Blob(chunks);
+    }
+  }
+  try { const r = await c.storage.from('studies').download(path); if (r.data) return r.data; } catch (e) { console.warn('download', e); }
+  return null;
+}
 async function downloadStudy(s, btn) {
   const n = Math.max(1, s.parts || 1), name = dlName(s), label = btn.textContent;
   const prog = t => { btn.textContent = t; };
@@ -237,8 +264,8 @@ async function downloadStudy(s, btn) {
     for (let i = 0; i < n; i++) {
       let blob = null, err = null;
       for (let a = 0; a < 3 && !blob; a++) {
-        const r = await sb.storage.from('studies').download(`${s.id}/part-${String(i).padStart(3, '0')}`);
-        blob = r.data; err = r.error;
+        blob = await getPart(sb, `${s.id}/part-${String(i).padStart(3, '0')}`);
+        if (!blob) err = new Error('hissə yüklənmədi (şəbəkə)');
         if (!blob) await new Promise(res => setTimeout(res, 1200 * (a + 1)));
       }
       if (!blob) throw err || new Error('hissə yüklənmədi');

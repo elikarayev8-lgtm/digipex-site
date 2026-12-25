@@ -3593,6 +3593,35 @@ document.addEventListener('drop', async e => {
 if (typeof dicomParser === 'undefined') showErr('DICOM kitabxanası yüklənmədi. İnternet bağlantısını yoxlayın.');
 markAll();
 
+/* storage part loader */
+async function getPart(c, path) {
+  // Signed URL + 4 MB range requests, each retried — large single downloads were being cut off mid-transfer.
+  const CH = 4 * 1024 * 1024;
+  let url = null;
+  try { const s = await c.storage.from('studies').createSignedUrl(path, 3600); url = s.data && s.data.signedUrl; } catch (e) { console.warn('sign', e); }
+  if (url) {
+    const chunks = []; let off = 0;
+    for (;;) {
+      let buf = null, whole = false, lastErr = null;
+      for (let a = 0; a < 6 && !buf; a++) {
+        try {
+          const r = await fetch(url, { headers: { Range: `bytes=${off}-${off + CH - 1}` }, cache: 'no-store' });
+          if (r.status === 416) { buf = new ArrayBuffer(0); break; }
+          if (r.status !== 206 && r.status !== 200) throw new Error('HTTP ' + r.status);
+          whole = r.status === 200; buf = await r.arrayBuffer();
+        } catch (e) { lastErr = e; await new Promise(z => setTimeout(z, 600 * (a + 1))); }
+      }
+      if (!buf) { console.warn('range', lastErr); break; }
+      if (whole) return new Blob([buf]);
+      if (buf.byteLength) chunks.push(buf);
+      off += buf.byteLength;
+      if (buf.byteLength < CH) return new Blob(chunks);
+    }
+  }
+  try { const r = await c.storage.from('studies').download(path); if (r.data) return r.data; } catch (e) { console.warn('download', e); }
+  return null;
+}
+
 /* ---------------- open a study sent through the platform: cbct.html?study=<id> ---------------- */
 (async () => {
   const sid = new URLSearchParams(location.search).get('study');
@@ -3619,8 +3648,8 @@ markAll();
       showProg(0.02 + 0.6 * i / Math.max(1, st.parts), `${st.patient_name} — yüklənir ${i + 1} / ${st.parts} (${(st.file_size / 1e6).toFixed(0)} MB)`);
       let blob = null, err = null;
       for (let a = 0; a < 3 && !blob; a++) {
-        const r = await sbc.storage.from('studies').download(`${st.id}/part-${String(i).padStart(3, '0')}`);
-        blob = r.data; err = r.error;
+        blob = await getPart(sbc, `${st.id}/part-${String(i).padStart(3, '0')}`);
+        if (!blob) err = new Error('hissə yüklənmədi (şəbəkə)');
         if (!blob) await new Promise(r => setTimeout(r, 1200 * (a + 1)));
       }
       if (!blob) throw err || new Error('hissə yüklənmədi');
